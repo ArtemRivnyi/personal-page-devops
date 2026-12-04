@@ -679,11 +679,12 @@ const REAL_CONTRIBUTIONS_2026 = [
     { w: 48, d: 0, lvl: 1, c:  3, date: 'Nov 29, 2026' },
     { w: 48, d: 1, lvl: 1, c:  3, date: 'Nov 30, 2026' },
     { w: 48, d: 3, lvl: 1, c:  3, date: 'Dec 2, 2026' },
-    { w: 48, d: 4, lvl: 1, c: 10, date: 'Dec 3, 2026' },
+    { w: 48, d: 4, lvl: 1, c: 16, date: 'Dec 3, 2026' },
+    { w: 48, d: 5, lvl: 1, c: 13, date: 'Dec 4, 2026' },
 ];
 
 const GITHUB_YEARS = {
-    '2026': { total: '2,836', countText: '2,836 contributions in 2026' },
+    '2026': { total: '2,855', countText: '2,855 contributions in 2026' },
     '2025': { total: '527', countText: '527 contributions in 2025' },
     '2024': { total: '0', countText: '0 contributions in 2024' },
     '2023': { total: '12', countText: '12 contributions in 2023' },
