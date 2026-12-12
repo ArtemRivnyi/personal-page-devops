@@ -6,6 +6,8 @@
 # Documentation
 README.md
 *.md
+!index.md
+!404.md
 
 # Node modules (will be installed in container)
 node_modules/
