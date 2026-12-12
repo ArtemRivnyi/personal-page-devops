@@ -6,6 +6,10 @@ RUN apk upgrade --no-cache && rm -rf /usr/share/nginx/html/*
 
 # Copy static website files
 COPY index.html /usr/share/nginx/html/
+COPY index.md /usr/share/nginx/html/
+COPY privacy.html /usr/share/nginx/html/
+COPY 404.html /usr/share/nginx/html/
+COPY 404.md /usr/share/nginx/html/
 COPY style.css /usr/share/nginx/html/
 COPY script.js /usr/share/nginx/html/
 COPY robots.txt /usr/share/nginx/html/

@@ -2118,16 +2118,27 @@ body.light-theme .kpi-chip {
 }
 
 .month-col.m-jan { grid-column: 1 / span 5; }
+
 .month-col.m-feb { grid-column: 6 / span 4; }
+
 .month-col.m-mar { grid-column: 10 / span 4; }
+
 .month-col.m-apr { grid-column: 14 / span 4; }
+
 .month-col.m-may { grid-column: 18 / span 5; }
+
 .month-col.m-jun { grid-column: 23 / span 4; }
+
 .month-col.m-jul { grid-column: 27 / span 4; }
+
 .month-col.m-aug { grid-column: 31 / span 5; }
+
 .month-col.m-sep { grid-column: 36 / span 4; }
+
 .month-col.m-oct { grid-column: 40 / span 5; }
+
 .month-col.m-nov { grid-column: 45 / span 4; }
+
 .month-col.m-dec { grid-column: 49 / span 5; }
 
 .heatmap-grid {
@@ -2321,7 +2332,19 @@ body.light-theme .kpi-chip {
     color: var(--text-muted);
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
+}
+
+.footer-privacy-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-privacy-link:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
 }
 
 .footer-status-pill {

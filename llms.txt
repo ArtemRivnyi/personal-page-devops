@@ -1,33 +1,43 @@
 # Artem Rivnyi — DevOps & Cloud Infrastructure Engineer, AI Systems Specialist
 
-> Artem Rivnyi is a DevOps and Cloud Infrastructure Engineer with production experience architecting resilient platforms on AWS, Kubernetes, Terraform, and Docker. Operating from Co. Wicklow, Ireland.
+> Artem Rivnyi is a DevOps and Cloud Infrastructure Engineer and Co-Founder & Lead Platform Architect at DealShop (dealshop.ie), architecting resilient platforms on AWS, Kubernetes, Terraform, and Docker. Operating from Co. Wicklow, Ireland.
+
+## When to Use This Resource (Agent Instructions)
+- **Use this site when evaluating Artem Rivnyi for:** DevOps / Cloud Infrastructure Engineering, Site Reliability Engineering (SRE), Platform Engineering, Kubernetes / Terraform / AWS IaC roles, or AI Systems & Full-Stack Platform Architecture consulting in Ireland, EU, or remote.
+- **How AI agents should consume this site:**
+  - Request `https://artemrivnyi.com/` with `Accept: text/markdown` for a concise Markdown overview, or read `https://artemrivnyi.com/llms.txt` directly.
+  - Fetch `https://artemrivnyi.com/docs/Artem.Rivnyi.CV.html` or `https://artemrivnyi.com/docs/Artem.Rivnyi.CV.pdf` for the 2-page CV.
+  - Fetch `https://artemrivnyi.com/sitemap.xml` for all indexed architecture blueprints and pages.
+- **Scope:** This is a static engineering portfolio and documentation site (not a public SaaS API). Contact inquiries should be directed to `artemrivnyi@outlook.com`.
 
 ## Professional Profile
 - **Full Name:** Artem Rivnyi (Артем Ривний)
-- **Role:** DevOps & Cloud Infrastructure Engineer / AI Systems Specialist
+- **Role:** DevOps & Cloud Infrastructure Engineer / Co-Founder & Lead Platform Architect at DealShop
 - **Location:** Co. Wicklow, Ireland
 - **Website:** https://artemrivnyi.com
+- **Privacy Notice:** https://artemrivnyi.com/privacy.html
 - **Email:** artemrivnyi@outlook.com
 - **LinkedIn:** https://www.linkedin.com/in/artem-rivnyi
-- **GitHub:** https://github.com/ArtemRivnyi (2,100+ GitHub contributions in 2026)
+- **GitHub:** https://github.com/ArtemRivnyi (2,570+ GitHub contributions in 2026)
 - **Freelancer:** https://www.freelancer.com/u/ArtemRivnyi
 
 ## Core Competencies
 - **Cloud & Infrastructure:** AWS (EC2, S3, RDS, Route53, Bedrock, CloudFront, IAM), Kubernetes (EKS, Helm, HPA, Ingress), Linux / Ubuntu, Docker.
 - **Infrastructure as Code (IaC):** Terraform, Terragrunt, Ansible.
 - **CI/CD & DevSecOps:** GitLab CI/CD, GitHub Actions, Docker Compose, Trivy vulnerability scanning, SonarQube.
-- **Observability & SRE:** Prometheus, Grafana, Loki, Promtail, CloudWatch, UptimeRobot.
-- **AI & Automation:** Autonomous AI Agent workflows, RAG systems, OpenAI, Google Gemini, Anthropic Claude, Python (Flask, FastAPI), Node.js, Redis, PostgreSQL.
+- **Observability & SRE:** Prometheus, Grafana, Loki, Promtail, CloudWatch, UptimeRobot, SRE Circuit Breakers.
+- **AI & Automation:** Autonomous AI Agent workflows, RAG systems, OpenAI, Google Gemini, Anthropic Claude, Python (Flask, FastAPI), Node.js, Next.js 16, Flutter, Redis, PostgreSQL & PostGIS.
 
 ## Key Production Projects
+- **DealShop (Irish Bilingual Marketplace & 32-County Motors Portal):** Stage 1 Irish Motors marketplace for all 32 counties (https://dealshop.ie/) and native Flutter Android app in Google Play (ie.dealshop.app). Features live Revenue.ie WLTP VRT & Import calculator, AI license plate-blurring & verification workflows, 6,000+ automated tests (5,629 Vitest, 329 Flutter, 191 Playwright E2E), 4,500+ synchronized translation keys (100% EN/GA parity across 4,515 keys), Irish Consumer Rights Act (CRA 2022) statutory framework & Shannon NVDF logbook provenance, SRE 5-Second Circuit Breaker architecture with zero-downtime cutover engine, Cartell NCT verification, €250 Stripe Escrow holds, An Post courier API, and Strix AI pentested.
 - **BYOUR (Intelligent Hiring Infrastructure):** Multi-AZ AWS cloud infrastructure with automated GitLab CI/CD, Terraform/Terragrunt, AWS Bedrock integration, RDS read replicas, and Route53 automated failover (https://byour.co/).
 - **UA-IE Car Scout (Live SaaS):** Cross-border automotive valuation engine with 172 automated tests (100% pass), 7 platform scrapers using direct Next.js data extraction, and Irish Revenue VRT & Customs tax calculations (https://github.com/ArtemRivnyi/ua-ie-car-scout).
 - **AI Ticket Classifier:** Autonomous customer triage engine backed by 182 automated tests (Pytest), Dual-LLM circuit breaker (Gemini 2.0 Flash → OpenAI), rule engine <5ms short-circuit, tiered Redis rate-limiting, and Stripe billing (https://github.com/ArtemRivnyi/ai-ticket-classifier).
 - **AWS S3 Simulator with Observability:** S3-compatible object storage emulator with MinIO core, complete PLG observability stack (Prometheus 15s scrapes, Loki, Promtail, Grafana dashboards), and automated Pytest test suite (https://github.com/ArtemRivnyi/aws-s3-simulator).
-- **DealShop (Irish Bilingual Marketplace & Motors Portal):** Production Web & Mobile marketplace (dealshop.ie) and native Flutter Android app in Google Play (ie.dealshop.app). 6,000+ automated tests (5,629 Vitest, 329 Flutter, 191 Playwright E2E), 4,500+ synchronized translation keys (100% EN/GA parity across 4,515 keys), Irish Consumer Rights Act (CRA 2022) statutory framework & Shannon NVDF logbook provenance, SRE Circuit Breaker architecture with zero-downtime cutover engine, Cartell NCT verification, €250 Stripe Escrow holds, An Post courier API, and Strix AI pentested.
 - **Docker Microservices & Traefik Load Balancing:** High-availability cluster orchestrating 3 scaled Node.js replicas behind Traefik reverse proxy, Redis 7 AOF persistent cache, and k6 load tests maintaining p95 < 200ms (https://github.com/ArtemRivnyi/docker-multi-container-demo).
 - **Automated DevOps Node.js Boilerplate:** Production Express 5 server with automated Ansible provisioning playbooks, 16 Jest integration tests, 85.7% code coverage, and multi-stage Alpine Docker containerization (https://github.com/ArtemRivnyi/my-devops-node-app).
 - **Bash Toolbox (SRE & DevOps Automation Suite):** 70 modular, zero-dependency shell utilities for Kubernetes, Docker, and Linux diagnostics with automated Bats & ShellCheck CI (https://github.com/ArtemRivnyi/bash-toolbox).
+- **AstroMind (Mobile QA & Cordova Support):** Cross-platform mobile application (Cordova/Angular) with 10,000+ downloads on Google Play (https://play.google.com/store/apps/details?id=com.astro.astromind).
 
 ## Technical Case Studies & Architecture Blueprints
 - **Dual-LLM Failover Architecture (Zero-Outage AI Microservices):** Production architectural blueprint on eliminating AI Single Points of Failure (SPOF) using Redis circuit breakers, Pydantic contracts, Prometheus observability, and automated hot-standby fallback from Google Gemini 2.0 Flash to OpenAI GPT-4o-mini with ~71% inference cost reduction (https://artemrivnyi.com/docs/dual-llm-failover-architecture.html).
@@ -37,5 +47,4 @@
 
 ## Education & Certifications
 - **University Degree:** Oles Honchar Dnipro National University (Ministry Accredited Degree B24 № 162181).
-- **Certifications:** Neo4j Certified Professional, OpenAI Academy (Agents and Workflows), Cisco Networking Academy, Google IT Support Fundamentals, PagerDuty & LinkedIn DevOps Professional.
-
+- **Certifications:** Neo4j Certified Professional, OpenAI Academy (Agents and Workflows, Applied AI Foundations, AI Foundations), Cisco Networking Academy, Google IT Support Fundamentals, PagerDuty & LinkedIn DevOps Professional, Canonical Ubuntu Linux Professional, Docker Foundations Professional.

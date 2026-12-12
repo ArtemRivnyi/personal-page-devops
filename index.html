@@ -30,69 +30,253 @@
     <meta name="twitter:description" content="Production platforms, automated CI/CD pipelines, and high-availability architecture.">
     <meta name="twitter:image" content="https://artemrivnyi.com/assets/Portfolio_Screenshot.png?v=2">
 
-    <!-- JSON-LD Structured Data: Person & ProfilePage Entity Graph for Google & AI Engines -->
+    <!-- JSON-LD Structured Data: ProfilePage, Person & Organization Entity Graph for Google & AI Engines -->
+
     <script type="application/ld+json">
+
     {
+
       "@context": "https://schema.org",
+
       "@graph": [
+
         {
+
           "@type": "ProfilePage",
+
           "@id": "https://artemrivnyi.com/#profilepage",
+
           "url": "https://artemrivnyi.com/",
+
           "name": "Artem Rivnyi — DevOps &amp; Cloud Infrastructure Engineer",
+
+          "dateModified": "2026-12-12",
+
           "isPartOf": {
+
             "@type": "WebSite",
+
             "@id": "https://artemrivnyi.com/#website",
+
             "url": "https://artemrivnyi.com/",
+
             "name": "Artem Rivnyi Portfolio"
+
           },
+
           "about": {
+
             "@id": "https://artemrivnyi.com/#person"
+
           },
+
+          "mainEntity": {
+
+            "@id": "https://artemrivnyi.com/#person"
+
+          },
+
           "primaryImageOfPage": "https://artemrivnyi.com/assets/Portfolio_Screenshot.png"
+
         },
+
         {
-          "@type": "Person",
-          "@id": "https://artemrivnyi.com/#person",
-          "name": "Artem Rivnyi",
-          "alternateName": ["Артем Ривний", "Artem Rivnyi DevOps"],
-          "jobTitle": "DevOps &amp; Cloud Infrastructure Engineer",
-          "description": "DevOps and Cloud Infrastructure Engineer specializing in resilient cloud platforms on AWS, Kubernetes orchestration, automated CI/CD pipelines, and autonomous AI systems.",
+
+          "@type": "Organization",
+
+          "@id": "https://artemrivnyi.com/#organization",
+
+          "name": "Artem Rivnyi Cloud & DevOps Engineering",
+
           "url": "https://artemrivnyi.com/",
-          "image": "https://artemrivnyi.com/assets/Portfolio_Screenshot.png",
+
+          "logo": "https://artemrivnyi.com/assets/icons/favicon.png",
+
           "address": {
+
             "@type": "PostalAddress",
+
             "addressCountry": "IE",
+
             "addressRegion": "Co. Wicklow"
+
           },
-          "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "Oles Honchar Dnipro National University"
+
+          "contactPoint": {
+
+            "@type": "ContactPoint",
+
+            "email": "artemrivnyi@outlook.com",
+
+            "contactType": "technical inquiries",
+
+            "availableLanguage": ["English", "Ukrainian", "Russian"]
+
           },
+
           "sameAs": [
+
             "https://github.com/ArtemRivnyi",
+
             "https://www.linkedin.com/in/artem-rivnyi",
-            "https://www.freelancer.com/u/ArtemRivnyi"
-          ],
-          "knowsAbout": [
-            "DevOps",
-            "Cloud Infrastructure",
-            "Amazon Web Services (AWS)",
-            "Kubernetes",
-            "Terraform",
-            "Docker",
-            "CI/CD Automation",
-            "Site Reliability Engineering (SRE)",
-            "Prometheus",
-            "Grafana",
-            "MinIO S3",
-            "Python",
-            "Artificial Intelligence Systems"
+
+            "https://www.freelancer.com/u/ArtemRivnyi",
+
+            "https://dealshop.ie/"
+
           ]
+
+        },
+
+        {
+
+          "@type": "Person",
+
+          "@id": "https://artemrivnyi.com/#person",
+
+          "name": "Artem Rivnyi",
+
+          "alternateName": ["Артем Ривний", "Artem Rivnyi DevOps"],
+
+          "jobTitle": "DevOps &amp; Cloud Infrastructure Engineer",
+
+          "description": "DevOps and Cloud Infrastructure Engineer specializing in resilient cloud platforms on AWS, Kubernetes orchestration, automated CI/CD pipelines, and autonomous AI systems. Co-Founder & Lead Platform Architect at DealShop (dealshop.ie).",
+
+          "url": "https://artemrivnyi.com/",
+
+          "email": "mailto:artemrivnyi@outlook.com",
+
+          "image": "https://artemrivnyi.com/assets/Portfolio_Screenshot.png",
+
+          "address": {
+
+            "@type": "PostalAddress",
+
+            "addressCountry": "IE",
+
+            "addressRegion": "Co. Wicklow"
+
+          },
+
+          "contactPoint": {
+
+            "@type": "ContactPoint",
+
+            "email": "artemrivnyi@outlook.com",
+
+            "contactType": "technical inquiries"
+
+          },
+
+          "alumniOf": {
+
+            "@type": "CollegeOrUniversity",
+
+            "name": "Oles Honchar Dnipro National University"
+
+          },
+
+          "worksFor": {
+
+            "@id": "https://artemrivnyi.com/#organization"
+
+          },
+
+          "sameAs": [
+
+            "https://github.com/ArtemRivnyi",
+
+            "https://www.linkedin.com/in/artem-rivnyi",
+
+            "https://www.freelancer.com/u/ArtemRivnyi"
+
+          ],
+
+          "hasCredential": [
+
+            {
+
+              "@type": "EducationalOccupationalCredential",
+
+              "name": "Neo4j Certified Professional",
+
+              "credentialCategory": "certification",
+
+              "recognizedBy": { "@type": "Organization", "name": "Neo4j" }
+
+            },
+
+            {
+
+              "@type": "EducationalOccupationalCredential",
+
+              "name": "Agents and Workflows",
+
+              "credentialCategory": "certification",
+
+              "recognizedBy": { "@type": "Organization", "name": "OpenAI Academy" }
+
+            },
+
+            {
+
+              "@type": "EducationalOccupationalCredential",
+
+              "name": "DevOps Professional Certificate",
+
+              "credentialCategory": "certification",
+
+              "recognizedBy": { "@type": "Organization", "name": "PagerDuty" }
+
+            }
+
+          ],
+
+          "knowsAbout": [
+
+            "DevOps",
+
+            "Cloud Infrastructure",
+
+            "Amazon Web Services (AWS)",
+
+            "Kubernetes",
+
+            "Terraform",
+
+            "Docker",
+
+            "CI/CD Automation",
+
+            "Site Reliability Engineering (SRE)",
+
+            "Prometheus",
+
+            "Grafana",
+
+            "MinIO S3",
+
+            "Python",
+
+            "Next.js",
+
+            "Flutter",
+
+            "PostgreSQL & PostGIS",
+
+            "Artificial Intelligence Systems"
+
+          ]
+
         }
+
       ]
+
     }
+
     </script>
+
+
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" href="assets/icons/favicon.png?v=2">
@@ -250,7 +434,7 @@
                 <span class="inline-pill pill-terraform"><span class="pill-dot dot-terraform"></span>Terraform</span>,
                 and orchestrating microservices with
                 <span class="inline-pill pill-docker"><span class="pill-dot dot-docker"></span>Docker</span>
-                with deep AI and CI/CD integration. Currently building scalable platforms at BYOUR and developing autonomous AI agent workflows.
+                with deep AI and CI/CD integration. Currently co-founding <a href="https://dealshop.ie" target="_blank" rel="noopener" class="ref-link-accent">dealshop.ie</a>, architecting cloud infrastructure at BYOUR, and developing autonomous AI agent workflows.
             </p>
 
             <!-- Action CTA -->
@@ -263,7 +447,7 @@
                         </svg>
                         <span>View CV</span>
                     </a>
-                    <a href="docs/Artem.Rivnyi.CV.pdf" class="hero-btn-secondary" download="Artem.Rivnyi.CV.pdf" aria-label="Download CV as PDF (1.0 MB)" title="Download CV as PDF (1.0 MB)">
+                    <a href="docs/Artem.Rivnyi.CV.pdf" class="hero-btn-secondary" download="Artem.Rivnyi.CV.pdf" aria-label="Download CV as PDF (602 KB)" title="Download CV as PDF (602 KB)">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="7 10 12 15 17 10"></polyline>
@@ -406,7 +590,7 @@
                     <div class="card-content-wrap">
                         <h3 class="project-heading">DealShop (dealshop.ie) &mdash; Irish Bilingual Marketplace</h3>
                         <p class="project-summary">
-                            Commercial Irish marketplace &amp; automotive portal live at <strong>dealshop.ie</strong>. Features real-time Cartell NCT lookup, &euro;250 Stripe Escrow reservation holds, Vintage &amp; Classic taxonomy (&euro;56 tax protocol), Irish Consumer Rights Act (CRA 2022) statutory framework &amp; Shannon NVDF logbook provenance, SRE Circuit Breaker architecture with zero-downtime cutover engine, 100% Gaeilge/EN bilingual parity across 4,500+ keys, and native Flutter Android app on Google Play.
+                            Stage 1 Irish Motors marketplace for all 32 counties live at <strong>dealshop.ie</strong>. Features a live Revenue.ie WLTP VRT &amp; Import calculator, AI license plate-blurring &amp; verification workflows, real-time Cartell NCT lookup, &euro;250 Stripe Escrow reservation holds, Vintage &amp; Classic taxonomy (&euro;56 tax protocol), Irish Consumer Rights Act (CRA 2022) statutory framework &amp; Shannon NVDF logbook provenance, SRE Circuit Breaker with zero-downtime cutover engine, 100% Gaeilge/EN parity across 4,500+ keys, and native Flutter Android app on Google Play.
                         </p>
                         <div class="project-kpi-row">
                             <span class="kpi-chip"><span class="kpi-dot kpi-dot-green"></span>Live at dealshop.ie &amp; Google Play</span>
@@ -435,7 +619,6 @@
                         <div class="card-links-row">
                             <a href="https://dealshop.ie/" target="_blank" rel="noopener" class="ref-link" title="Visit live platform portal at dealshop.ie">dealshop.ie &#x2197;</a>
                             <a href="https://play.google.com/apps/testing/ie.dealshop.app" target="_blank" rel="noopener" class="ref-link" title="Google Play Closed Beta">Google Play &#x2197;</a>
-                            <a href="https://github.com/ArtemRivnyi/NextStep" target="_blank" rel="noopener" class="ref-link-secondary" title="View NextStep Architecture Source">Architecture Source &#x2197;</a>
                         </div>
                     </div>
                 </div>
@@ -893,7 +1076,7 @@
                             </div>
                         </div>
                         <p class="role-summary">
-                            Co-founded and engineered next-generation bilingual Irish marketplace (<a href="https://dealshop.ie" target="_blank" rel="noopener" class="ref-link-accent">dealshop.ie</a>) with Stripe Escrow Safe-Pay, &euro;250 vehicle hold protocol, Vintage &amp; Classic tax architecture (&euro;56 Motor Tax), and interactive Motors dealership map. Built Next.js 16 + Flutter cross-platform architecture with 6,000+ automated tests (5,629 Vitest + 329 Flutter + 191 E2E Playwright), SRE Circuit Breaker architecture with zero-downtime cutover engine, Irish Consumer Rights Act (CRA 2022) statutory framework &amp; Shannon NVDF logbook provenance, dual-layer telemetry (GA4 &amp; Microsoft Clarity), and 100% Irish Gaelic parity across 4,500+ synchronized keys (4,515 keys).
+                            Co-founded and engineered a bilingual Irish marketplace &amp; 32-county Motors portal (<a href="https://dealshop.ie" target="_blank" rel="noopener" class="ref-link-accent">dealshop.ie</a>) with a live Revenue.ie WLTP VRT &amp; Import calculator, AI plate-blurring &amp; verification workflows, Stripe Escrow Safe-Pay, &euro;250 vehicle hold protocol, Vintage &amp; Classic tax architecture (&euro;56 Motor Tax), and interactive dealership map. Built Next.js 16 + Flutter cross-platform architecture with 6,000+ automated tests (5,629 Vitest + 329 Flutter + 191 E2E Playwright), SRE Circuit Breaker architecture with zero-downtime cutover engine, Irish Consumer Rights Act (CRA 2022) statutory framework &amp; Shannon NVDF logbook provenance, dual-layer telemetry (GA4 &amp; Microsoft Clarity), and 100% Irish Gaelic parity across 4,500+ synchronized keys (4,515 keys).
                         </p>
                         <div class="role-tags">
                             <span class="mini-tag"><svg class="pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg> Next.js 16</span>
@@ -996,9 +1179,9 @@
                             <span class="mini-tag"><svg class="pill-icon" viewBox="0 0 24 24" fill="#00B489" aria-hidden="true"><path d="M22.695 4.297a3.807 3.807 0 00-5.29-.09.368.368 0 000 .533l.46.47a.363.363 0 00.474.032 2.182 2.182 0 012.86 3.291c-3.023 3.02-7.056-5.447-16.211-1.083a1.24 1.24 0 00-.534 1.745l1.571 2.713a1.238 1.238 0 001.681.461l.037-.02-.029.02.688-.384a16.083 16.083 0 002.193-1.635.384.384 0 01.499-.016.357.357 0 01.016.534 16.435 16.435 0 01-2.316 1.741H8.77l-.696.39a1.958 1.958 0 01-.963.25 1.987 1.987 0 01-1.726-.989L3.9 9.696C1.06 11.72-.686 15.603.26 20.522a.363.363 0 00.354.296h1.675a.363.363 0 00.37-.331 2.478 2.478 0 014.915 0 .36.36 0 00.357.317h1.638a.363.363 0 00.357-.317 2.478 2.478 0 014.914 0 .363.363 0 00.358.317h1.627a.363.363 0 00.363-.357c.037-2.294.656-4.93 2.42-6.25 6.108-4.57 4.502-8.486 3.088-9.9zm-6.229 6.901l-1.165-.584a.73.73 0 111.165.587z"/></svg> Gradle</span>
                         </div>
                         <div class="role-preview-trigger">
-                            <button type="button" class="inline-preview-btn lightbox-trigger" data-target="assets/astromind_demo.webp" data-caption="AstroMind — Mobile App QA &amp; Cordova Support (Google Play)" data-alt="AstroMind Google Play Listing">
-                                View Google Play Listing ↗
-                            </button>
+                            <a href="https://play.google.com/store/apps/details?id=com.astro.astromind" target="_blank" rel="noopener" class="inline-preview-btn">
+                                View on Google Play ↗
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -1664,6 +1847,8 @@
                     <span>Always automating</span>
                     <span class="sep">&bull;</span>
                     <span>Wicklow, Ireland</span>
+                    <span class="sep">&bull;</span>
+                    <a href="privacy.html" class="footer-privacy-link">Privacy</a>
                 </div>
             </div>
 
@@ -1717,7 +1902,7 @@
                         <span class="service-status-dot dot-green"></span>
                         <div>
                             <span class="service-name">artemrivnyi.com (Primary Origin)</span>
-                            <span class="service-meta">Nginx 1.25 Alpine in Docker &bull; Render Frankfurt</span>
+                            <span class="service-meta">Nginx 1.27 Alpine in Docker &bull; Render Frankfurt</span>
                         </div>
                     </div>
                     <span class="service-badge-healthy">200 OK</span>
@@ -1943,7 +2128,7 @@
                 </button>
                 <button type="button" class="cmd-item" data-action="nav-experience">
                     <span class="cmd-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-                    <span class="cmd-item-title">Jump to Experience (BYOUR &amp; Synergy)</span>
+                    <span class="cmd-item-title">Jump to Experience (DealShop, BYOUR &amp; Synergy)</span>
                     <span class="cmd-item-tag">Section</span>
                 </button>
                 <button type="button" class="cmd-item" data-action="open-github">
