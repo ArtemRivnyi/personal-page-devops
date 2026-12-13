@@ -570,11 +570,20 @@ function initAnalyticsTracking() {
         const href = link.getAttribute('href') || '';
 
         // 1. CV Download / View Tracking
-        if (href.includes('Artem.Rivnyi.CV.pdf') || href.includes('Artem.Rivnyi.CV.html') || (link.classList.contains('hero-btn-primary') && href.includes('CV'))) {
+        if (href.includes('Artem.Rivnyi.CV.pdf')) {
             if (typeof window.gtag === 'function') {
                 window.gtag('event', 'cv_download', {
                     event_category: 'recruitment',
-                    event_label: href.includes('.pdf') ? 'pdf_download' : 'html_view',
+                    event_label: 'pdf_download',
+                    link_url: href
+                });
+            }
+        } else if (href.includes('Artem.Rivnyi.CV.html')) {
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', 'cv_view', {
+                    event_category: 'recruitment',
+                    event_label: 'html_view',
+                    source_location: link.closest('.site-header') ? 'header_nav' : 'hero_cta',
                     link_url: href
                 });
             }
@@ -2340,5 +2349,16 @@ function initInteractiveNavigation() {
                 targetEl.classList.remove('section-flash-highlight');
             }, 1400);
         });
+    });
+
+    // Make certificate titles & credential ID rows open the certificate preview
+    document.addEventListener('click', (e) => {
+        const certHeader = e.target.closest('.cert-item-layout .cert-title-row, .cert-item-layout .role-meta');
+        if (!certHeader) return;
+        const layout = certHeader.closest('.cert-item-layout');
+        const previewBtn = layout ? layout.querySelector('.view-cert-btn') : null;
+        if (previewBtn) {
+            previewBtn.click();
+        }
     });
 }

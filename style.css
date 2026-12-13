@@ -2976,6 +2976,19 @@ body.light-theme .company-logo-byour {
     transform: scale(1.05);
 }
 
+.cert-item-layout .cert-title-row,
+.cert-item-layout .role-meta {
+    cursor: pointer;
+}
+
+.cert-item-layout .cert-title-row .role-title {
+    transition: color 0.18s ease;
+}
+
+.cert-item-layout .cert-title-row:hover .role-title {
+    color: var(--accent-cyan);
+}
+
 .cert-expand-badge {
     position: absolute;
     bottom: 4px;
@@ -3615,8 +3628,8 @@ body.light-theme .company-logo-byour {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 9px;
-    padding: 12px 7px;
+    gap: 2px;
+    padding: 7px 3px;
     background: rgb(15 23 42 / 80%);
     border: 1px solid var(--border-subtle);
     border-radius: 9999px;
@@ -3630,8 +3643,8 @@ body.light-theme .company-logo-byour {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 14px;
-    height: 14px;
+    width: 24px;
+    height: 22px;
     text-decoration: none;
     cursor: pointer;
     border-radius: 9999px;
