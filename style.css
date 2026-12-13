@@ -673,6 +673,13 @@ body.light-theme .site-header {
     opacity: 100%;
 }
 
+@media (hover: none) {
+    .featured-preview-box .preview-hover-play {
+        opacity: 90%;
+        background: rgb(0 0 0 / 12%);
+    }
+}
+
 .featured-preview-box:hover .preview-hover-circle {
     transform: scale(1.1);
 }
@@ -826,8 +833,9 @@ body.light-theme .video-sound-overlay.sound-active {
     .video-sound-overlay {
         top: 8px;
         right: 8px;
-        padding: 4px 10px;
-        font-size: 0.72rem;
+        padding: 6px 12px;
+        min-height: 36px;
+        font-size: 0.74rem;
     }
 }
 
@@ -3234,6 +3242,24 @@ body.light-theme .company-logo-byour {
 }
 
 /* Lightbox Modal */
+@keyframes lightbox-pop-in {
+    from {
+        opacity: 0%;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 100%;
+        transform: scale(1);
+    }
+}
+
+@keyframes lightbox-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 .lightbox-modal {
     position: fixed;
     inset: 0;
@@ -3241,7 +3267,9 @@ body.light-theme .company-logo-byour {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    overscroll-behavior: contain;
+    touch-action: pan-y;
 }
 
 .lightbox-modal[hidden] {
@@ -3251,54 +3279,85 @@ body.light-theme .company-logo-byour {
 .lightbox-backdrop {
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / 85%);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    background: rgb(6 10 18 / 88%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    touch-action: none;
 }
 
 .lightbox-dialog {
     position: relative;
     z-index: 2;
-    max-width: 90vw;
-    max-height: 90vh;
+    max-width: min(92vw, 1140px);
+    max-height: 92dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
+    animation: lightbox-pop-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.lightbox-close {
+@media (prefers-reduced-motion: reduce) {
+    .lightbox-dialog {
+        animation: none;
+    }
+}
+
+.lightbox-topbar {
     position: absolute;
-    top: -44px;
+    top: -48px;
     right: 0;
-    width: 38px;
-    height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 12;
+}
+
+.lightbox-close,
+.lightbox-tool-btn {
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background: rgb(22 27 34 / 85%);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
+    background: rgb(15 23 42 / 86%);
+    border: 1px solid rgb(255 255 255 / 22%);
+    color: #f8fafc;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
     cursor: pointer;
     line-height: 1;
-    transition: all 0.2s ease;
-    z-index: 10;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 45%);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-tap-highlight-color: transparent;
 }
 
-.lightbox-close:hover {
-    background: var(--bg-elevated);
-    border-color: var(--accent-blue);
-    color: var(--accent-blue);
-    transform: scale(1.08);
+.lightbox-tool-btn[hidden] {
+    display: none;
 }
 
-.lightbox-close:focus {
+.lightbox-close:hover,
+.lightbox-tool-btn:hover {
+    background: rgb(30 41 59 / 95%);
+    border-color: #38bdf8;
+    color: #38bdf8;
+    transform: scale(1.06);
+}
+
+.lightbox-tool-btn.is-active {
+    background: rgb(2 132 199 / 90%);
+    border-color: #38bdf8;
+    color: #fff;
+}
+
+.lightbox-close:focus,
+.lightbox-tool-btn:focus {
     outline: none;
 }
 
-.lightbox-close:focus-visible {
-    outline: 2px solid var(--accent-blue);
+.lightbox-close:focus-visible,
+.lightbox-tool-btn:focus-visible {
+    outline: 2px solid #38bdf8;
     outline-offset: 2px;
 }
 
@@ -3309,21 +3368,22 @@ body.light-theme .company-logo-byour {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: rgb(22 27 34 / 85%);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    font-size: 1.5rem;
+    background: rgb(15 23 42 / 82%);
+    border: 1px solid rgb(255 255 255 / 22%);
+    color: #f8fafc;
     line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
     z-index: 10;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 45%);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     -webkit-user-select: none;
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .lightbox-nav-btn[hidden] {
@@ -3339,10 +3399,10 @@ body.light-theme .company-logo-byour {
 }
 
 .lightbox-nav-btn:hover {
-    background: var(--bg-elevated);
-    border-color: var(--accent-blue);
-    color: var(--accent-blue);
-    transform: translateY(-50%) scale(1.1);
+    background: rgb(30 41 59 / 95%);
+    border-color: #38bdf8;
+    color: #38bdf8;
+    transform: translateY(-50%) scale(1.08);
 }
 
 .lightbox-nav-btn:focus {
@@ -3350,31 +3410,75 @@ body.light-theme .company-logo-byour {
 }
 
 .lightbox-nav-btn:focus-visible {
-    outline: 2px solid var(--accent-blue);
+    outline: 2px solid #38bdf8;
     outline-offset: 2px;
 }
 
 .lightbox-image-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     max-width: 100%;
-    max-height: 80vh;
+    max-height: 78dvh;
     overflow: hidden;
-    border-radius: 8px;
-    box-shadow: 0 16px 48px rgb(0 0 0 / 60%);
+    border-radius: 12px;
+    background: rgb(10 14 23 / 65%);
+    border: 1px solid rgb(255 255 255 / 12%);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 65%);
+}
+
+.lightbox-image-wrap.is-zoomed {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.lightbox-loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(10 14 23 / 55%);
+    z-index: 4;
+    pointer-events: none;
+}
+
+.lightbox-loader[hidden] {
+    display: none;
+}
+
+.lightbox-spinner {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid rgb(255 255 255 / 20%);
+    border-top-color: #38bdf8;
+    animation: lightbox-spin 0.75s linear infinite;
 }
 
 .lightbox-img {
     max-width: 100%;
-    max-height: 80vh;
+    max-height: 78dvh;
     display: block;
     object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-origin: center center;
+}
+
+.lightbox-img.is-zoomed {
+    transform: scale(1.75);
+    cursor: zoom-out;
 }
 
 .lightbox-video {
-    max-width: 90vw;
-    max-height: 80vh;
+    width: min(90vw, 1040px);
+    max-height: 78dvh;
+    aspect-ratio: 16 / 9;
     display: block;
     outline: none;
-    border-radius: 8px;
+    border-radius: 12px;
     background: #000;
 }
 
@@ -3385,9 +3489,19 @@ body.light-theme .company-logo-byour {
 
 .lightbox-caption {
     color: #f0f6fc;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
     margin-top: 12px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: rgb(15 23 42 / 72%);
+    border: 1px solid rgb(255 255 255 / 12%);
+    max-width: min(90vw, 760px);
     text-align: center;
+}
+
+.lightbox-caption:empty {
+    display: none;
 }
 
 /* Copy Toast */
@@ -3764,12 +3878,39 @@ body.light-theme .mobile-back-to-top:hover {
         display: inline-flex;
     }
 
+    .lightbox-topbar {
+        position: fixed;
+        top: max(12px, env(safe-area-inset-top));
+        right: max(12px, env(safe-area-inset-right));
+    }
+
+    .lightbox-close,
+    .lightbox-tool-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .lightbox-dialog {
+        max-width: 96vw;
+    }
+
+    .lightbox-video {
+        width: 94vw;
+        max-height: 70dvh;
+    }
+
     .lightbox-prev-btn {
         left: 8px;
     }
 
     .lightbox-next-btn {
         right: 8px;
+    }
+
+    .lightbox-caption {
+        font-size: 0.8rem;
+        border-radius: 12px;
+        padding: 8px 12px;
     }
 
     .nav-menu {

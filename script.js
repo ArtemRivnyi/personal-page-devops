@@ -1081,12 +1081,16 @@ function initLightbox() {
     const backdrop = document.getElementById('lightbox-backdrop');
     const prevBtn = document.getElementById('lightbox-prev-btn');
     const nextBtn = document.getElementById('lightbox-next-btn');
+    const zoomBtn = document.getElementById('lightbox-zoom-btn');
+    const loader = document.getElementById('lightbox-loader');
+    const mediaWrap = document.getElementById('lightbox-media-wrap');
 
     if (!modal || !img) return;
 
     let lastActiveTrigger = null;
     let galleryItems = [];
     let galleryIndex = -1;
+    let isZoomed = false;
 
     const tournamentGalleryItems = [
         { src: 'assets/tournament/cups_trophies.jpg', alt: 'Official Tournament Trophies with Red Bull', caption: 'Official Trophies • Red Bull & Yalantis Sponsored' },
@@ -1094,6 +1098,66 @@ function initLightbox() {
         { src: 'assets/tournament/img_2.jpg', alt: 'Live Matches & Red Bull Awards', caption: 'CS:GO & Dota 2 Finals • Live Broadcast' },
         { src: 'assets/tournament/img_7.jpg', alt: 'Awards Ceremony', caption: 'Awards Ceremony • University Champions' }
     ];
+
+    function setLoading(loading) {
+        if (!loader) return;
+        if (loading) {
+            loader.removeAttribute('hidden');
+        } else {
+            loader.setAttribute('hidden', '');
+        }
+    }
+
+    function setZoom(zoomState) {
+        isZoomed = Boolean(zoomState);
+        img.classList.toggle('is-zoomed', isZoomed);
+        if (mediaWrap) mediaWrap.classList.toggle('is-zoomed', isZoomed);
+        if (zoomBtn) {
+            zoomBtn.classList.toggle('is-active', isZoomed);
+            zoomBtn.setAttribute('aria-pressed', String(isZoomed));
+        }
+    }
+
+    function stopLightboxVideo() {
+        if (!video) return;
+        if (typeof video.pause === 'function') video.pause();
+        video.removeAttribute('src');
+        video.removeAttribute('poster');
+        if (typeof video.load === 'function') {
+            try {
+                video.load();
+            } catch {
+                // Ignore in jsdom/mock environments
+            }
+        }
+        video.setAttribute('hidden', '');
+    }
+
+    if (img) {
+        img.addEventListener('load', () => setLoading(false));
+        img.addEventListener('error', () => setLoading(false));
+        img.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!img.hasAttribute('hidden')) {
+                setZoom(!isZoomed);
+            }
+        });
+    }
+
+    if (video) {
+        video.addEventListener('loadeddata', () => setLoading(false));
+        video.addEventListener('canplay', () => setLoading(false));
+        video.addEventListener('error', () => setLoading(false));
+    }
+
+    if (zoomBtn) {
+        zoomBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!img.hasAttribute('hidden')) {
+                setZoom(!isZoomed);
+            }
+        });
+    }
 
     function syncBackgroundStack(idx) {
         const dots = document.querySelectorAll('.stack-dot');
@@ -1106,14 +1170,14 @@ function initLightbox() {
         if (!galleryItems.length) return;
         galleryIndex = ((idx % galleryItems.length) + galleryItems.length) % galleryItems.length;
         const current = galleryItems[galleryIndex];
-        if (video) {
-            if (typeof video.pause === 'function') video.pause();
-            video.src = '';
-            video.setAttribute('hidden', '');
-        }
+        stopLightboxVideo();
+        setZoom(false);
+        if (zoomBtn) zoomBtn.removeAttribute('hidden');
+        setLoading(true);
         img.removeAttribute('hidden');
         img.src = current.src;
         img.alt = current.alt || 'Fullscreen preview';
+        if (img.complete) setLoading(false);
         if (caption) {
             const baseCaption = current.caption || current.alt || '';
             caption.textContent = galleryItems.length > 1
@@ -1127,6 +1191,7 @@ function initLightbox() {
         lastActiveTrigger = triggerEl || document.activeElement;
         galleryItems = items;
         galleryIndex = activeIdx;
+        setZoom(false);
 
         // Silence background media so audio never plays from two sources
         document.querySelectorAll('video, audio').forEach((mediaEl) => {
@@ -1139,8 +1204,20 @@ function initLightbox() {
 
         if (isVideo && video) {
             img.setAttribute('hidden', '');
+            if (zoomBtn) zoomBtn.setAttribute('hidden', '');
+            setLoading(true);
             video.removeAttribute('hidden');
+            if (src.includes('byour_')) {
+                video.poster = 'assets/byour_demo_poster.webp';
+            }
             video.src = src;
+            if (typeof video.load === 'function') {
+                try {
+                    video.load();
+                } catch {
+                    // Ignore in mock or restricted environments
+                }
+            }
             try {
                 video.currentTime = 0;
             } catch {
@@ -1149,15 +1226,18 @@ function initLightbox() {
             if (typeof video.play === 'function') {
                 const playPromise = video.play();
                 if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(() => {});
+                    playPromise.catch(() => {
+                        video.muted = true;
+                        const mutedRetry = video.play();
+                        if (mutedRetry && typeof mutedRetry.catch === 'function') {
+                            mutedRetry.catch(() => setLoading(false));
+                        }
+                    });
                 }
             }
         } else {
-            if (video) {
-                if (typeof video.pause === 'function') video.pause();
-                video.src = '';
-                video.setAttribute('hidden', '');
-            }
+            stopLightboxVideo();
+            if (zoomBtn) zoomBtn.removeAttribute('hidden');
             img.removeAttribute('hidden');
         }
 
@@ -1169,8 +1249,10 @@ function initLightbox() {
             if (prevBtn) prevBtn.setAttribute('hidden', '');
             if (nextBtn) nextBtn.setAttribute('hidden', '');
             if (!isVideo) {
+                setLoading(true);
                 img.src = src;
                 img.alt = alt || 'Fullscreen preview';
+                if (img.complete) setLoading(false);
             }
             if (caption) {
                 caption.textContent = captionText || alt || '';
@@ -1179,17 +1261,17 @@ function initLightbox() {
 
         modal.removeAttribute('hidden');
         document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
         if (closeBtn) closeBtn.focus();
     }
 
     function closeLightbox() {
         modal.setAttribute('hidden', '');
         document.body.style.overflow = '';
-        if (video) {
-            if (typeof video.pause === 'function') video.pause();
-            video.src = '';
-            video.setAttribute('hidden', '');
-        }
+        document.documentElement.style.overflow = '';
+        setZoom(false);
+        setLoading(false);
+        stopLightboxVideo();
         // Resume background featured video preview playback
         const featuredVideo = document.querySelector('.featured-video');
         if (featuredVideo && typeof featuredVideo.play === 'function') {
@@ -1249,12 +1331,14 @@ function initLightbox() {
 
         if (e.key === 'Escape') {
             closeLightbox();
+        } else if ((e.key === 'z' || e.key === 'Z') && !img.hasAttribute('hidden')) {
+            setZoom(!isZoomed);
         } else if ((e.key === 'ArrowLeft' || e.key === 'Left') && galleryItems.length > 1) {
             renderGalleryItem(galleryIndex - 1);
         } else if ((e.key === 'ArrowRight' || e.key === 'Right') && galleryItems.length > 1) {
             renderGalleryItem(galleryIndex + 1);
         } else if (e.key === 'Tab') {
-            const focusable = [closeBtn, prevBtn, nextBtn].filter((el) => el && !el.hasAttribute('hidden'));
+            const focusable = [zoomBtn, closeBtn, prevBtn, nextBtn].filter((el) => el && !el.hasAttribute('hidden'));
             if (focusable.length > 1) {
                 const first = focusable[0];
                 const last = focusable[focusable.length - 1];
@@ -1279,11 +1363,14 @@ function initLightbox() {
     }, { passive: true });
 
     modal.addEventListener('touchend', (e) => {
-        if (galleryItems.length <= 1) return;
         if (e.changedTouches && e.changedTouches.length === 1) {
             const deltaX = e.changedTouches[0].clientX - touchStartX;
             const deltaY = e.changedTouches[0].clientY - touchStartY;
-            if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+            if (!isZoomed && deltaY > 85 && Math.abs(deltaY) > Math.abs(deltaX) * 1.5) {
+                closeLightbox();
+                return;
+            }
+            if (galleryItems.length > 1 && Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
                 if (deltaX < 0) {
                     renderGalleryItem(galleryIndex + 1);
                 } else {
