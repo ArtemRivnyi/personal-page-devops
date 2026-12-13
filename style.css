@@ -380,8 +380,12 @@ body.light-theme .site-header {
     background: var(--bg-secondary);
     border: 1px solid var(--border-subtle);
     vertical-align: baseline;
-    margin: 0 1px 0 2px;
+    margin: 0 0 0 2px;
     transition: border-color 0.15s, background-color 0.15s;
+}
+
+.pill-punct-group {
+    white-space: nowrap;
 }
 
 .inline-pill:hover {
@@ -402,6 +406,29 @@ body.light-theme .site-header {
 .dot-terraform { background: #844fba; }
 
 .dot-docker { background: #2496ed; }
+
+.ref-link-accent {
+    color: var(--accent-cyan);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: rgb(56 189 248 / 45%);
+    text-underline-offset: 3px;
+    transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.ref-link-accent:hover {
+    color: #7dd3fc;
+    text-decoration-color: currentcolor;
+}
+
+body.light-theme .ref-link-accent {
+    color: #0284c7;
+    text-decoration-color: rgb(2 132 199 / 40%);
+}
+
+body.light-theme .ref-link-accent:hover {
+    color: #0369a1;
+}
 
 .dot-python { background: #3776ab; }
 
@@ -1901,7 +1928,7 @@ body.light-theme .kpi-chip {
 }
 
 .caption-shuffle-tag {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     color: var(--accent-blue);
     background: rgb(13 17 23 / 80%);
     padding: 3px 8px;
@@ -2997,7 +3024,7 @@ body.light-theme .company-logo-byour {
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
     color: #f0f6fc;
-    font-size: 0.65rem;
+    font-size: 0.72rem;
     font-weight: 600;
     padding: 2px 6px;
     border-radius: 4px;
@@ -3646,6 +3673,7 @@ body.light-theme .company-logo-byour {
     width: 24px;
     height: 22px;
     text-decoration: none;
+    color: inherit;
     cursor: pointer;
     border-radius: 9999px;
     transition: transform 0.2s ease;
