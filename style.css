@@ -3511,8 +3511,13 @@ body.light-theme .company-logo-byour {
 }
 
 .lightbox-image-wrap.is-zoomed {
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+}
+
+.lightbox-image-wrap.is-zoomed.is-panning {
+    cursor: grabbing;
 }
 
 .lightbox-loader {
@@ -3545,13 +3550,21 @@ body.light-theme .company-logo-byour {
     display: block;
     object-fit: contain;
     cursor: zoom-in;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    will-change: transform;
     transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
     transform-origin: center center;
 }
 
 .lightbox-img.is-zoomed {
-    transform: scale(1.75);
-    cursor: zoom-out;
+    cursor: grab;
+}
+
+.lightbox-img.is-zoomed.is-panning {
+    transition: none;
+    cursor: grabbing;
 }
 
 .lightbox-video {

@@ -1100,6 +1100,15 @@ function initLightbox() {
     let galleryItems = [];
     let galleryIndex = -1;
     let isZoomed = false;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let dragMoved = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let panStartX = 0;
+    let panStartY = 0;
+    const ZOOM_SCALE = 1.85;
 
     const tournamentGalleryItems = [
         { src: 'assets/tournament/cups_trophies.jpg', alt: 'Official Tournament Trophies with Red Bull', caption: 'Official Trophies • Red Bull & Yalantis Sponsored' },
@@ -1117,10 +1126,50 @@ function initLightbox() {
         }
     }
 
-    function setZoom(zoomState) {
+    function clampPan(x, y) {
+        const w = img.offsetWidth || 0;
+        const h = img.offsetHeight || 0;
+        const maxX = Math.max(0, (w * (ZOOM_SCALE - 1)) / 2);
+        const maxY = Math.max(0, (h * (ZOOM_SCALE - 1)) / 2);
+        return {
+            x: Math.max(-maxX, Math.min(maxX, x)),
+            y: Math.max(-maxY, Math.min(maxY, y))
+        };
+    }
+
+    function applyZoomTransform() {
+        if (!isZoomed) {
+            img.style.transform = '';
+            return;
+        }
+        const clamped = clampPan(panX, panY);
+        panX = clamped.x;
+        panY = clamped.y;
+        img.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${ZOOM_SCALE})`;
+    }
+
+    function setDraggingState(dragging) {
+        isDragging = dragging;
+        img.classList.toggle('is-panning', dragging);
+        if (mediaWrap) mediaWrap.classList.toggle('is-panning', dragging);
+    }
+
+    function setZoom(zoomState, focusX = null, focusY = null) {
         isZoomed = Boolean(zoomState);
+        if (isZoomed && focusX !== null && focusY !== null && typeof img.getBoundingClientRect === 'function') {
+            const rect = img.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            panX = (centerX - focusX) * (ZOOM_SCALE - 1);
+            panY = (centerY - focusY) * (ZOOM_SCALE - 1);
+        } else {
+            panX = 0;
+            panY = 0;
+        }
+        setDraggingState(false);
         img.classList.toggle('is-zoomed', isZoomed);
         if (mediaWrap) mediaWrap.classList.toggle('is-zoomed', isZoomed);
+        applyZoomTransform();
         if (zoomBtn) {
             zoomBtn.classList.toggle('is-active', isZoomed);
             zoomBtn.setAttribute('aria-pressed', String(isZoomed));
@@ -1145,10 +1194,63 @@ function initLightbox() {
     if (img) {
         img.addEventListener('load', () => setLoading(false));
         img.addEventListener('error', () => setLoading(false));
+        img.addEventListener('dragstart', (e) => e.preventDefault());
+        img.addEventListener('mousedown', (e) => {
+            if (!isZoomed || e.button !== 0) return;
+            e.preventDefault();
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            panStartX = panX;
+            panStartY = panY;
+            dragMoved = false;
+            setDraggingState(true);
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging || !isZoomed) return;
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+                dragMoved = true;
+            }
+            panX = panStartX + dx;
+            panY = panStartY + dy;
+            applyZoomTransform();
+        });
+        window.addEventListener('mouseup', () => {
+            if (isDragging) setDraggingState(false);
+        });
+        img.addEventListener('touchstart', (e) => {
+            if (!isZoomed || !e.touches || e.touches.length !== 1) return;
+            dragStartX = e.touches[0].clientX;
+            dragStartY = e.touches[0].clientY;
+            panStartX = panX;
+            panStartY = panY;
+            dragMoved = false;
+            setDraggingState(true);
+        }, { passive: true });
+        img.addEventListener('touchmove', (e) => {
+            if (!isDragging || !isZoomed || !e.touches || e.touches.length !== 1) return;
+            e.preventDefault();
+            const dx = e.touches[0].clientX - dragStartX;
+            const dy = e.touches[0].clientY - dragStartY;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+                dragMoved = true;
+            }
+            panX = panStartX + dx;
+            panY = panStartY + dy;
+            applyZoomTransform();
+        }, { passive: false });
+        img.addEventListener('touchend', () => {
+            if (isDragging) setDraggingState(false);
+        }, { passive: true });
         img.addEventListener('click', (e) => {
             e.stopPropagation();
+            if (dragMoved) {
+                dragMoved = false;
+                return;
+            }
             if (!img.hasAttribute('hidden')) {
-                setZoom(!isZoomed);
+                setZoom(!isZoomed, e.clientX, e.clientY);
             }
         });
     }
@@ -1379,7 +1481,7 @@ function initLightbox() {
                 closeLightbox();
                 return;
             }
-            if (galleryItems.length > 1 && Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+            if (!isZoomed && galleryItems.length > 1 && Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
                 if (deltaX < 0) {
                     renderGalleryItem(galleryIndex + 1);
                 } else {
