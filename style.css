@@ -510,6 +510,50 @@ body.light-theme .site-header {
     border-radius: 20px;
     background: var(--bg-secondary);
     border: 1px solid var(--border-subtle);
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.availability-status-pill:hover {
+    border-color: var(--accent-green);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+.hero-proof-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.hero-proof-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.hero-proof-chip:hover {
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+.hero-proof-val {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.hero-proof-sep {
+    opacity: 50%;
 }
 
 .pulsing-green-dot {
@@ -1357,17 +1401,8 @@ body.light-theme .media-sound-btn.sound-active {
     background: rgb(255 255 255 / 4%);
     border: 1px solid rgb(255 255 255 / 8%);
     color: var(--text-secondary);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     cursor: default;
-}
-
-.mini-icon-box:hover {
-    background: rgb(255 255 255 / 10%);
-    border-color: rgb(255 255 255 / 22%);
-    color: #fff;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
 }
 
 body:not(.dark-theme) .mini-icon-box,
@@ -1375,14 +1410,6 @@ body.light-theme .mini-icon-box {
     background: #f1f5f9;
     border-color: rgb(31 35 40 / 12%);
     color: var(--text-primary);
-}
-
-body:not(.dark-theme) .mini-icon-box:hover,
-body.light-theme .mini-icon-box:hover {
-    background: #e2e8f0;
-    border-color: rgb(31 35 40 / 25%);
-    color: var(--accent-blue);
-    box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
 }
 
 .mini-icon-box svg {
@@ -1628,15 +1655,30 @@ body.light-theme .kpi-chip {
     border-radius: 8px;
     border: 1px solid var(--border-subtle);
     background: var(--card-bg);
+    font-family: inherit;
     font-size: 0.88rem;
     font-weight: 500;
     color: var(--text-primary);
-    transition: transform 0.15s, border-color 0.15s;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
 .tech-pill-item:hover {
     transform: translateY(-2px);
     border-color: var(--border-hover);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 18%);
+}
+
+.tech-pill-item:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+.section-flash-highlight {
+    outline: 2px solid rgb(56 189 248 / 55%);
+    outline-offset: 8px;
+    border-radius: 12px;
+    transition: outline-color 0.4s ease;
 }
 
 /* Two-Column Minimalist Timeline (Experience, Certifications, Education) */

@@ -2179,6 +2179,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 20. Featured Video Autoplay and Viewport Observation
     initFeaturedVideo();
+
+    // 21. Smooth Scroll on Brand Monogram & Interactive Tech Pills
+    initInteractiveNavigation();
 });
 
 function initAdminModeNotification() {
@@ -2310,4 +2313,32 @@ function initFeaturedVideo() {
             playPromise.catch(() => {});
         }
     }
+}
+
+// 21. Brand Monogram Smooth Top Scroll & Interactive Tech Pill Jumps
+function initInteractiveNavigation() {
+    const brand = document.querySelector('.brand-monogram');
+    if (brand) {
+        brand.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    document.querySelectorAll('.tech-pill-item[data-jump]').forEach((pill) => {
+        pill.addEventListener('click', () => {
+            const targetSelector = pill.getAttribute('data-jump');
+            if (!targetSelector) return;
+            const targetEl = document.querySelector(targetSelector);
+            if (!targetEl) return;
+            const headerOffset = 72;
+            const elementPosition = targetEl.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.scrollY - headerOffset;
+            window.scrollTo({ top: Math.max(0, offsetPosition), behavior: 'smooth' });
+            targetEl.classList.add('section-flash-highlight');
+            setTimeout(() => {
+                targetEl.classList.remove('section-flash-highlight');
+            }, 1400);
+        });
+    });
 }
