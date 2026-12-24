@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UA-IE Car Scout Architecture — Artem Rivnyi</title>
-    <meta name="description" content="Technical Case Study: Building a Cross-Border Market Intelligence & Real-Time Tax Clearance Engine with Node.js, Puppeteer Stealth, and Redis by Artem Rivnyi.">
+    <meta name="description" content="How Car Scout searches Ukrainian and Irish car listings together and estimates what it costs to import a car to Ireland.">
     <link rel="canonical" href="https://artemrivnyi.com/docs/ua-ie-car-scout-architecture.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" href="../assets/icons/favicon.png?v=2">
@@ -12,16 +12,16 @@
     <meta property="og:site_name" content="Artem Rivnyi">
     <meta property="og:url" content="https://artemrivnyi.com/docs/ua-ie-car-scout-architecture.html">
     <meta property="og:title" content="UA-IE Car Scout Architecture — Artem Rivnyi">
-    <meta property="og:description" content="Technical Case Study: Real-Time Automotive Market Scraping, Anti-Bot Evasion, and Irish Revenue Tax Calculations.">
+    <meta property="og:description" content="How Car Scout searches Ukrainian and Irish car listings together and estimates what it costs to import a car to Ireland.">
     <meta property="og:image" content="https://artemrivnyi.com/assets/carscout_demo.webp">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="UA-IE Car Scout Architecture — Artem Rivnyi">
-    <meta name="twitter:description" content="Cross-border market intelligence engine aggregating 6 automotive marketplaces with sub-second Redis caching.">
+    <meta name="twitter:description" content="How Car Scout searches Ukrainian and Irish car listings together and estimates what it costs to import a car to Ireland.">
     <meta name="twitter:image" content="https://artemrivnyi.com/assets/carscout_demo.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="case-study.css?v=2026.10.21.5">
+    <link rel="stylesheet" href="case-study.css?v=2026.12.24">
 
     <!-- Google Analytics loads only after the visitor accepts -->
     <script src="../assets/consent.js" data-event="case_study_view" data-label="ua_ie_car_scout" defer></script>
@@ -50,7 +50,7 @@
         </nav>
 
         <article>
-            <h1>UA-IE Car Scout: Cross-Border Market Intelligence &amp; Real-Time Tax Clearance Engine</h1>
+            <h1>Searching seven car sites at once and pricing the import</h1>
 
             <div class="meta-line">
                 <span>By <strong><a href="https://artemrivnyi.com">Artem Rivnyi</a></strong></span>
@@ -62,224 +62,112 @@
                 <span>Reference: <a href="https://github.com/ArtemRivnyi/ua-ie-car-scout" target="_blank" rel="noopener">ua-ie-car-scout ↗</a></span>
             </div>
 
-            <div class="case-telemetry-strip" aria-label="System Telemetry Indicators">
-                <div class="telemetry-pill">
-                    <span class="telemetry-dot live" aria-hidden="true"></span>
-                    <span>Status:</span>
-                    <strong>Production Live</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>Cache Hit SLA:</span>
-                    <strong>&lt;240ms</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>Portals Synced:</span>
-                    <strong>6 Marketplaces</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>Tax Precision:</span>
-                    <strong>Irish Revenue VRT &bull; 100%</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>Automated Tests:</span>
-                    <strong>172 Passing</strong>
-                </div>
-            </div>
-
             <p>
-                Importing a motor vehicle across European borders requires evaluating intricate financial formulas: market price differences, currency exchange fluctuations, customs clearance duties, shipping logistics, and statutory registration taxes (such as Ireland's Vehicle Registration Tax &amp; VAT). 
+                Car Scout searches Ukrainian and Irish car listings from one form and estimates what a car would cost after import to Ireland. Everything here can be checked in the <a href="https://github.com/ArtemRivnyi/ua-ie-car-scout" target="_blank" rel="noopener">public repository</a>.
             </p>
 
-            <p>
-                Buyers and commercial dealerships typically lose days manually sifting through disjointed portals across different languages and currencies. <strong>UA-IE Car Scout</strong> was engineered to solve this through a distributed real-time meta-search engine and tax calculation engine, aggregating listings from 6 major automotive marketplaces across Ukraine and Ireland.
-            </p>
-
-            <h2>1. Architectural Blueprint</h2>
-            <p>The system is built as a modular monorepo combining a high-performance React frontend with an Express scraper service, resilient Redis cache, and live banking exchange rate sync:</p>
-
+            <h2>1. What happens to a search</h2>
             <div class="arch-flow-card">
-                <div class="arch-flow-header">
-                    <span class="arch-flow-title">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                        Distributed Multi-Tier Meta-Search Pipeline
-                    </span>
-                    <span class="arch-flow-status"><span class="pulse-dot"></span> 6 Portals Synced</span>
-                </div>
-                <div class="arch-live-ticker" aria-live="polite">
-                    <span class="ticker-pulse" aria-hidden="true"></span>
-                    <span class="ticker-text">Pipeline Telemetry: Standby &bull; Click &quot;Simulate Live Flow&quot; to trace search orchestration</span>
-                </div>
                 <div class="arch-nodes-container">
                     <div class="arch-node">
                         <div class="arch-node-main">
-                            <span class="arch-node-icon">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                            </span>
-                            <span class="arch-node-name">React 18 / Vite SPA Client</span>
+                            <span class="arch-node-name">Search form</span>
                         </div>
-                        <span class="arch-node-tag">User Parameterized Query</span>
+                        <span class="arch-node-tag">React</span>
                     </div>
-
                     <div class="arch-flow-connector" aria-hidden="true">
                         <div class="connector-line"></div>
-                        <span class="connector-pill">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                            REST API / JSON
-                        </span>
                         <div class="connector-arrow">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                     </div>
-
                     <div class="arch-node">
                         <div class="arch-node-main">
-                            <span class="arch-node-icon">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                            </span>
-                            <span class="arch-node-name">Express Ingestion &amp; Redis Cache</span>
+                            <span class="arch-node-name">Check for a recent result</span>
                         </div>
-                        <span class="arch-node-tag">TTL: 1h &bull; &lt;240ms Cache Hit</span>
+                        <span class="arch-node-tag">Kept in memory for 10 minutes</span>
                     </div>
-
-                    <div class="arch-flow-connector" aria-hidden="true">
-                        <div class="connector-line"></div>
-                        <span class="connector-pill">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
-                            Cache Miss Orchestration
-                        </span>
-                        <div class="connector-arrow">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </div>
-
-                    <div class="arch-branches">
-                        <div class="arch-branch-card primary">
-                            <div class="arch-branch-header">
-                                <span class="arch-branch-title">Cheerio Fast HTTP</span>
-                                <span class="arch-branch-badge primary">Static Portals</span>
-                            </div>
-                            <p class="arch-branch-desc">Sub-150ms lightweight extraction for static classifieds (RST.ua, CARS.ua) without browser overhead.</p>
-                        </div>
-
-                        <div class="arch-branch-card fallback">
-                            <div class="arch-branch-header">
-                                <span class="arch-branch-title">Puppeteer Stealth Pool</span>
-                                <span class="arch-branch-badge fallback">Cloudflare Protected</span>
-                            </div>
-                            <p class="arch-branch-desc">Headless Chromium pool with fingerprint rotation and anti-bot evasions (DoneDeal, Auto.RIA).</p>
-                        </div>
-                    </div>
-
                     <div class="arch-flow-connector" aria-hidden="true">
                         <div class="connector-line"></div>
                         <div class="connector-arrow">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                     </div>
-
                     <div class="arch-node">
                         <div class="arch-node-main">
-                            <span class="arch-node-icon">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                            </span>
-                            <span class="arch-node-name">National Bank FX API &amp; Irish Revenue Tax Engine</span>
+                            <span class="arch-node-name">Query the chosen sites at the same time</span>
                         </div>
-                        <span class="arch-node-tag">VRT + Customs 6.5% + VAT 23%</span>
+                        <span class="arch-node-tag">Express</span>
+                    </div>
+                    <div class="arch-flow-connector" aria-hidden="true">
+                        <div class="connector-line"></div>
+                        <div class="connector-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-main">
+                            <span class="arch-node-name">Convert prices to euro</span>
+                        </div>
+                        <span class="arch-node-tag">Exchange rates kept for 12 hours</span>
+                    </div>
+                    <div class="arch-flow-connector" aria-hidden="true">
+                        <div class="connector-line"></div>
+                        <div class="connector-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-main">
+                            <span class="arch-node-name">Remove duplicates and compare prices</span>
+                        </div>
+                        <span class="arch-node-tag">Average, median, outliers</span>
                     </div>
                 </div>
             </div>
 
-            <h2>2. Core Engineering Challenges &amp; Solutions</h2>
+            <p>
+                The Ukrainian sites are AUTO.RIA, RST, OLX and CARS.ua. The Irish ones are DoneDeal, CarsIreland and Carzone. AUTO.RIA is queried through its API, the other six are read from their web pages. If one site fails, the others still return results.
+            </p>
 
-            <h3>A. Bypassing Sophisticated Anti-Bot &amp; Cloudflare Defenses</h3>
+            <h2>2. Reading six different websites</h2>
             <p>
-                Major classified platforms employ Cloudflare WAF, browser fingerprinting, and dynamic JavaScript hydration. Plain <code>curl</code> or standard Axios requests are blocked immediately with HTTP 403.
+                Each site has its own reader in <a href="https://github.com/ArtemRivnyi/ua-ie-car-scout/tree/main/server/scrapers" target="_blank" rel="noopener">server/scrapers</a>. It opens the page in headless Chromium first and falls back to a plain HTTP request if the browser is not available. Some sites build the page from embedded JSON, so the reader uses that data where it can and the HTML where it cannot.
             </p>
+
+            <h2>3. The same car on two sites</h2>
             <p>
-                To resolve this without expensive commercial proxy services, the backend implements a <strong>Dual-Tier Scraping Architecture</strong>:
+                Sellers often post one car on several sites. Two listings are merged only if they come from different sites, share the make and year, and their prices are within 3% with mileage within 5,000 km. If the mileage is missing, prices must be within 2%. The rules are in <a href="https://github.com/ArtemRivnyi/ua-ie-car-scout/blob/main/server/services/dedupService.js" target="_blank" rel="noopener">dedupService.js</a>.
             </p>
+
+            <h2>4. Import cost</h2>
+            <p>
+                The calculator adds shipping (€1,400 by default), 6.5% customs duty, 23% VAT, VRT and a NOx levy for diesel cars. VRT depends on CO₂ emissions; if they are unknown, it uses 20%. The result is an estimate, because Revenue sets the taxable value of each car itself. The formula is in <a href="https://github.com/ArtemRivnyi/ua-ie-car-scout/blob/main/src/services/importCalcService.js" target="_blank" rel="noopener">importCalcService.js</a>.
+            </p>
+
+            <h2>5. How it is tested</h2>
+            <p>
+                172 automated tests cover the API, page readers, currency conversion, duplicate rules and calculator. They run against sample pages, so they do not depend on the live sites. Separate checks query the live sites, because those can change their pages at any time.
+            </p>
+
+            <h2>6. Current limits</h2>
             <ul>
-                <li><strong>Tier 1 (Fast HTTP):</strong> Cheerio extracts raw markup in &lt;150ms for low-defense portals.</li>
-                <li><strong>Tier 2 (Headless Fallback):</strong> <code>puppeteer-extra-plugin-stealth</code> launches with automated header rotation, viewport jitter, and randomized request delays to bypass bot verification on single-page apps.</li>
-                <li><strong>Circuit Breaker:</strong> If a target portal throttles requests, the orchestrator serves stale Redis cached records while logging an alert, avoiding client search timeouts.</li>
+                <li>The hosted demo runs without the browser, and some sites block requests from hosting providers. It can return fewer listings than a local copy.</li>
+                <li>Saved results live in memory and are lost when the server restarts.</li>
+                <li>Search speed has not been measured, so this page gives no figures for it.</li>
             </ul>
-
-            <h3>B. Real-Time Financial &amp; Irish Revenue Tax Engine</h3>
-            <p>
-                Raw vehicle purchase price is misleading. The application calculates the true <strong>Total Landed Cost in Ireland</strong> via an automated statutory calculation pipeline:
-            </p>
-            <div class="arch-node arch-formula-box">
-                <strong>Total Landed Cost</strong> = Base Vehicle Price (Live FX to EUR)<br>
-                + International Freight (€1,400 flat benchmark)<br>
-                + EU External Customs Duty (6.5% CIF value)<br>
-                + Statutory Irish VAT (23% CIF + Customs)<br>
-                + Irish Vehicle Registration Tax (CO2-based VRT)
-            </div>
-
-            <h3>C. Multi-Portal Listing Deduplication</h3>
-            <p>
-                Sellers frequently cross-post the identical automobile across both general classifieds (e.g. OLX.ua) and specialized automotive hubs (e.g. Auto.RIA). The ingest pipeline normalizes model names, years, mileage tolerances (&plusmn;3%), and VIN prefixes to consolidate duplicate items into a single high-confidence listing.
-            </p>
-
-            <h2>3. Architecture Comparison &amp; Benchmarks</h2>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Metric / Parameter</th>
-                            <th scope="col">Manual Workflow</th>
-                            <th scope="col">Scout Engine (Uncached)</th>
-                            <th scope="col">Scout Engine (Redis Hit)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Query Time across 6 Sites</strong></td>
-                            <td>15 &ndash; 25 minutes</td>
-                            <td>4,800 ms</td>
-                            <td class="highlight-green">240 ms</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Currency Normalization</strong></td>
-                            <td>Manual conversion</td>
-                            <td class="highlight-green">Automatic (Live NBU)</td>
-                            <td class="highlight-green">Automatic (Live NBU)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Customs Duty &amp; VAT Calc</strong></td>
-                            <td>Spreadsheet estimation</td>
-                            <td class="highlight-green">Instant Exact Math</td>
-                            <td class="highlight-green">Instant Exact Math</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Automated Test Suite</strong></td>
-                            <td>None</td>
-                            <td class="highlight-green">172 Automated Tests</td>
-                            <td class="highlight-green">100% CI Pass Rate</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <h2>4. Key Production Lessons</h2>
-            <ol>
-                <li><strong>Never Rely on Pure DOM Scraping in Isolation:</strong> Websites update selectors without warning. Decoupling parsing logic into dedicated scraper adapters covered by continuous integration tests guarantees that broken selectors are flagged before impacting users.</li>
-                <li><strong>Aggressive Caching for Volatile External Data:</strong> Caching normalized results in Redis with a 1-hour TTL reduced third-party HTTP requests by 74%, protecting the service from IP bans.</li>
-                <li><strong>Transparent Financial Explanations Build Trust:</strong> Showing the exact mathematical breakdown of customs, freight, and VAT converted passive viewers into high-intent vehicle importers.</li>
-            </ol>
         </article>
 
         <!-- More Architecture Case Studies -->
         <section class="more-case-studies" aria-label="Explore more architectural case studies">
             <div class="more-cases-header">
-                <span class="more-cases-label">TECHNICAL DEEP DIVES</span>
-                <h3 class="more-cases-title">Explore More Architecture Case Studies</h3>
+                <span class="more-cases-label">MORE CASE STUDIES</span>
+                <h3 class="more-cases-title">More projects in detail</h3>
             </div>
             <div class="more-cases-grid">
                 <a href="dual-llm-failover-architecture.html" class="more-case-card">
                     <div>
-                        <span class="more-case-tag">AI Reliability &bull; Circuit Breakers</span>
+                        <span class="more-case-tag">AI and reliability</span>
                         <div class="more-case-heading">Keeping a ticket classifier running when Gemini goes down</div>
                         <p class="more-case-desc">Falls back from Gemini to OpenAI and then to keyword rules when a model call fails.</p>
                     </div>
@@ -287,17 +175,17 @@
                 </a>
                 <a href="ai-email-support-architecture.html" class="more-case-card">
                     <div>
-                        <span class="more-case-tag">Local AI &bull; Edge Computing</span>
-                        <div class="more-case-heading">Privacy-First AI Email Support &amp; Triage Agent</div>
-                        <p class="more-case-desc">Quantized Gemma SLMs, FAISS vector retrieval, and zero cloud API leakage for sensitive customer support.</p>
+                        <span class="more-case-tag">Local AI</span>
+                        <div class="more-case-heading">Answering shop emails with a language model that runs locally</div>
+                        <p class="more-case-desc">How the AI Email Support System answers customer emails with a local Gemma model and a small knowledge base.</p>
                     </div>
                     <span class="more-case-cta">Read Case Study &rarr;</span>
                 </a>
                 <a href="aws-s3-simulator-architecture.html" class="more-case-card">
                     <div>
-                        <span class="more-case-tag">Cloud &bull; Distributed Systems</span>
-                        <div class="more-case-heading">AWS S3 Multi-Region Storage Simulator</div>
-                        <p class="more-case-desc">MinIO storage clusters, Python FastAPI emulation, and zero-egress local integration testing.</p>
+                        <span class="more-case-tag">Storage and monitoring</span>
+                        <div class="more-case-heading">Testing S3 uploads without an AWS account</div>
+                        <p class="more-case-desc">How the S3 Simulator combines MinIO, a small Flask API and Grafana dashboards for local storage testing.</p>
                     </div>
                     <span class="more-case-cta">Read Case Study &rarr;</span>
                 </a>
