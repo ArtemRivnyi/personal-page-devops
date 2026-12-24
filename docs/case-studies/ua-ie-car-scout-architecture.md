@@ -34,6 +34,6 @@ The calculator adds shipping (€1,400 by default), 10% customs duty, 23% VAT, V
 
 ## 6. Current limits
 
-- The hosted demo runs without the browser, and some sites block requests from hosting providers. It can return fewer listings than a local copy.
+- The hosted demo runs without the browser, and some sites block requests from hosting providers. In December 2026 it finds cars only on OLX and AUTO.RIA.
 - Saved results live in memory and are lost when the server restarts.
 - Search speed has not been measured, so this page gives no figures for it.
