@@ -13,11 +13,11 @@
 - **LinkedIn:** https://www.linkedin.com/in/artem-rivnyi
 
 ## Featured Production Platforms
-- **DealShop (`dealshop.ie`):** Stage 1 Irish Motors marketplace for all 32 counties featuring a live Revenue.ie WLTP VRT & Import calculator, AI license plate-blurring & verification workflows, Cartell NCT lookup, EUR 250 Stripe Escrow holds, Irish Consumer Rights Act (CRA 2022) statutory framework, Shannon NVDF logbook provenance, SRE 5-Second Circuit Breaker with zero-downtime cutover engine, 6,000+ automated tests (5,629 Vitest + 329 Flutter + 191 E2E Playwright), 4,500+ synchronized EN/GA keys (4,515 keys), and native Flutter Android app in Google Play closed beta (`ie.dealshop.app`).
+- **DealShop (`dealshop.ie`):** Irish motors marketplace for all 32 counties, in English and Irish (https://dealshop.ie/). Public VRT and import cost calculator, listings in a closed pilot, Stripe deposits in test mode, and a Flutter Android app in closed beta on Google Play (`ie.dealshop.app`). 6,000+ automated tests.
 - **BYOUR (`byour.co`):** AI-powered applicant tracking that scores and ranks applications with Minerva AI. Artem works on its cloud infrastructure and delivery automation. Implementation details are under NDA.
 
 ## Technical Case Studies
-- [Dual-LLM Failover Architecture](https://artemrivnyi.com/docs/dual-llm-failover-architecture.html)
-- [UA-IE Car Scout Architecture](https://artemrivnyi.com/docs/ua-ie-car-scout-architecture.html)
-- [AI Email Support Architecture](https://artemrivnyi.com/docs/ai-email-support-architecture.html)
-- [AWS S3 Simulator Architecture](https://artemrivnyi.com/docs/aws-s3-simulator-architecture.html)
+- [Keeping a ticket classifier running when Gemini goes down](https://artemrivnyi.com/docs/dual-llm-failover-architecture.html)
+- [Searching seven car sites at once and pricing the import](https://artemrivnyi.com/docs/ua-ie-car-scout-architecture.html)
+- [Answering shop emails with a language model that runs locally](https://artemrivnyi.com/docs/ai-email-support-architecture.html)
+- [Testing S3 uploads without an AWS account](https://artemrivnyi.com/docs/aws-s3-simulator-architecture.html)

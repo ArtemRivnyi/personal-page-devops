@@ -47,6 +47,27 @@
     outline-offset: 2px;
 }
 
+.dark-theme .consent-banner {
+    border-color: #30363d;
+    background: #161b22;
+    color: #f0f6fc;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 45%);
+}
+
+.dark-theme .consent-banner a {
+    color: #38bdf8;
+}
+
+.dark-theme .consent-banner button {
+    border-color: #8b949e;
+    background: #161b22;
+    color: #f0f6fc;
+}
+
+.dark-theme .consent-banner button:hover {
+    background: #21262d;
+}
+
 @media (width <= 480px) {
     .consent-banner {
         right: 12px;
