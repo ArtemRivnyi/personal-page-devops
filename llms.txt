@@ -18,7 +18,7 @@
 - **Privacy Notice:** https://artemrivnyi.com/privacy.html
 - **Email:** artemrivnyi@outlook.com
 - **LinkedIn:** https://www.linkedin.com/in/artem-rivnyi
-- **GitHub:** https://github.com/ArtemRivnyi (2,570+ GitHub contributions in 2026)
+- **GitHub:** https://github.com/ArtemRivnyi (3,200+ GitHub contributions in 2026)
 - **Freelancer:** https://www.freelancer.com/u/ArtemRivnyi
 
 ## Core Competencies
@@ -30,7 +30,7 @@
 
 ## Key Production Projects
 - **DealShop (Irish Bilingual Marketplace & 32-County Motors Portal):** Stage 1 Irish Motors marketplace for all 32 counties (https://dealshop.ie/) and native Flutter Android app in Google Play closed beta (ie.dealshop.app). Features live Revenue.ie WLTP VRT & Import calculator, AI license plate-blurring & verification workflows, 6,000+ automated tests (5,629 Vitest, 329 Flutter, 191 Playwright E2E), 4,500+ synchronized translation keys (100% EN/GA parity across 4,515 keys), Irish Consumer Rights Act (CRA 2022) statutory framework & Shannon NVDF logbook provenance, SRE 5-Second Circuit Breaker architecture with zero-downtime cutover engine, Cartell NCT verification, €250 Stripe Escrow holds, An Post courier API, and Strix AI pentested.
-- **BYOUR (Intelligent Hiring Infrastructure):** Multi-AZ AWS cloud infrastructure with automated GitLab CI/CD, Terraform/Terragrunt, AWS Bedrock integration, RDS read replicas, and Route53 automated failover (https://byour.co/).
+- **BYOUR (AI Applicant Tracking Platform):** AI-powered applicant tracking that scores and ranks applications with Minerva AI. Artem works on its cloud infrastructure and delivery automation. Implementation details are under NDA. (https://byour.co/)
 - **UA-IE Car Scout (Live SaaS):** Cross-border automotive valuation engine with 172 automated tests (100% pass), 7 platform scrapers using direct Next.js data extraction, and Irish Revenue VRT & Customs tax calculations (https://github.com/ArtemRivnyi/ua-ie-car-scout).
 - **AI Ticket Classifier:** Autonomous customer triage engine backed by 182 automated tests (Pytest), Dual-LLM circuit breaker (Gemini 2.0 Flash → OpenAI), rule engine <5ms short-circuit, tiered Redis rate-limiting, and Stripe billing (https://github.com/ArtemRivnyi/ai-ticket-classifier).
 - **AWS S3 Simulator with Observability:** S3-compatible object storage emulator with MinIO core, complete PLG observability stack (Prometheus 15s scrapes, Loki, Promtail, Grafana dashboards), and automated Pytest test suite (https://github.com/ArtemRivnyi/aws-s3-simulator).
