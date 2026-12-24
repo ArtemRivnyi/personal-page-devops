@@ -23,7 +23,7 @@
 
 ## Work Experience
 - **DealShop**, Technical Founder & Lead Systems Architect (Jun 2026 – Present, Ireland)
-- **BYOUR**, DevOps Engineer (Jun 2026 – Present, remote)
+- **BYOUR**, DevOps Engineer & Referral Partner (Jun 2026 – Present, remote)
 - **Synergy Guild**, Online Server Technical Support (Oct 2024 – Dec 2024, freelance, remote): 150+ user issues resolved
 - **AstroMind**, Mobile Application Support & QA Engineer (Mar 2024 – Aug 2024, full-time, remote): app with 10,000+ downloads
 - **Windigo Arena & Dnipro National University**, Esports Event Organizer (Mar 2021 – May 2021, part-time, Dnipro): tournaments for 100+ participants

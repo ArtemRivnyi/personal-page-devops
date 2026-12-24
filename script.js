@@ -858,7 +858,7 @@ function initChatWidget() {
 
     const answers = {
         stack: "Artem specializes in cloud infrastructure & DevOps: AWS (EC2, S3, RDS, Bedrock, VPC, Route53, WAF), Kubernetes, Docker, Terraform & Terragrunt, and automated CI/CD pipelines (GitLab CI & GitHub Actions). On the development side, he works with Python, Node.js, React, Next.js, and PostgreSQL.",
-        byour: "At BYOUR, Artem is a DevOps Engineer working on cloud infrastructure and delivery automation for an AI-powered applicant tracking platform that scores and ranks applications with Minerva AI. Implementation details are under NDA.",
+        byour: "At BYOUR, Artem is a DevOps Engineer & Referral Partner working on cloud infrastructure and delivery automation for an AI-powered applicant tracking platform that scores and ranks applications with Minerva AI. Implementation details are under NDA.",
         tournament: "Outside the IDE, Artem organized large-scale competitive LAN tournaments for over 100 participants at Windigo Arena (Dnipro, Ukraine), managing live arena logistics, bracket scheduling, and LAN network routing. The event was officially sponsored by Red Bull, Yalantis Education, and SoftServe Education.",
         contact: "You can reach Artem directly at artemrivnyi@outlook.com or connect via LinkedIn (linkedin.com/in/artem-rivnyi) and Freelancer (freelancer.com/u/ArtemRivnyi). He is based in Wicklow, Ireland and available for contracts and engineering roles!"
     };
