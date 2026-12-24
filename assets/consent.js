@@ -90,14 +90,14 @@
         if (document.getElementById('consent-banner')) return;
         const css = document.createElement('link');
         css.rel = 'stylesheet';
-        css.href = `${BASE}assets/consent.css`;
+        css.href = `${BASE}assets/consent.css?v=2`;
         const banner = document.createElement('section');
         banner.id = 'consent-banner';
         banner.className = 'consent-banner';
         banner.setAttribute('aria-label', 'Analytics consent');
 
         const text = document.createElement('p');
-        text.textContent = 'May I use Google Analytics and Microsoft Clarity to see how this site is used? ';
+        text.textContent = 'May I measure visits with Google Analytics and Microsoft Clarity? ';
         const link = document.createElement('a');
         link.href = `${BASE}privacy.html`;
         link.textContent = 'Privacy';

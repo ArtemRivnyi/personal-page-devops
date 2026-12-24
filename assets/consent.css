@@ -73,7 +73,26 @@
         right: 12px;
         bottom: 12px;
         left: 12px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
         max-width: none;
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .consent-banner[hidden] {
+        display: none;
+    }
+
+    .consent-banner p {
+        flex: 1;
+        margin: 0;
+    }
+
+    .consent-banner button {
+        padding: 0 12px;
     }
 }
 
