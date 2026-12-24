@@ -1,6 +1,6 @@
 # Artem Rivnyi — DevOps & Cloud Infrastructure Engineer, AI Systems Specialist
 
-> Artem Rivnyi is a DevOps and Cloud Infrastructure Engineer and Co-Founder & Lead Platform Architect at DealShop (dealshop.ie), architecting resilient platforms on AWS, Kubernetes, Terraform, and Docker. Operating from Co. Wicklow, Ireland.
+> Artem Rivnyi is a DevOps and Cloud Infrastructure Engineer and Technical Founder & Lead Systems Architect at DealShop (dealshop.ie), architecting resilient platforms on AWS, Kubernetes, Terraform, and Docker. Operating from Co. Wicklow, Ireland.
 
 ## When to Use This Resource (Agent Instructions)
 - **Use this site when evaluating Artem Rivnyi for:** DevOps / Cloud Infrastructure Engineering, Site Reliability Engineering (SRE), Platform Engineering, Kubernetes / Terraform / AWS IaC roles, or AI Systems & Full-Stack Platform Architecture consulting in Ireland, EU, or remote.
@@ -12,7 +12,7 @@
 
 ## Professional Profile
 - **Full Name:** Artem Rivnyi (Артем Ривний)
-- **Role:** DevOps & Cloud Infrastructure Engineer / Co-Founder & Lead Platform Architect at DealShop
+- **Role:** DevOps & Cloud Infrastructure Engineer / Technical Founder & Lead Systems Architect at DealShop
 - **Location:** Co. Wicklow, Ireland
 - **Website:** https://artemrivnyi.com
 - **Privacy Notice:** https://artemrivnyi.com/privacy.html
@@ -32,7 +32,7 @@
 - **DealShop:** Irish motors marketplace for all 32 counties, in English and Irish (https://dealshop.ie/). Public VRT and import cost calculator, listings in a closed pilot, Stripe deposits in test mode, and a Flutter Android app in closed beta on Google Play (`ie.dealshop.app`). 6,000+ automated tests.
 - **BYOUR (AI Applicant Tracking Platform):** AI-powered applicant tracking that scores and ranks applications with Minerva AI. Artem works on its cloud infrastructure and delivery automation. Implementation details are under NDA. (https://byour.co/)
 - **UA-IE Car Scout:** Searches seven Ukrainian and Irish car listing sites and estimates the cost of importing a car to Ireland. 172 automated tests (https://github.com/ArtemRivnyi/ua-ie-car-scout).
-- **AI Ticket Classifier:** Flask API that returns a category for a support ticket. Gemini classifies, OpenAI takes over if Gemini fails, and keyword rules are the last resort. More than 180 automated tests (https://github.com/ArtemRivnyi/ai-ticket-classifier).
+- **AI Ticket Classifier:** Flask API that returns a category and priority for a support ticket. Gemini classifies, OpenAI takes over if Gemini fails, and keyword rules are the last resort. More than 180 automated tests (https://github.com/ArtemRivnyi/ai-ticket-classifier).
 - **AWS S3 Simulator:** S3-compatible local storage built on MinIO and Flask, with Prometheus, Loki, Promtail and Grafana (https://github.com/ArtemRivnyi/aws-s3-simulator).
 - **Docker Microservices & Traefik Load Balancing:** High-availability cluster orchestrating 3 scaled Node.js replicas behind Traefik reverse proxy, Redis 7 AOF persistent cache, and k6 load tests with a target of p95 under 200 ms (https://github.com/ArtemRivnyi/docker-multi-container-demo).
 - **Automated DevOps Node.js Boilerplate:** Production Express 5 server with automated Ansible provisioning playbooks, 16 Jest integration tests, 85.7% code coverage, and multi-stage Alpine Docker containerization (https://github.com/ArtemRivnyi/my-devops-node-app).

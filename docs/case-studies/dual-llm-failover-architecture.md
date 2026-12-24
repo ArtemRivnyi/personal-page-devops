@@ -4,17 +4,17 @@
 **Published:** October 2026, corrected December 2026
 **Repository:** [ai-ticket-classifier](https://github.com/ArtemRivnyi/ai-ticket-classifier)
 
-The AI Ticket Classifier reads a support ticket and returns a category and a confidence score. It depends on an outside AI service, and that service can hit a rate limit or go down. This page describes what the classifier does then.
+The AI Ticket Classifier reads a support ticket and returns a category and a priority. It depends on an outside AI service, and that service can hit a rate limit or go down. This page describes what the classifier does then.
 
 ## 1. What happens to a ticket
 
 The classifier tries three steps in order and returns the first answer it gets:
 
-1. Google Gemini 2.5 Flash, up to 2 attempts.
+1. Google Gemini, up to 2 attempts.
 2. OpenAI GPT-4o-mini, up to 3 attempts.
 3. Keyword rules, with no API call.
 
-If one step raises an error, for example a rate limit or a server error, the next one takes the same ticket.
+If one step raises an error, for example a rate limit or a server error, the next one takes the same ticket. If Google retires a Gemini model, the classifier moves to the next one on its list.
 
 ## 2. The circuit breaker
 

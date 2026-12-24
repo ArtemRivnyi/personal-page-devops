@@ -26,11 +26,10 @@ The API publishes request counts and response times for Prometheus. Promtail sen
 
 ## 4. How it is tested
 
-The API has three automated tests. A separate GitHub Actions job starts the containers and runs a script against the storage.
+The API has nine automated tests. A separate GitHub Actions job starts the containers and runs a script against the storage.
 
 ## 5. Current limits
 
 - The API has no login, so anyone can create buckets and upload files to the public demo. Do not put private files there.
 - Uploads through the API are limited to 16 MB.
 - Start-up time, memory use and speed against real S3 have not been measured, so this page gives no figures for them.
-- Three tests cover only the basics of the API.
