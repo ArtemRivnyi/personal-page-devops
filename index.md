@@ -1,6 +1,6 @@
 # Artem Rivnyi — DevOps & Cloud Infrastructure Engineer, AI Systems Specialist
 
-> Co-Founder & Lead Platform Architect at DealShop (dealshop.ie) and DevOps & Cloud Infrastructure Engineer operating from Co. Wicklow, Ireland.
+> Founder & Lead Systems Architect at DealShop (dealshop.ie) and DevOps & Cloud Infrastructure Engineer operating from Co. Wicklow, Ireland.
 
 ## Quick Links
 - **Portfolio:** https://artemrivnyi.com/
