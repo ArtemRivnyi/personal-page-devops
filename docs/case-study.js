@@ -205,7 +205,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 6. Interactive Architecture Flow Simulation Engine
     const path = window.location.pathname.toLowerCase();
-    const isDualLLM = path.includes('dual-llm');
     const isCarScout = path.includes('car-scout');
     const isS3Sim = path.includes('s3-simulator');
     const isAIEmail = path.includes('ai-email');
@@ -314,15 +313,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const nodes = card.querySelectorAll('.arch-node');
             const branchPrimary = card.querySelector('.arch-branch-card.primary');
             const branchFallback = card.querySelector('.arch-branch-card.fallback');
-            const hasFourNodes = nodes.length >= 4;
 
             // Step 1: Ingress
             setTimeout(() => {
                 if (nodes[0]) {
                     setNodeStatus(nodes[0], 'Step 1: Active', 'sim-status-active');
-                    if (isDualLLM) {
-                        updateTicker('[TRACE 00.1s] POST /api/v1/classify -> Nginx Ingress received payload (HTTP 200)');
-                    } else if (isCarScout) {
+                    if (isCarScout) {
                         updateTicker('[TRACE 00.1s] User Search Initiated -> React 18 / Vite SPA Client dispatched query');
                     } else if (isS3Sim) {
                         updateTicker('[TRACE 00.1s] AWS SDK (boto3) -> S3 v4 REST request sent to container endpoint');
@@ -338,9 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 if (nodes[1]) {
                     setNodeStatus(nodes[1], 'Step 2: Processed', 'sim-status-active');
-                    if (isDualLLM) {
-                        updateTicker('[TRACE 00.9s] Redis Token Bucket Rate-Limiter -> Allowed (12 req/min budget)');
-                    } else if (isCarScout) {
+                    if (isCarScout) {
                         updateTicker('[TRACE 00.9s] Express API -> Redis Cache hit checked (<240ms response budget)');
                     } else if (isS3Sim) {
                         updateTicker('[TRACE 00.9s] MinIO S3 Engine & Flask API -> S3 v4 signature verified (<1.4s boot)');
@@ -352,97 +346,58 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }, 850);
 
-            if (hasFourNodes) {
-                // Step 3 (For 4-node topologies like Dual-LLM)
-                setTimeout(() => {
-                    if (nodes[2]) {
-                        setNodeStatus(nodes[2], 'Step 3: Verified', 'sim-status-active');
-                        if (isDualLLM) {
-                            updateTicker('[TRACE 01.7s] FastAPI Inference Service -> Enforcing strict Pydantic JSON contract');
-                        }
+            // Step 3 (Branch Processing)
+            setTimeout(() => {
+                if (branchPrimary) {
+                    branchPrimary.classList.add('sim-success');
+                    if (isCarScout) {
+                        setBranchStatus(branchPrimary, 'Static Scraped (<150ms)', 'success');
+                        updateTicker('[TRACE 01.7s] Cheerio Fast HTTP: Sub-150ms extraction complete for static portals');
+                    } else if (isS3Sim) {
+                        setBranchStatus(branchPrimary, 'Metrics Scraped', 'success');
+                        updateTicker('[TRACE 01.7s] Observability Stack: Prometheus metrics scraped + Promtail streaming');
+                    } else if (isAIEmail) {
+                        setBranchStatus(branchPrimary, 'Vector Matched', 'success');
+                        updateTicker('[TRACE 01.7s] Decoupled Worker -> FAISS vector retrieval matched verified store policies');
                     }
-                }, 1650);
+                }
+                if (branchFallback) {
+                    branchFallback.classList.add('sim-success');
+                    if (isCarScout) {
+                        setBranchStatus(branchFallback, 'Cloudflare Bypassed', 'success');
+                    } else if (isS3Sim) {
+                        setBranchStatus(branchFallback, 'Logs Streamed', 'success');
+                    } else if (isAIEmail) {
+                        setBranchStatus(branchFallback, 'Intent Classified', 'success');
+                    }
+                }
+            }, 1750);
 
-                // Step 4: Dual-Branch Routing & Circuit Breaker
-                setTimeout(() => {
-                    if (branchPrimary) {
-                        branchPrimary.classList.add('sim-fail');
-                        setBranchStatus(branchPrimary, '>1.2s Timeout Exceeded', 'warning');
-                        updateTicker('[TRACE 02.5s] [WARN] Primary Gemini 2.0 Flash: Timeout >1,200ms budget breached -> Breaker Tripped!', 'failover');
+            // Step 4 (Final Delivery)
+            setTimeout(() => {
+                const finalNode = nodes[nodes.length - 1];
+                if (finalNode) {
+                    setNodeStatus(finalNode, 'Final: Verified', 'sim-status-success');
+                    if (isCarScout) {
+                        updateTicker('[TRACE 02.8s] [TAX] Irish Revenue Tax Engine: Live FX + VRT + Customs + VAT 23% computed', 'success');
+                    } else if (isS3Sim) {
+                        updateTicker('[TRACE 02.8s] [METRIC] Autoprovisioned Grafana Dashboard: Live metrics updated ($0.00 cloud egress)', 'success');
+                    } else if (isAIEmail) {
+                        updateTicker('[TRACE 02.8s] [DISPATCH] Customer Dispatch: 99.4% grounded response ready (Zero PII leakage)', 'success');
+                    } else {
+                        updateTicker('[TRACE 02.8s] Pipeline complete -> Result delivered (HTTP 200 OK)', 'success');
                     }
-                    setTimeout(() => {
-                        if (branchFallback) {
-                            branchFallback.classList.add('sim-success');
-                            setBranchStatus(branchFallback, 'Fallback Active (32ms)', 'success');
-                            updateTicker('[TRACE 03.1s] [HOT-STANDBY] Hot-Standby Engaged: OpenAI GPT-4o-mini resolved ticket in 32ms!', 'success');
-                        }
-                    }, 600);
-                }, 2450);
-
-                // Step 5: Final Delivery
-                setTimeout(() => {
-                    const finalNode = nodes[nodes.length - 1];
-                    if (finalNode) {
-                        setNodeStatus(finalNode, 'Final: Verified', 'sim-status-success');
-                        updateTicker('[TRACE 03.9s] [METRIC] Prometheus metrics recorded: llm_failover_total++ -> Response Delivered (HTTP 200 OK)', 'success');
-                    }
-                }, 3650);
-            } else {
-                // Step 3 (For 3-node topologies: Branch Processing)
-                setTimeout(() => {
-                    if (branchPrimary) {
-                        branchPrimary.classList.add('sim-success');
-                        if (isCarScout) {
-                            setBranchStatus(branchPrimary, 'Static Scraped (<150ms)', 'success');
-                            updateTicker('[TRACE 01.7s] Cheerio Fast HTTP: Sub-150ms extraction complete for static portals');
-                        } else if (isS3Sim) {
-                            setBranchStatus(branchPrimary, 'Metrics Scraped', 'success');
-                            updateTicker('[TRACE 01.7s] Observability Stack: Prometheus metrics scraped + Promtail streaming');
-                        } else if (isAIEmail) {
-                            setBranchStatus(branchPrimary, 'Vector Matched', 'success');
-                            updateTicker('[TRACE 01.7s] Decoupled Worker -> FAISS vector retrieval matched verified store policies');
-                        }
-                    }
-                    if (branchFallback) {
-                        branchFallback.classList.add('sim-success');
-                        if (isCarScout) {
-                            setBranchStatus(branchFallback, 'Cloudflare Bypassed', 'success');
-                        } else if (isS3Sim) {
-                            setBranchStatus(branchFallback, 'Logs Streamed', 'success');
-                        } else if (isAIEmail) {
-                            setBranchStatus(branchFallback, 'Intent Classified', 'success');
-                        }
-                    }
-                }, 1750);
-
-                // Step 4 (For 3-node topologies: Final Delivery)
-                setTimeout(() => {
-                    const finalNode = nodes[nodes.length - 1];
-                    if (finalNode) {
-                        setNodeStatus(finalNode, 'Final: Verified', 'sim-status-success');
-                        if (isCarScout) {
-                            updateTicker('[TRACE 02.8s] [TAX] Irish Revenue Tax Engine: Live FX + VRT + Customs + VAT 23% computed', 'success');
-                        } else if (isS3Sim) {
-                            updateTicker('[TRACE 02.8s] [METRIC] Autoprovisioned Grafana Dashboard: Live metrics updated ($0.00 cloud egress)', 'success');
-                        } else if (isAIEmail) {
-                            updateTicker('[TRACE 02.8s] [DISPATCH] Customer Dispatch: 99.4% grounded response ready (Zero PII leakage)', 'success');
-                        } else {
-                            updateTicker('[TRACE 02.8s] Pipeline complete -> Result delivered (HTTP 200 OK)', 'success');
-                        }
-                    }
-                }, 2850);
-            }
+                }
+            }, 2850);
 
             // Completion
-            const completionDelay = hasFourNodes ? 4750 : 3950;
+            const completionDelay = 3950;
             setTimeout(() => {
                 playBtn.classList.remove('simulating');
                 playBtn.classList.add('completed');
                 if (playText) playText.textContent = '[VERIFIED] Flow Verified';
 
-                if (isDualLLM) {
-                    updateTicker('[OK] Execution Trace Complete: Zero Outage Achieved (Failover latency <48ms)', 'success');
-                } else if (isCarScout) {
+                if (isCarScout) {
                     updateTicker('[OK] Multi-Portal Scrape Complete: 6 Classifieds Synced & Priced in <1.2s', 'success');
                 } else if (isS3Sim) {
                     updateTicker('[OK] S3 Emulation Complete: 100% AWS Specification Pass (Sub-1.4s Boot)', 'success');

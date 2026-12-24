@@ -4678,8 +4678,9 @@ body.light-theme .mobile-back-to-top:hover {
     margin-bottom: 20px;
 }
 
-.more-block .mini-grid {
-    margin-top: 24px;
+.section-note {
+    margin: 0 0 20px;
+    color: var(--text-secondary);
 }
 
 .footer-consent-btn {
