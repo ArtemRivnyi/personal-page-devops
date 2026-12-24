@@ -1422,6 +1422,30 @@ describe('initAdminModeNotification', () => {
 
 
 
+describe('certificate rows', () => {
+    test('a click on the text opens the preview once, a click on a link does not', () => {
+        document.body.innerHTML = `
+            <div class="cert-row">
+                <p class="role-summary">Text</p>
+                <a href="#verify">Verify</a>
+                <button class="view-cert-btn">Preview</button>
+            </div>
+            <div class="cert-row"><p id="plain">No preview</p></div>
+            <div id="lightbox-modal"><button class="lightbox-close"></button><img id="lightbox-img"><p id="lightbox-caption"></p></div>
+        `;
+        initLightbox();
+        let opened = 0;
+        document.querySelector('.view-cert-btn').addEventListener('click', () => { opened += 1; });
+
+        document.querySelector('.role-summary').click();
+        expect(opened).toBe(1);
+
+        document.querySelector('a').click();
+        document.getElementById('plain').click();
+        expect(opened).toBe(1);
+    });
+});
+
 describe('honest and keyboard-friendly controls', () => {
   const flush = () => new Promise((resolve) => { setTimeout(resolve, 0); });
 

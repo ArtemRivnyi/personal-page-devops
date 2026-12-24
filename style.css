@@ -396,6 +396,10 @@ body.light-theme .site-header {
     white-space: nowrap;
 }
 
+a.inline-pill {
+    text-decoration: none;
+}
+
 .inline-pill:hover {
     border-color: var(--accent-blue);
     background: var(--bg-elevated);
@@ -2924,6 +2928,14 @@ body.light-theme .company-logo-byour {
 
 .cert-thumb-box:hover .cert-mini-photo {
     transform: scale(1.05);
+}
+
+.cert-row-clickable .cert-item-layout {
+    cursor: pointer;
+}
+
+.cert-row-clickable:hover .role-title {
+    color: var(--accent-blue);
 }
 
 .cert-item-layout .cert-title-row,

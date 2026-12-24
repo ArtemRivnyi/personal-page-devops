@@ -1571,6 +1571,18 @@ function initLightbox() {
             }
         });
     });
+
+    // A click on a certificate's title or text opens its preview, like the button does
+    document.querySelectorAll('.cert-row').forEach((row) => {
+        const preview = row.querySelector('.view-cert-btn');
+        if (!preview) return;
+        row.classList.add('cert-row-clickable');
+        row.addEventListener('click', (e) => {
+            if (e.target.closest('a, button, .lightbox-trigger')) return;
+            if (window.getSelection && String(window.getSelection())) return;
+            preview.click();
+        });
+    });
 }
 
 // 12. DevOps Live Telemetry & Health Probe Monitor
