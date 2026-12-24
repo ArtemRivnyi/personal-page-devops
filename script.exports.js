@@ -1279,7 +1279,7 @@ function initChatWidget() {
 
     const answers = {
         stack: "Artem specializes in cloud infrastructure & DevOps: AWS (EC2, S3, RDS, Bedrock, VPC, Route53, WAF), Kubernetes, Docker, Terraform & Terragrunt, and automated CI/CD pipelines (GitLab CI & GitHub Actions). On the development side, he works with Python, Node.js, React, Next.js, and PostgreSQL.",
-        byour: "At BYOUR, Artem serves as Lead DevOps Engineer & Referral Partner, designing modular AWS environments via Terraform/Terragrunt, integrating AWS Bedrock for Minerva AI applicant scoring, and setting up Route53 automated failover with RDS read replicas.",
+        byour: "At BYOUR, Artem is a DevOps Engineer & Referral Partner working on cloud infrastructure and delivery automation for an AI-powered applicant tracking platform that scores and ranks applications with Minerva AI. Implementation details are under NDA.",
         tournament: "Outside the IDE, Artem organized large-scale competitive LAN tournaments for over 100 participants at Windigo Arena (Dnipro, Ukraine), managing live arena logistics, bracket scheduling, and LAN network routing. The event was officially sponsored by Red Bull, Yalantis Education, and SoftServe Education.",
         contact: "You can reach Artem directly at artemrivnyi@outlook.com or connect via LinkedIn (linkedin.com/in/artem-rivnyi) and Freelancer (freelancer.com/u/ArtemRivnyi). He is based in Wicklow, Ireland and available for contracts and engineering roles!"
     };
@@ -1672,19 +1672,18 @@ function initDevOpsTerminal() {
         const cmd = raw.toLowerCase().trim();
         switch (cmd) {
             case 'help':
-                appendLine("Available commands:\n  neofetch    - Render ASCII architecture card & node specs\n  topology    - Render ASCII cloud & Multi-AZ network map\n  status      - Display cluster status & telemetry\n  docker ps   - List active production containers\n  terraform   - List managed IaC infrastructure modules\n  curl        - Probe artemrivnyi.com HTTP response headers\n  cat resume  - Print ASCII summary and trigger resume\n  ping        - Run live edge latency test\n  theme       - Toggle Dark / Light theme mode\n  clear       - Clear terminal output\n  exit        - Close this terminal session");
+                appendLine("Available commands:\n  neofetch    - Render ASCII architecture card & node specs\n  topology    - Render ASCII map of this site's hosting\n  status      - Display cluster status & telemetry\n  docker ps   - List active production containers\n  terraform   - List this repository's Terraform resources\n  curl        - Probe artemrivnyi.com HTTP response headers\n  cat resume  - Print ASCII summary and trigger resume\n  ping        - Run live edge latency test\n  theme       - Toggle Dark / Light theme mode\n  clear       - Clear terminal output\n  exit        - Close this terminal session");
                 break;
             case 'topology':
             case 'arch':
                 appendLine([
-                    '  [AWS Route53 Anycast DNS] ──► [CloudFront + Nginx 1.27 TLS 1.3]',
-                    '                                         │',
-                    '         ┌───────────────────────────────┼───────────────────────────────┐',
-                    '         ▼                               ▼                               ▼',
-                    '  [ECS Fargate: Minerva]        [Dual-LLM AI Gateway]          [MinIO S3 Cluster]',
-                    '  │ Auto-Heal <60s RTO          │ Circuit Breaker <180ms       │ Object Telemetry',
-                    '  ▼                             ▼                              ▼',
-                    '  [RDS Aurora Multi-AZ]         [AWS Bedrock / OpenAI]         [Prometheus + Grafana]'
+                    '  [AWS Route53 Anycast DNS]',
+                    '            │',
+                    '            ▼',
+                    '  [Render (Frankfurt, EU)]',
+                    '            │',
+                    '            ▼',
+                    '  [Docker: Nginx 1.27 Alpine] ──► artemrivnyi.com'
                 ].join('\n'));
                 break;
             case 'neofetch':
@@ -1694,22 +1693,22 @@ function initDevOpsTerminal() {
                     '  ▄████▄   ██▀███     artem@cloud-node-01',
                     ' ▒████▀██  ▓██ ▒ ██▒  -------------------',
                     ' ▒███  ██  ▓██ ░▄█ ▒  OS: Alpine Linux v3.20 (x86_64)',
-                    ' ▒███▄▄██  ▒██▀▀█▄    Host: AWS Multi-AZ Edge Node',
+                    ' ▒███▄▄██  ▒██▀▀█▄    Host: Render (Frankfurt, EU)',
                     '  ▓█   ▓██▒░██▓ ▒██▒  Ingress: Nginx 1.27.x / TLS 1.3',
                     '  ▒▒   ▓▒█░░ ▒▓ ░▒▓░  Runtime: Node.js v22 LTS + Docker',
-                    '   ▒   ▒▒ ░  ░▒ ░ ▒░  CI/CD: GitHub Actions (89/89 Jest)',
-                    '   ░   ▒     ░░   ░   Uptime: 99.98% SLA • Zero-CLS UI'
+                    '   ▒   ▒▒ ░  ░▒ ░ ▒░  CI/CD: GitHub Actions (86/86 Jest)',
+                    '   ░   ▒     ░░   ░   Source: github.com/ArtemRivnyi'
                 ].join('\n'));
                 break;
             case 'status':
-                appendLine("CLUSTER STATUS: ALL SYSTEMS OPERATIONAL\n  • Domain:      artemrivnyi.com (200 OK)\n  • Marketplace: dealshop.ie (Dublin Edge / Online)\n  • Ingress:     Nginx 1.27 Alpine / TLS 1.3\n  • DNS:         AWS Route53 Anycast (Healthy)\n  • CI/CD:       GitHub Actions (89 Tests Passing)\n  • Uptime:      99.98% SLA Guaranteed");
+                appendLine("CLUSTER STATUS: ALL SYSTEMS OPERATIONAL\n  • Domain:      artemrivnyi.com (200 OK)\n  • Marketplace: dealshop.ie (Dublin Edge / Online)\n  • Ingress:     Nginx 1.27 Alpine / TLS 1.3\n  • DNS:         AWS Route53 Anycast (Healthy)\n  • CI/CD:       GitHub Actions (86 Tests Passing)");
                 break;
             case 'docker ps':
                 appendLine("CONTAINER ID   IMAGE                          COMMAND                  CREATED        STATUS        PORTS\na8f190e2b41c   nginx:1.27-alpine-slim        \"nginx -g 'daemon of…\"   3 weeks ago    Up 3 weeks    0.0.0.0:443->443/tcp\n7c39b1a5e110   artemrivnyi/ai-ticket-clf:v2  \"python app.py\"          2 weeks ago    Up 2 weeks    0.0.0.0:8000->8000/tcp\n41c098df23a1   artemrivnyi/aws-s3-sim:v1.4   \"python server.py\"       2 weeks ago    Up 2 weeks    0.0.0.0:9000->9000/tcp\n93e118ba012b   minio/minio:RELEASE.2024      \"minio server /data\"     2 weeks ago    Up 2 weeks    0.0.0.0:9001->9001/tcp");
                 break;
             case 'terraform':
             case 'terraform state list':
-                appendLine("Terraform Managed State:\n  module.vpc_multi_az.aws_vpc.main\n  module.route53_failover.aws_route53_record.primary\n  module.bedrock_integration.aws_bedrock_custom_model.minerva_eval\n  module.rds_cluster.aws_rds_cluster_instance.read_replica\n  module.security_groups.aws_security_group.ingress_tls");
+                appendLine("Terraform resources in this repository:\n  aws_s3_bucket.portfolio_website\n  aws_s3_bucket_website_configuration.portfolio_website\n  aws_s3_bucket_public_access_block.portfolio_website\n  aws_s3_bucket_policy.portfolio_website\n  aws_cloudfront_origin_access_control.oac\n  aws_cloudfront_distribution.s3_distribution");
                 break;
             case 'curl':
             case 'curl -i artemrivnyi.com':
@@ -1782,156 +1781,6 @@ function initDevOpsTerminal() {
             form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
         });
     });
-}
-
-// 16. Architecture Topology Switcher on Featured Project (MotionSites style)
-function initTopologySwitcher() {
-    const section = document.getElementById('featured');
-    const tabs = Array.from(document.querySelectorAll('.topology-tab'));
-    const descEl = document.getElementById('featured-desc');
-    const kpiEl = document.getElementById('featured-kpi-row');
-
-    if (!tabs.length || !descEl || !kpiEl) return;
-
-    const views = {
-        topology: {
-            desc: "Enterprise cloud infrastructure and automated delivery platform powering high-volume candidate screening for the Minerva AI hiring system. Engineered for high availability across multi-AZ environments with automated database read-offloading and infrastructure drift detection.",
-            kpis: `
-                <span class="kpi-chip"><span class="kpi-dot kpi-dot-green"></span>Multi-AZ AWS Infrastructure</span>
-                <span class="kpi-chip"><span class="kpi-dot"></span>RDS Read-Replica Offload</span>
-                <span class="kpi-chip"><span class="kpi-dot"></span>Terragrunt Modular IaC</span>
-                <span class="kpi-chip"><span class="kpi-dot"></span>Route53 Health-Check Failover</span>
-            `
-        },
-        failover: {
-            desc: "High-resiliency architecture engineered with active-passive RDS Aurora replicas across 3 Availability Zones, automated DNS health-probe rerouting via Route53, and self-healing ECS Fargate task replenishment under 60 seconds.",
-            kpis: `
-                <span class="kpi-chip"><span class="kpi-dot kpi-dot-green"></span>&lt;60s Sub-Minute Failover RTO</span>
-                <span class="kpi-chip"><span class="kpi-dot"></span>Zero-Data-Loss RPO Sync</span>
-                <span class="kpi-chip"><span class="kpi-dot"></span>Automated Task Auto-Healing</span>
-                <span class="kpi-chip"><span class="kpi-dot"></span>Multi-AZ Route53 Anycast</span>
-            `
-        },
-        slo: {
-            desc: "Production-grade performance and cost optimization achieving 99.98% SLA availability, sub-180ms p95 API response times, and ~42% monthly AWS infrastructure cost reductions through Terraform-managed Spot Fargate and automated capacity providers.",
-            kpis: `
-                <span class="kpi-chip"><span class="kpi-dot kpi-dot-green"></span>99.98% SLA Guaranteed</span>
-                <span class="kpi-chip"><span class="kpi-dot"></span>~42% Infrastructure Cost Savings</span>
-                <span class="kpi-chip"><span class="kpi-dot"></span>Sub-180ms p95 Ingress Latency</span>
-                <span class="kpi-chip"><span class="kpi-dot"></span>Prometheus SLO Alerting</span>
-            `
-        }
-    };
-
-    let currentIndex = 0;
-    let autoPlayTimer = null;
-    let isHovered = false;
-    let isVisible = true;
-    const tabKeys = ['topology', 'failover', 'slo'];
-
-    function switchTab(key, isManual = false) {
-        if (!views[key]) return;
-
-        const targetIdx = tabKeys.indexOf(key);
-        if (targetIdx !== -1) currentIndex = targetIdx;
-
-        tabs.forEach((t) => {
-            const matches = t.dataset.tab === key;
-            t.classList.toggle('active', matches);
-            t.setAttribute('aria-selected', String(matches));
-        });
-
-        descEl.classList.add('topology-fade-out');
-        kpiEl.classList.add('topology-fade-out');
-
-        setTimeout(() => {
-            descEl.textContent = views[key].desc;
-            kpiEl.innerHTML = views[key].kpis;
-            descEl.classList.remove('topology-fade-out');
-            kpiEl.classList.remove('topology-fade-out');
-        }, 200);
-
-        if (isManual) {
-            try {
-                sessionStorage.setItem('portfolio_topology_tab', key);
-            } catch {
-                // ignore
-            }
-            if (typeof window.gtag === 'function') {
-                window.gtag('event', 'topology_tab_switch', {
-                    event_category: 'engagement',
-                    tab_name: key
-                });
-            }
-        }
-    }
-
-    function advanceNext() {
-        if (isHovered || !isVisible) return;
-        const nextIdx = (currentIndex + 1) % tabKeys.length;
-        switchTab(tabKeys[nextIdx], false);
-    }
-
-    function startAutoPlay() {
-        if (autoPlayTimer) clearInterval(autoPlayTimer);
-        if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            return;
-        }
-        autoPlayTimer = setInterval(advanceNext, 5500);
-    }
-
-    function stopAutoPlay() {
-        if (autoPlayTimer) {
-            clearInterval(autoPlayTimer);
-            autoPlayTimer = null;
-        }
-    }
-
-    tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-            const key = tab.dataset.tab;
-            switchTab(key, true);
-            stopAutoPlay();
-            startAutoPlay();
-        });
-    });
-
-    try {
-        const savedTab = sessionStorage.getItem('portfolio_topology_tab');
-        if (savedTab && views[savedTab] && savedTab !== 'topology') {
-            switchTab(savedTab, false);
-        }
-    } catch {
-        // ignore
-    }
-
-    if (section) {
-        section.addEventListener('mouseenter', () => {
-            isHovered = true;
-        });
-
-        section.addEventListener('mouseleave', () => {
-            isHovered = false;
-        });
-
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    isVisible = entry.isIntersecting;
-                    if (isVisible) {
-                        startAutoPlay();
-                    } else {
-                        stopAutoPlay();
-                    }
-                });
-            }, { threshold: 0.25 });
-            observer.observe(section);
-        } else {
-            startAutoPlay();
-        }
-    } else {
-        startAutoPlay();
-    }
 }
 
 function initSectionNavRail() {
@@ -2165,5 +2014,5 @@ function initFeaturedVideo() {
     }
 }
 
-export { debounce, setupMobileMenu, setupThemeToggle, MatrixRain, initTournamentCarousel, initLightbox, initGitHubHeatmap, REAL_CONTRIBUTIONS_2026, initStackedCards, initChatWidget, initCopyEmail, initAnalyticsTracking, initHealthMonitor, initCommandPalette, initSpotlightCards, initDevOpsTerminal, initTopologySwitcher, initSectionNavRail, initScrollRestoration, initAdminModeNotification, initFeaturedVideo };
+export { debounce, setupMobileMenu, setupThemeToggle, MatrixRain, initTournamentCarousel, initLightbox, initGitHubHeatmap, REAL_CONTRIBUTIONS_2026, initStackedCards, initChatWidget, initCopyEmail, initAnalyticsTracking, initHealthMonitor, initCommandPalette, initSpotlightCards, initDevOpsTerminal, initSectionNavRail, initScrollRestoration, initAdminModeNotification, initFeaturedVideo };
 

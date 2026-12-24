@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 
-import { debounce, setupThemeToggle, MatrixRain, initTournamentCarousel, initLightbox, initGitHubHeatmap, REAL_CONTRIBUTIONS_2026, initStackedCards, initChatWidget, initCopyEmail, initHealthMonitor, initCommandPalette, initSpotlightCards, initDevOpsTerminal, initTopologySwitcher, initSectionNavRail, initScrollRestoration, initAdminModeNotification, initFeaturedVideo } from '../script.exports.js';
+import { debounce, setupThemeToggle, MatrixRain, initTournamentCarousel, initLightbox, initGitHubHeatmap, REAL_CONTRIBUTIONS_2026, initStackedCards, initChatWidget, initCopyEmail, initHealthMonitor, initCommandPalette, initSpotlightCards, initDevOpsTerminal, initSectionNavRail, initScrollRestoration, initAdminModeNotification, initFeaturedVideo } from '../script.exports.js';
 
 // Mock canvas getContext and HTMLMediaElement play/pause before any tests run (without jest.fn)
 beforeAll(() => {
@@ -1254,7 +1254,7 @@ describe('initDevOpsTerminal', () => {
     const output = document.getElementById('cli-output');
     chip.click();
     expect(output.textContent).toContain('AWS Route53 Anycast DNS');
-    expect(output.textContent).toContain('MinIO S3 Cluster');
+    expect(output.textContent).toContain('Render (Frankfurt, EU)');
   });
 
   test('should close terminal on exit command', () => {
@@ -1268,65 +1268,6 @@ describe('initDevOpsTerminal', () => {
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
 
     expect(modal.hasAttribute('hidden')).toBe(true);
-  });
-});
-
-describe('initTopologySwitcher', () => {
-  beforeEach(() => {
-    document.body.innerHTML = `
-      <div class="topology-switcher-bar">
-        <button type="button" class="topology-tab active" data-tab="topology" aria-selected="true">Topology</button>
-        <button type="button" class="topology-tab" data-tab="failover" aria-selected="false">Failover</button>
-        <button type="button" class="topology-tab" data-tab="slo" aria-selected="false">SLO</button>
-      </div>
-      <p id="featured-desc">Initial Desc</p>
-      <div id="featured-kpi-row"><span>Initial KPI</span></div>
-    `;
-    sessionStorage.clear();
-  });
-
-  afterEach(() => {
-    sessionStorage.clear();
-    document.body.innerHTML = '';
-  });
-
-  test('should handle missing elements gracefully', () => {
-    document.body.innerHTML = '';
-    expect(() => initTopologySwitcher()).not.toThrow();
-  });
-
-  test('should switch active tab and update desc and KPIs on click', (done) => {
-    initTopologySwitcher();
-    const tabs = document.querySelectorAll('.topology-tab');
-    const desc = document.getElementById('featured-desc');
-    const kpi = document.getElementById('featured-kpi-row');
-
-    tabs[1].click(); // click Failover
-    expect(tabs[1].classList.contains('active')).toBe(true);
-    expect(tabs[1].getAttribute('aria-selected')).toBe('true');
-    expect(tabs[0].classList.contains('active')).toBe(false);
-
-    setTimeout(() => {
-      expect(desc.textContent).toContain('High-resiliency architecture engineered with active-passive RDS Aurora replicas');
-      expect(kpi.innerHTML).toContain('Sub-Minute Failover RTO');
-      done();
-    }, 220);
-  });
-
-  test('should switch to slo tab and update desc and KPIs', (done) => {
-    initTopologySwitcher();
-    const tabs = document.querySelectorAll('.topology-tab');
-    const desc = document.getElementById('featured-desc');
-    const kpi = document.getElementById('featured-kpi-row');
-
-    tabs[2].click(); // click SLO
-    expect(tabs[2].classList.contains('active')).toBe(true);
-
-    setTimeout(() => {
-      expect(desc.textContent).toContain('Production-grade performance and cost optimization');
-      expect(kpi.innerHTML).toContain('99.98% SLA Guaranteed');
-      done();
-    }, 220);
   });
 });
 
