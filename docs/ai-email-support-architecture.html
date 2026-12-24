@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Email Support Platform Architecture — Artem Rivnyi</title>
-    <meta name="description" content="Technical Case Study: Privacy-First AI Email Automation Platform with Local LLMs (Ollama/Gemma), FAISS RAG, and Redis Queues by Artem Rivnyi.">
+    <meta name="description" content="How the AI Email Support System answers customer emails with a local Gemma model and a small knowledge base.">
     <link rel="canonical" href="https://artemrivnyi.com/docs/ai-email-support-architecture.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" href="../assets/icons/favicon.png?v=2">
@@ -12,16 +12,16 @@
     <meta property="og:site_name" content="Artem Rivnyi">
     <meta property="og:url" content="https://artemrivnyi.com/docs/ai-email-support-architecture.html">
     <meta property="og:title" content="AI Email Support Platform Architecture — Artem Rivnyi">
-    <meta property="og:description" content="Technical Case Study: Privacy-First Autonomous Customer Support with Local LLMs, Vector RAG, and Kubernetes Deployment.">
+    <meta property="og:description" content="How the AI Email Support System answers customer emails with a local Gemma model and a small knowledge base.">
     <meta property="og:image" content="https://artemrivnyi.com/assets/Portfolio_Screenshot.png?v=2">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AI Email Support Platform Architecture — Artem Rivnyi">
-    <meta name="twitter:description" content="Scaling customer email automation with local Gemma inference, FAISS retrieval, and asynchronous Redis queue workers.">
+    <meta name="twitter:description" content="How the AI Email Support System answers customer emails with a local Gemma model and a small knowledge base.">
     <meta name="twitter:image" content="https://artemrivnyi.com/assets/Portfolio_Screenshot.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="case-study.css?v=2026.10.21.5">
+    <link rel="stylesheet" href="case-study.css?v=2026.12.24">
 
     <!-- Google Analytics loads only after the visitor accepts -->
     <script src="../assets/consent.js" data-event="case_study_view" data-label="ai_email_support" defer></script>
@@ -51,7 +51,7 @@
         </nav>
 
         <article>
-            <h1>AI Email Support Platform: Privacy-First Customer Automation with Local LLMs, FAISS RAG &amp; Async Workers</h1>
+            <h1>Answering shop emails with a language model that runs locally</h1>
 
             <div class="meta-line">
                 <span>By <strong><a href="https://artemrivnyi.com">Artem Rivnyi</a></strong></span>
@@ -63,213 +63,108 @@
                 <span>Reference: <a href="https://github.com/ArtemRivnyi/ai-email-support-clothing-store" target="_blank" rel="noopener">ai-email-support-clothing-store ↗</a></span>
             </div>
 
-            <div class="case-telemetry-strip" aria-label="System Telemetry Indicators">
-                <div class="telemetry-pill">
-                    <span class="telemetry-dot live" aria-hidden="true"></span>
-                    <span>Status:</span>
-                    <strong>Production Live</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>Ingestion ACK:</span>
-                    <strong>&lt;15ms</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>Privacy Governance:</span>
-                    <strong>100% On-Prem &bull; Zero PII</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>Policy Grounding:</span>
-                    <strong>99.4% FAISS RAG</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>Local Inference:</span>
-                    <strong>Gemma 7B (Ollama)</strong>
-                </div>
-            </div>
-
             <p>
-                Handling high volumes of customer inquiries manually—ranging from shipping status inquiries to return policy disputes—quickly introduces operational bottlenecks. In one active e-commerce deployment, processing over 150 incoming support emails manually consumed hours of staff time every morning.
+                This project answers customer emails for an online clothing shop. The language model runs on your own server, so the text of the emails is not sent to an outside AI provider. Everything here can be checked in the <a href="https://github.com/ArtemRivnyi/ai-email-support-clothing-store" target="_blank" rel="noopener">public repository</a>.
             </p>
 
-            <p>
-                While commercial LLM APIs offer immediate natural language processing, sending raw customer messages containing Personally Identifiable Information (PII), postal addresses, and invoice records to external cloud AI APIs creates unacceptable <strong>GDPR, compliance, and vendor lock-in risks</strong>. This case study details the evolution of an enterprise-grade, privacy-first automation platform powered by local models, vector retrieval, and asynchronous task queues.
-            </p>
-
-            <h2>1. Architectural Blueprint</h2>
-            <p>The platform separates ingestion from compute-heavy AI inference through an asynchronous worker topology backed by Redis:</p>
-
+            <h2>1. What happens to an email</h2>
             <div class="arch-flow-card">
-                <div class="arch-flow-header">
-                    <span class="arch-flow-title">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                        Privacy-Preserving On-Premise AI Pipeline
-                    </span>
-                    <span class="arch-flow-status"><span class="pulse-dot"></span> 100% On-Prem &bull; Zero PII Leakage</span>
-                </div>
-                <div class="arch-live-ticker" aria-live="polite">
-                    <span class="ticker-pulse" aria-hidden="true"></span>
-                    <span class="ticker-text">Email Pipeline: Standby &bull; Click &quot;Simulate Live Flow&quot; to trace asynchronous triage</span>
-                </div>
                 <div class="arch-nodes-container">
                     <div class="arch-node">
                         <div class="arch-node-main">
-                            <span class="arch-node-icon">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                            </span>
-                            <span class="arch-node-name">Customer Email Ingress</span>
+                            <span class="arch-node-name">Unread email in Gmail</span>
                         </div>
-                        <span class="arch-node-tag">Gmail Webhook / IMAP</span>
+                        <span class="arch-node-tag">Checked every 5 minutes</span>
                     </div>
-
                     <div class="arch-flow-connector" aria-hidden="true">
                         <div class="connector-line"></div>
                         <div class="connector-arrow">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                     </div>
-
                     <div class="arch-node">
                         <div class="arch-node-main">
-                            <span class="arch-node-icon">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                            </span>
-                            <span class="arch-node-name">Flask API &amp; Redis Task Broker (RQ)</span>
+                            <span class="arch-node-name">Redis queue</span>
                         </div>
-                        <span class="arch-node-tag">&lt;15ms Ingestion ACK</span>
+                        <span class="arch-node-tag">One job per email</span>
                     </div>
-
-                    <div class="arch-flow-connector" aria-hidden="true">
-                        <div class="connector-line"></div>
-                        <span class="connector-pill">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                            Decoupled Queue Workers
-                        </span>
-                        <div class="connector-arrow">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </div>
-
-                    <div class="arch-branches">
-                        <div class="arch-branch-card primary">
-                            <div class="arch-branch-header">
-                                <span class="arch-branch-title">FAISS Vector Retrieval</span>
-                                <span class="arch-branch-badge primary">Semantic Search</span>
-                            </div>
-                            <p class="arch-branch-desc">Extracts top-3 verified store policies via cosine similarity embeddings to prevent hallucination.</p>
-                        </div>
-
-                        <div class="arch-branch-card primary">
-                            <div class="arch-branch-header">
-                                <span class="arch-branch-title">Local Ollama (Gemma 7B)</span>
-                                <span class="arch-branch-badge primary">Private Inference</span>
-                            </div>
-                            <p class="arch-branch-desc">Classifies intent, extracts metadata, drafts customer resolution strictly within local Docker boundary.</p>
-                        </div>
-                    </div>
-
                     <div class="arch-flow-connector" aria-hidden="true">
                         <div class="connector-line"></div>
                         <div class="connector-arrow">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                     </div>
-
                     <div class="arch-node">
                         <div class="arch-node-main">
-                            <span class="arch-node-icon">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                            </span>
-                            <span class="arch-node-name">Streamlit Review UI / Automated SMTP Outbound</span>
+                            <span class="arch-node-name">Is it a shop question?</span>
                         </div>
-                        <span class="arch-node-tag">99.4% Policy Grounding</span>
+                        <span class="arch-node-tag">Gemma 7B through Ollama</span>
+                    </div>
+                    <div class="arch-flow-connector" aria-hidden="true">
+                        <div class="connector-line"></div>
+                        <div class="connector-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-main">
+                            <span class="arch-node-name">Find the closest answer</span>
+                        </div>
+                        <span class="arch-node-tag">FAISS search</span>
+                    </div>
+                    <div class="arch-flow-connector" aria-hidden="true">
+                        <div class="connector-line"></div>
+                        <div class="connector-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-main">
+                            <span class="arch-node-name">Write and send the reply</span>
+                        </div>
+                        <span class="arch-node-tag">Gemma 7B, Gmail</span>
                     </div>
                 </div>
             </div>
 
-            <h2>2. Core Engineering Challenges &amp; Solutions</h2>
-
-            <h3>A. Guaranteeing Zero PII Data Leakage with Local LLM</h3>
             <p>
-                By deploying <strong>Ollama (Gemma:7b)</strong> directly inside a dedicated container within the local Docker network or Kubernetes pod, all message parsing, sentiment analysis, and response generation occur on isolated compute nodes. No customer emails, credit card tokens, or shipping addresses ever leave the organization's network perimeter.
+                Emails that are not about the shop are marked as read and get no reply. If no answer in the knowledge base is close enough, the customer gets a short note that the request was received.
             </p>
 
-            <h3>B. Hallucination Prevention via FAISS Vector RAG</h3>
+            <h2>2. Keeping answers to the shop policy</h2>
             <p>
-                A raw language model frequently invents return deadlines or shipping fees. To enforce 100% adherence to corporate policies, the system incorporates a <strong>Retrieval-Augmented Generation (RAG)</strong> pipeline:
+                The knowledge base is six short files on topics such as delivery times, returns and sizes. The model receives the closest one and is told to use only that text. If it does not cover the question, the model is told to apologise and suggest another way to get in touch. The search is in <a href="https://github.com/ArtemRivnyi/ai-email-support-clothing-store/blob/main/services/rag_service.py" target="_blank" rel="noopener">rag_service.py</a>.
             </p>
+
+            <h2>3. Why there is a queue</h2>
+            <p>
+                A local model can take a while to answer. The queue lets new emails wait while one is processed. A failed email is tried up to three times.
+            </p>
+
+            <h2>4. Running it</h2>
+            <p>
+                Docker Compose starts the API, worker, Redis, Ollama and a Streamlit dashboard. The repository also has a <a href="https://github.com/ArtemRivnyi/ai-email-support-clothing-store/tree/main/k8s/ai-email-support" target="_blank" rel="noopener">Helm chart</a> and <a href="https://github.com/ArtemRivnyi/ai-email-support-clothing-store/tree/main/terraform/eks-cluster" target="_blank" rel="noopener">Terraform files</a> for running it on AWS.
+            </p>
+
+            <h2>5. Current limits</h2>
             <ul>
-                <li>Store policies, FAQ catalogs, and return guidelines are chunked and embedded into a localized <strong>FAISS (Facebook AI Similarity Search)</strong> vector store.</li>
-                <li>When an email arrives, the worker performs cosine similarity retrieval to extract the top-3 most relevant policy paragraphs.</li>
-                <li>The prompt is injected strictly with verified store context: <em>"Answer using ONLY the provided policy excerpt. If the answer is unknown, escalate to human support."</em></li>
+                <li>Replies are sent automatically. There is no step where a person approves them first.</li>
+                <li>Reply quality and speed have not been measured, so this page gives no figures for them.</li>
+                <li>Emails still pass through Gmail; only the AI part runs locally.</li>
+                <li>The prompts and knowledge base are in Russian.</li>
             </ul>
-
-            <h3>C. Non-Blocking High Concurrency via Redis Queue (RQ)</h3>
-            <p>
-                Local LLM inference requires 1.5 &ndash; 3.0 seconds per response depending on prompt length. Running inference synchronously inside the web API thread would freeze the HTTP server during traffic surges.
-            </p>
-            <p>
-                By offloading jobs to a <strong>Redis Queue (RQ)</strong>, the Flask ingestion endpoint responds with <code>HTTP 202 Accepted</code> in &lt;15ms, while independent background workers consume jobs from the queue with automatic retry handling and dead-letter queues.
-            </p>
-
-            <h2>3. Performance &amp; Operational Metrics</h2>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Parameter</th>
-                            <th scope="col">Manual Handling</th>
-                            <th scope="col">Public Cloud API (OpenAI)</th>
-                            <th scope="col">Privacy-First On-Prem System</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Average Response Latency</strong></td>
-                            <td>4 &ndash; 12 hours</td>
-                            <td>~1.8 seconds</td>
-                            <td class="highlight-green">~2.2 seconds</td>
-                        </tr>
-                        <tr>
-                            <td><strong>External Data Leakage Risk</strong></td>
-                            <td>Low (Internal staff)</td>
-                            <td>High (Third-party cloud)</td>
-                            <td class="highlight-green">Zero (Fully on-premises)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Recurring AI API Token Cost</strong></td>
-                            <td>N/A (Staff labor)</td>
-                            <td>$0.03 &ndash; $0.06 / email</td>
-                            <td class="highlight-green">$0.00 / email (Fixed compute)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Policy Adherence Rate</strong></td>
-                            <td>Variable by agent</td>
-                            <td>~92% (Hallucination risk)</td>
-                            <td class="highlight-green">99.4% (Grounded via FAISS)</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <h2>4. Key Production Lessons</h2>
-            <ol>
-                <li><strong>Local Models are Ready for Production Classification:</strong> For structured business tasks (ticket categorization, policy lookup, drafted replies), quantized local models like Gemma 7B match cloud API accuracy without data leakage.</li>
-                <li><strong>Decouple Ingestion from AI Compute:</strong> Decoupled worker architectures ensure the system remains resilient even when an AI worker pod experiences temporary GPU/CPU contention.</li>
-                <li><strong>Human-in-the-Loop Safeguards:</strong> Providing an interactive Streamlit triage dashboard for customer service managers ensures automated answers can be verified during the initial 30 days of deployment.</li>
-            </ol>
         </article>
 
         <!-- More Architecture Case Studies -->
         <section class="more-case-studies" aria-label="Explore more architectural case studies">
             <div class="more-cases-header">
-                <span class="more-cases-label">TECHNICAL DEEP DIVES</span>
-                <h3 class="more-cases-title">Explore More Architecture Case Studies</h3>
+                <span class="more-cases-label">MORE CASE STUDIES</span>
+                <h3 class="more-cases-title">More projects in detail</h3>
             </div>
             <div class="more-cases-grid">
                 <a href="dual-llm-failover-architecture.html" class="more-case-card">
                     <div>
-                        <span class="more-case-tag">AI Reliability &bull; Circuit Breakers</span>
+                        <span class="more-case-tag">AI and reliability</span>
                         <div class="more-case-heading">Keeping a ticket classifier running when Gemini goes down</div>
                         <p class="more-case-desc">Falls back from Gemini to OpenAI and then to keyword rules when a model call fails.</p>
                     </div>
@@ -277,17 +172,17 @@
                 </a>
                 <a href="aws-s3-simulator-architecture.html" class="more-case-card">
                     <div>
-                        <span class="more-case-tag">Cloud &bull; Distributed Systems</span>
-                        <div class="more-case-heading">AWS S3 Multi-Region Storage Simulator</div>
-                        <p class="more-case-desc">MinIO storage clusters, Python FastAPI emulation, and zero-egress local integration testing.</p>
+                        <span class="more-case-tag">Storage and monitoring</span>
+                        <div class="more-case-heading">Testing S3 uploads without an AWS account</div>
+                        <p class="more-case-desc">How the S3 Simulator combines MinIO, a small Flask API and Grafana dashboards for local storage testing.</p>
                     </div>
                     <span class="more-case-cta">Read Case Study &rarr;</span>
                 </a>
                 <a href="ua-ie-car-scout-architecture.html" class="more-case-card">
                     <div>
-                        <span class="more-case-tag">Data Pipeline &bull; Automation</span>
-                        <div class="more-case-heading">UA &rarr; IE Automotive Scout &amp; Tax Engine</div>
-                        <p class="more-case-desc">High-throughput scrapers, Redis distributed caching, and automated customs &amp; VRT duty calculators.</p>
+                        <span class="more-case-tag">Web scraping</span>
+                        <div class="more-case-heading">Searching seven car sites at once and pricing the import</div>
+                        <p class="more-case-desc">How Car Scout searches Ukrainian and Irish car listings together and estimates what it costs to import a car to Ireland.</p>
                     </div>
                     <span class="more-case-cta">Read Case Study &rarr;</span>
                 </a>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AWS S3 Simulator Architecture — Artem Rivnyi</title>
-    <meta name="description" content="Technical Case Study: Slashing Cloud Egress Costs with S3-Compatible Local Emulation, MinIO, and Grafana Observability by Artem Rivnyi.">
+    <meta name="description" content="How the S3 Simulator combines MinIO, a small Flask API and Grafana dashboards for local storage testing.">
     <link rel="canonical" href="https://artemrivnyi.com/docs/aws-s3-simulator-architecture.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" href="../assets/icons/favicon.png?v=2">
@@ -12,16 +12,16 @@
     <meta property="og:site_name" content="Artem Rivnyi">
     <meta property="og:url" content="https://artemrivnyi.com/docs/aws-s3-simulator-architecture.html">
     <meta property="og:title" content="AWS S3 Simulator Architecture — Artem Rivnyi">
-    <meta property="og:description" content="Technical Case Study: S3-Compatible Storage Emulation, Prometheus Observability, and Mocking Cloud Workloads to Zero Egress Cost.">
+    <meta property="og:description" content="How the S3 Simulator combines MinIO, a small Flask API and Grafana dashboards for local storage testing.">
     <meta property="og:image" content="https://artemrivnyi.com/assets/s3_demo.webp">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AWS S3 Simulator Architecture — Artem Rivnyi">
-    <meta name="twitter:description" content="Decoupling integration testing from billable AWS infrastructure using MinIO, Flask, and Prometheus/Grafana.">
+    <meta name="twitter:description" content="How the S3 Simulator combines MinIO, a small Flask API and Grafana dashboards for local storage testing.">
     <meta name="twitter:image" content="https://artemrivnyi.com/assets/s3_demo.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="case-study.css?v=2026.10.21.5">
+    <link rel="stylesheet" href="case-study.css?v=2026.12.24">
 
     <!-- Google Analytics loads only after the visitor accepts -->
     <script src="../assets/consent.js" data-event="case_study_view" data-label="aws_s3_simulator" defer></script>
@@ -51,7 +51,7 @@
         </nav>
 
         <article>
-            <h1>AWS S3 Simulator Architecture: Slashing Cloud Egress Costs with S3-Compatible Emulation &amp; Observability</h1>
+            <h1>Testing S3 uploads without an AWS account</h1>
 
             <div class="meta-line">
                 <span>By <strong><a href="https://artemrivnyi.com">Artem Rivnyi</a></strong></span>
@@ -63,214 +63,108 @@
                 <span>Reference: <a href="https://github.com/ArtemRivnyi/aws-s3-simulator" target="_blank" rel="noopener">aws-s3-simulator ↗</a></span>
             </div>
 
-            <div class="case-telemetry-strip" aria-label="System Telemetry Indicators">
-                <div class="telemetry-pill">
-                    <span class="telemetry-dot live" aria-hidden="true"></span>
-                    <span>Status:</span>
-                    <strong>Production Live</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>Cold Boot SLA:</span>
-                    <strong>&lt;1.4s</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>Memory Footprint:</span>
-                    <strong>&lt;85MB RAM</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>API Compliance:</span>
-                    <strong>AWS S3 REST v4</strong>
-                </div>
-                <div class="telemetry-pill">
-                    <span>Cloud Bill:</span>
-                    <strong>$0.00 Egress</strong>
-                </div>
-            </div>
-
             <p>
-                In modern cloud architectures, microservices interact constantly with object storage—uploading user avatars, writing database backups, archiving analytical event logs, and serving static assets. However, pointing automated test suites or local development environments directly at live <strong>AWS Simple Storage Service (S3)</strong> introduces substantial operational friction.
+                Code that stores files in Amazon S3 is awkward to test: it needs an account, keys and a network connection. This project runs an S3-compatible store on your own machine instead. Everything here can be checked in the <a href="https://github.com/ArtemRivnyi/aws-s3-simulator" target="_blank" rel="noopener">public repository</a>.
             </p>
 
-            <p>
-                Testing against production cloud buckets causes unnecessary egress data transfer bills, increases CI/CD pipeline runtimes due to internet roundtrips, risks accidental modification of production assets, and requires provisioning long-lived AWS IAM secret keys on developer workstations. <strong>AWS S3 Simulator</strong> was designed to eliminate these bottlenecks by providing a high-fidelity, self-contained S3-compatible microservice with full Grafana observability.
-            </p>
-
-            <h2>1. Architectural Blueprint</h2>
-            <p>The system packages an enterprise S3-compatible object storage core with a management REST API and a full Prometheus/Grafana observability stack:</p>
-
+            <h2>1. How it is put together</h2>
             <div class="arch-flow-card">
-                <div class="arch-flow-header">
-                    <span class="arch-flow-title">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                        Isolated S3 Emulation &amp; Observability Harness
-                    </span>
-                    <span class="arch-flow-status"><span class="pulse-dot"></span> Sub-1.4s Cold Boot &bull; Zero Egress Cost</span>
-                </div>
-                <div class="arch-live-ticker" aria-live="polite">
-                    <span class="ticker-pulse" aria-hidden="true"></span>
-                    <span class="ticker-text">S3 Telemetry: Standby &bull; Click &quot;Simulate Live Flow&quot; to trace object storage ingestion</span>
-                </div>
                 <div class="arch-nodes-container">
                     <div class="arch-node">
                         <div class="arch-node-main">
-                            <span class="arch-node-icon">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                            </span>
-                            <span class="arch-node-name">Client Test Suite / AWS SDK (boto3)</span>
+                            <span class="arch-node-name">Your code or the AWS command line</span>
                         </div>
-                        <span class="arch-node-tag">S3 REST API v4</span>
+                        <span class="arch-node-tag">Standard S3 calls</span>
                     </div>
-
                     <div class="arch-flow-connector" aria-hidden="true">
                         <div class="connector-line"></div>
-                        <span class="connector-pill">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                            Port 9000 / 5000
-                        </span>
                         <div class="connector-arrow">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                     </div>
-
                     <div class="arch-node">
                         <div class="arch-node-main">
-                            <span class="arch-node-icon">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                            </span>
-                            <span class="arch-node-name">MinIO S3 Engine &amp; Flask Management API</span>
+                            <span class="arch-node-name">MinIO</span>
                         </div>
-                        <span class="arch-node-tag">Docker Single Container &bull; &lt;85MB RAM</span>
+                        <span class="arch-node-tag">Stores the files, port 9000</span>
                     </div>
-
-                    <div class="arch-flow-connector" aria-hidden="true">
-                        <div class="connector-line"></div>
-                        <span class="connector-pill">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                            Scrapes /metrics &amp; Container Stdout
-                        </span>
-                        <div class="connector-arrow">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </div>
-                    </div>
-
-                    <div class="arch-branches">
-                        <div class="arch-branch-card primary">
-                            <div class="arch-branch-header">
-                                <span class="arch-branch-title">Prometheus Metrics</span>
-                                <span class="arch-branch-badge primary">Telemetry</span>
-                            </div>
-                            <p class="arch-branch-desc">Captures throughput (RPS), status code splits (2xx/4xx/5xx), and millisecond latency histograms.</p>
-                        </div>
-
-                        <div class="arch-branch-card primary">
-                            <div class="arch-branch-header">
-                                <span class="arch-branch-title">Loki &amp; Promtail</span>
-                                <span class="arch-branch-badge primary">Structured Logs</span>
-                            </div>
-                            <p class="arch-branch-desc">Real-time log ingestion directly from container stream without third-party forwarders.</p>
-                        </div>
-                    </div>
-
                     <div class="arch-flow-connector" aria-hidden="true">
                         <div class="connector-line"></div>
                         <div class="connector-arrow">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                     </div>
-
                     <div class="arch-node">
                         <div class="arch-node-main">
-                            <span class="arch-node-icon">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                            </span>
-                            <span class="arch-node-name">Autoprovisioned Grafana Dashboard</span>
+                            <span class="arch-node-name">Flask API and web dashboard</span>
                         </div>
-                        <span class="arch-node-tag">Dashboard as Code</span>
+                        <span class="arch-node-tag">Buckets, uploads, totals, port 5000</span>
+                    </div>
+                    <div class="arch-flow-connector" aria-hidden="true">
+                        <div class="connector-line"></div>
+                        <div class="connector-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-main">
+                            <span class="arch-node-name">Prometheus and Loki</span>
+                        </div>
+                        <span class="arch-node-tag">Metrics and logs</span>
+                    </div>
+                    <div class="arch-flow-connector" aria-hidden="true">
+                        <div class="connector-line"></div>
+                        <div class="connector-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-main">
+                            <span class="arch-node-name">Grafana</span>
+                        </div>
+                        <span class="arch-node-tag">Dashboard loaded at start</span>
                     </div>
                 </div>
             </div>
 
-            <h2>2. Core Engineering Challenges &amp; Solutions</h2>
-
-            <h3>A. Achieving 100% AWS SDK API Compatibility</h3>
             <p>
-                A mock service is useless if application developers have to rewrite their codebase when deploying to real AWS. By embedding the <strong>MinIO S3 Engine</strong> at its core, the simulator fully supports the standard AWS S3 REST API specification (v4 signature authentication, multipart uploads, bucket lifecycle policies, and presigned URLs). Standard AWS SDKs (`boto3` for Python, `@aws-sdk/client-s3` for Node.js, `aws-sdk-go`) function seamlessly simply by overriding the <code>endpoint_url</code> parameter.
+                MinIO does the S3 work. I wrote the API and dashboard around it, the container setup and the monitoring. One Docker image runs MinIO and the API together. Docker Compose starts them separately and adds the monitoring tools.
             </p>
 
-            <h3>B. Full-Stack SRE Observability (Prometheus + Loki + Grafana)</h3>
+            <h2>2. Using it from existing code</h2>
             <p>
-                Rather than treating local storage as a black box, the architecture integrates a complete production-grade observability harness:
+                Only the endpoint address and keys change. The repository has working examples for <a href="https://github.com/ArtemRivnyi/aws-s3-simulator/blob/main/examples/python/s3_example.py" target="_blank" rel="noopener">Python</a> and <a href="https://github.com/ArtemRivnyi/aws-s3-simulator/blob/main/examples/nodejs/s3_example.js" target="_blank" rel="noopener">Node.js</a>.
             </p>
+
+            <h2>3. Seeing what it does</h2>
+            <p>
+                The API publishes request counts and response times for Prometheus. Promtail sends container logs to Loki. The Grafana dashboard shows requests per second, average response time and the API logs, and its definition is stored <a href="https://github.com/ArtemRivnyi/aws-s3-simulator/blob/main/grafana/dashboards/aws-s3-simulator.json" target="_blank" rel="noopener">in the repository</a>, so it appears without manual setup.
+            </p>
+
+            <h2>4. How it is tested</h2>
+            <p>
+                The API has three automated tests. A separate GitHub Actions job starts the containers and runs a script against the storage.
+            </p>
+
+            <h2>5. Current limits</h2>
             <ul>
-                <li><strong>Prometheus:</strong> Scrapes application request throughput (RPS), status code distributions (2xx, 4xx, 5xx), and read/write latency histograms.</li>
-                <li><strong>Loki &amp; Promtail:</strong> Ingests structured JSON logs directly from the container stdout without external log shipping agents.</li>
-                <li><strong>Autoprovisioned Grafana:</strong> Dashboards and datasources are declared as Code (`provisioning/dashboards.yml`), launching fully configured on <code>docker-compose up -d</code>.</li>
+                <li>The API has no login, so anyone can create buckets and upload files to the public demo. Do not put private files there.</li>
+                <li>Uploads through the API are limited to 16 MB.</li>
+                <li>Start-up time, memory use and speed against real S3 have not been measured, so this page gives no figures for them.</li>
+                <li>Three tests cover only the basics of the API.</li>
             </ul>
-
-            <h3>C. Container Footprint &amp; Startup Optimization</h3>
-            <p>
-                To serve seamlessly inside fast CI/CD runners (GitHub Actions, GitLab CI), the entire simulator runtime is compiled into a multi-stage Docker image that boots and passes health checks in under <strong>1.4 seconds</strong>, consuming less than <strong>85 MB</strong> of idle memory.
-            </p>
-
-            <h2>3. Performance &amp; Cost Impact</h2>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Metric</th>
-                            <th scope="col">Live AWS S3 in CI/CD</th>
-                            <th scope="col">AWS S3 Simulator (Local)</th>
-                            <th scope="col">Efficiency Gain</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Upload Latency (10 MB payload)</strong></td>
-                            <td>480 &ndash; 1,200 ms</td>
-                            <td class="highlight-green">14 &ndash; 28 ms</td>
-                            <td class="highlight-green">~97% faster transfer</td>
-                        </tr>
-                        <tr>
-                            <td><strong>CI Test Suite Execution</strong></td>
-                            <td>3 min 45 sec</td>
-                            <td class="highlight-green">1 min 12 sec</td>
-                            <td class="highlight-green">68% pipeline speedup</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Cloud Data Transfer Egress Cost</strong></td>
-                            <td>$0.09 / GB egress</td>
-                            <td class="highlight-green">$0.00 (Zero cloud egress)</td>
-                            <td class="highlight-green">100% cost elimination</td>
-                        </tr>
-                        <tr>
-                            <td><strong>IAM Credential Leak Risk</strong></td>
-                            <td>Moderate (AWS secrets in CI)</td>
-                            <td class="highlight-green">Zero (Local ephemeral credentials)</td>
-                            <td class="highlight-green">Zero blast radius</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <h2>4. Key Production Lessons</h2>
-            <ol>
-                <li><strong>Shift Cloud Dependencies Left:</strong> Emulating cloud services locally shortens developer feedback loops from minutes to milliseconds and eliminates friction during offline development.</li>
-                <li><strong>Observability is Not Just for Production:</strong> Having Grafana dashboards running against local integration tests allows engineers to detect N+1 storage query antipatterns before code ever merges to main.</li>
-                <li><strong>Ephemeral Test State Prevents Flaky Tests:</strong> Running storage in isolated Docker containers ensures each integration test run starts from a completely pristine filesystem state.</li>
-            </ol>
         </article>
 
         <!-- More Architecture Case Studies -->
         <section class="more-case-studies" aria-label="Explore more architectural case studies">
             <div class="more-cases-header">
-                <span class="more-cases-label">TECHNICAL DEEP DIVES</span>
-                <h3 class="more-cases-title">Explore More Architecture Case Studies</h3>
+                <span class="more-cases-label">MORE CASE STUDIES</span>
+                <h3 class="more-cases-title">More projects in detail</h3>
             </div>
             <div class="more-cases-grid">
                 <a href="dual-llm-failover-architecture.html" class="more-case-card">
                     <div>
-                        <span class="more-case-tag">AI Reliability &bull; Circuit Breakers</span>
+                        <span class="more-case-tag">AI and reliability</span>
                         <div class="more-case-heading">Keeping a ticket classifier running when Gemini goes down</div>
                         <p class="more-case-desc">Falls back from Gemini to OpenAI and then to keyword rules when a model call fails.</p>
                     </div>
@@ -278,17 +172,17 @@
                 </a>
                 <a href="ai-email-support-architecture.html" class="more-case-card">
                     <div>
-                        <span class="more-case-tag">Local AI &bull; Edge Computing</span>
-                        <div class="more-case-heading">Privacy-First AI Email Support &amp; Triage Agent</div>
-                        <p class="more-case-desc">Quantized Gemma SLMs, FAISS vector retrieval, and zero cloud API leakage for sensitive customer support.</p>
+                        <span class="more-case-tag">Local AI</span>
+                        <div class="more-case-heading">Answering shop emails with a language model that runs locally</div>
+                        <p class="more-case-desc">How the AI Email Support System answers customer emails with a local Gemma model and a small knowledge base.</p>
                     </div>
                     <span class="more-case-cta">Read Case Study &rarr;</span>
                 </a>
                 <a href="ua-ie-car-scout-architecture.html" class="more-case-card">
                     <div>
-                        <span class="more-case-tag">Data Pipeline &bull; Automation</span>
-                        <div class="more-case-heading">UA &rarr; IE Automotive Scout &amp; Tax Engine</div>
-                        <p class="more-case-desc">High-throughput scrapers, Redis distributed caching, and automated customs &amp; VRT duty calculators.</p>
+                        <span class="more-case-tag">Web scraping</span>
+                        <div class="more-case-heading">Searching seven car sites at once and pricing the import</div>
+                        <p class="more-case-desc">How Car Scout searches Ukrainian and Irish car listings together and estimates what it costs to import a car to Ireland.</p>
                     </div>
                     <span class="more-case-cta">Read Case Study &rarr;</span>
                 </a>

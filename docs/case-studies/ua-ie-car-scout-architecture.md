@@ -1,51 +1,39 @@
-# UA-IE Car Scout: Cross-Border Market Intelligence & Real-Time Tax Clearance Engine
+# Searching seven car sites at once and pricing the import
 
-**Author:** Artem Rivnyi  
-**Date:** October 2026  
-**Reference Codebase:** [ua-ie-car-scout](https://github.com/ArtemRivnyi/ua-ie-car-scout)
+**Author:** [Artem Rivnyi](https://artemrivnyi.com/)
+**Published:** October 2026, corrected December 2026
+**Repository:** [ua-ie-car-scout](https://github.com/ArtemRivnyi/ua-ie-car-scout)
 
----
+Car Scout searches Ukrainian and Irish car listings from one form and estimates what a car would cost after import to Ireland. Everything here can be checked in the [public repository](https://github.com/ArtemRivnyi/ua-ie-car-scout).
 
-## Executive Summary
+## 1. What happens to a search
 
-Importing a motor vehicle across European borders requires evaluating intricate financial formulas: market price differences, currency exchange fluctuations, customs clearance duties, shipping logistics, and statutory registration taxes (such as Ireland's Vehicle Registration Tax & VAT).
+1. Search form: React
+2. Check for a recent result: Kept in memory for 10 minutes
+3. Query the chosen sites at the same time: Express
+4. Convert prices to euro: Exchange rates kept for 12 hours
+5. Remove duplicates and compare prices: Average, median, outliers
 
-UA-IE Car Scout aggregates listings from 6 major automotive marketplaces across Ukraine and Ireland, normalizes currencies via live central bank exchange rates, and computes landed import costs in real time.
+The Ukrainian sites are AUTO.RIA, RST, OLX and CARS.ua. The Irish ones are DoneDeal, CarsIreland and Carzone. AUTO.RIA is queried through its API, the other six are read from their web pages. If one site fails, the others still return results.
 
-## Architectural Blueprint
+## 2. Reading six different websites
 
-```text
-[ User Query: e.g. "Volkswagen Golf 2020" ]
-       │
-       ▼
-[ React 18 / Vite SPA Client ]
-       │
-       ▼ (REST API / JSON)
-[ Node.js & Express Ingestion Service ] ──► [ Redis In-Memory Cache (TTL: 1h) ]
-       │                                           ▲
-       ├── (Cache Miss) ───────────────────────────┤
-       ▼
-[ Scraping Orchestrator & Concurrency Limiter ]
-       │
-       ├──► [ Cheerio Fast HTTP Engine ] (Static HTML listings: RST.ua, CARS.ua)
-       │
-       ├──► [ Puppeteer Stealth Pool ] (Dynamic Cloudflare SPAs: DoneDeal, Auto.RIA)
-       │
-       ▼
-[ Data Normalizer & Deduplication Engine ]
-       │
-       ├──► [ National Bank of Ukraine API ] (Live UAH/USD/EUR exchange rates)
-       │
-       ▼
-[ Irish Revenue Duty & VRT Calculator ]
-       │ (Price + Shipping + 6.5% Customs Duty + 23% VAT)
-       ▼
-[ Unified JSON Response & Client Stream ]
-```
+Each site has its own reader in [server/scrapers](https://github.com/ArtemRivnyi/ua-ie-car-scout/tree/main/server/scrapers). It opens the page in headless Chromium first and falls back to a plain HTTP request if the browser is not available. Some sites build the page from embedded JSON, so the reader uses that data where it can and the HTML where it cannot.
 
-## Core Engineering Decisions
+## 3. The same car on two sites
 
-1. **Dual-Tier Scraping:** Cheerio for sub-150ms HTTP parsing where possible; Puppeteer with stealth plugin for Cloudflare-protected SPAs.
-2. **Statutory Tax Engine:** Exact computation of CIF (Cost, Insurance, Freight) + 6.5% EU Customs Duty + 23% Irish VAT + estimated VRT.
-3. **Resilient In-Memory Caching:** Redis key-value storage with 1-hour TTL reduces third-party outbound HTTP requests by 74%.
-4. **Automated Testing:** 172 automated integration tests running in continuous integration to catch DOM schema drifts before users do.
+Sellers often post one car on several sites. Two listings are merged only if they come from different sites, share the make and year, and their prices are within 3% with mileage within 5,000 km. If the mileage is missing, prices must be within 2%. The rules are in [dedupService.js](https://github.com/ArtemRivnyi/ua-ie-car-scout/blob/main/server/services/dedupService.js).
+
+## 4. Import cost
+
+The calculator adds shipping (€1,400 by default), 6.5% customs duty, 23% VAT, VRT and a NOx levy for diesel cars. VRT depends on CO₂ emissions; if they are unknown, it uses 20%. The result is an estimate, because Revenue sets the taxable value of each car itself. The formula is in [importCalcService.js](https://github.com/ArtemRivnyi/ua-ie-car-scout/blob/main/src/services/importCalcService.js).
+
+## 5. How it is tested
+
+172 automated tests cover the API, page readers, currency conversion, duplicate rules and calculator. They run against sample pages, so they do not depend on the live sites. Separate checks query the live sites, because those can change their pages at any time.
+
+## 6. Current limits
+
+- The hosted demo runs without the browser, and some sites block requests from hosting providers. It can return fewer listings than a local copy.
+- Saved results live in memory and are lost when the server restarts.
+- Search speed has not been measured, so this page gives no figures for it.
