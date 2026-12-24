@@ -283,7 +283,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=42">
+    <link rel="stylesheet" href="style.css?v=43">
 
     <!-- Google Analytics and Microsoft Clarity load only after the visitor accepts -->
     <script src="assets/consent.js" data-clarity="true" defer></script>
@@ -502,13 +502,13 @@
                     </a>
                 </h3>
                 <p class="case-summary">
-                    How the AI Ticket Classifier switches from Gemini to OpenAI when requests fail or hit a rate limit, and how it checks that both models return the same JSON format.
+                    How the AI Ticket Classifier switches from Gemini to OpenAI when requests fail or hit a rate limit, and what it does when both are unavailable.
                 </p>
                 <div class="project-kpi-row">
                     <span class="kpi-chip">Circuit breaker</span>
-                    <span class="kpi-chip">Redis rate limits</span>
-                    <span class="kpi-chip">Pydantic</span>
-                    <span class="kpi-chip">Prometheus</span>
+                    <span class="kpi-chip">Gemini and OpenAI</span>
+                    <span class="kpi-chip">Rules as a last resort</span>
+                    <span class="kpi-chip">Python</span>
                 </div>
                 <div class="case-footer-row">
                     <a href="docs/dual-llm-failover-architecture.html" class="hero-btn-primary case-read-btn">
@@ -577,12 +577,12 @@
                     <div class="card-content-wrap">
                         <h3 class="project-heading">AI Ticket Classifier</h3>
                         <p class="project-summary">
-                            Reads a support ticket and returns its category and priority. Simple cases are matched by rules, the rest go to Gemini, and OpenAI takes over if Gemini fails.
+                            Reads a support ticket and returns its category. Gemini does the sorting, OpenAI takes over if Gemini fails, and keyword rules are the last resort.
                         </p>
                         <div class="project-kpi-row">
                             <span class="kpi-chip">Flask API</span>
                             <span class="kpi-chip">Gemini with OpenAI fallback</span>
-                            <span class="kpi-chip">182 tests</span>
+                            <span class="kpi-chip">180+ tests</span>
                         </div>
                         <div class="project-icons-row">
                             <span class="mini-icon-box" title="Python">
@@ -862,8 +862,7 @@
                 <h2 class="clean-section-title">Other Projects &amp; Experiments</h2>
             </div>
 
-            <details class="more-block">
-                <summary class="more-summary">Show 8 more projects</summary>
+            <p class="section-note">These have no hosted demo. Each card links to the source code on GitHub.</p>
             <div class="ref-projects-grid mini-grid">
                 <!-- 4. AI Email Support System -->
                 <div class="ref-project-card project">
@@ -1117,7 +1116,6 @@
                     </div>
                 </div>
             </div>
-            </details>
         </section>
 
         <section class="section-block" id="outside-ide">
@@ -2030,7 +2028,7 @@ Type <span class="cli-cmd-hint">'help'</span>, <span class="cli-cmd-hint">'neofe
         </div>
     </div>
 
-    <script src="script.js?v=42"></script>
+    <script src="script.js?v=43"></script>
 </body>
 
 </html>

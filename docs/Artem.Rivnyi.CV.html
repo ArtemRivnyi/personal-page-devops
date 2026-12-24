@@ -816,11 +816,11 @@
           </div>
         </div>
         <p class="proj-card-desc">
-          API that reads a support ticket and returns its category and priority.
+          API that reads a support ticket and returns its category.
         </p>
         <ul class="proj-card-bullets">
-          <li>Dual-engine pipeline utilizing <strong>Google Gemini 2.0 Flash</strong> as primary classifier with automated OpenAI fallback on API rate limits.</li>
-          <li>Redis-backed rate limiting, bulk CSV batch processing, integrated Stripe subscription billing, and automated Prometheus metrics.</li>
+          <li><strong>Google Gemini</strong> classifies each ticket, with automatic fallback to OpenAI and then to keyword rules.</li>
+          <li>Bulk CSV processing, per-client rate limits, API keys and Stripe subscription billing, covered by more than 180 automated tests.</li>
         </ul>
       </div>
 
