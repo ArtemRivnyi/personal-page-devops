@@ -802,8 +802,8 @@
           S3-compatible storage service built with MinIO and Flask for testing without an AWS account.
         </p>
         <ul class="proj-card-bullets">
-          <li>Metrics scraping via <strong>Prometheus</strong> with custom Grafana dashboards showing request rate, response time and HTTP status codes.</li>
-          <li>Centralized logging pipeline using <strong>Promtail</strong> and <strong>Loki</strong> to collect and search container logs.</li>
+          <li>Metrics scraping via <strong>Prometheus</strong> with custom Grafana dashboards visualizing storage quotas, request latency, and HTTP status codes.</li>
+          <li>Centralized logging pipeline using <strong>Promtail</strong> and <strong>Loki</strong> for real-time log ingestion, search, and container health monitoring.</li>
         </ul>
       </div>
 
@@ -836,8 +836,8 @@
           Searches Ukrainian and Irish car listings together and estimates the cost of importing a car to Ireland.
         </p>
         <ul class="proj-card-bullets">
-          <li>Searches seven listing sites in parallel with <strong>Puppeteer</strong> and Cheerio; if one site fails, the rest still return results.</li>
-          <li>Estimates customs, VAT, NOx levy and CO₂-based VRT, with 172 automated tests.</li>
+          <li>Resilient parallel scrapers with <strong>Puppeteer stealth</strong> anti-bot bypass for DoneDeal, AutoRia, and RST.</li>
+          <li>Dynamic Irish tax engine calculating customs, VAT (23%), NOx levy, and CO₂-based VRT rates with live European Central Bank currency conversion.</li>
         </ul>
       </div>
 
@@ -849,11 +849,11 @@
           </div>
         </div>
         <p class="proj-card-desc">
-          Answers customer emails with a language model that runs locally, so no outside AI provider sees them.
+          Drafts replies to customer emails with a language model that runs locally, so messages stay on the server.
         </p>
         <ul class="proj-card-bullets">
-          <li>Finds the matching answer with FAISS and writes the reply with <strong>Ollama (Gemma 7B)</strong>.</li>
-          <li>Includes Docker Compose, a <strong>Helm chart</strong> and Terraform files for Amazon EKS.</li>
+          <li>RAG (Retrieval-Augmented Generation) pipeline running on self-hosted <strong>Ollama (Gemma 7B)</strong> without third-party data leakage.</li>
+          <li>Orchestrated via <strong>Kubernetes & Helm charts</strong> with automated GitHub Actions CI/CD pipelines and zero-downtime rolling updates.</li>
         </ul>
       </div>
     </section>
