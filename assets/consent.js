@@ -91,7 +91,6 @@
         const css = document.createElement('link');
         css.rel = 'stylesheet';
         css.href = `${BASE}assets/consent.css`;
-        document.head.appendChild(css);
         const banner = document.createElement('section');
         banner.id = 'consent-banner';
         banner.className = 'consent-banner';
@@ -114,6 +113,14 @@
         });
 
         banner.append(text, actions);
+        // Hidden until its styles arrive, otherwise the page jumps
+        banner.hidden = true;
+        const reveal = () => {
+            banner.hidden = false;
+        };
+        css.addEventListener('load', reveal);
+        css.addEventListener('error', reveal);
+        document.head.appendChild(css);
         document.body.appendChild(banner);
     }
 

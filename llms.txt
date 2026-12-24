@@ -13,13 +13,20 @@
 ## Professional Profile
 - **Full Name:** Artem Rivnyi (Артем Ривний)
 - **Role:** DevOps & Cloud Infrastructure Engineer / Technical Founder & Lead Systems Architect at DealShop
-- **Location:** Co. Wicklow, Ireland
+- **Location:** Co. Wicklow, Ireland (remote or hybrid; eligible to work in Ireland without sponsorship)
 - **Website:** https://artemrivnyi.com
 - **Privacy Notice:** https://artemrivnyi.com/privacy.html
 - **Email:** artemrivnyi@outlook.com
 - **LinkedIn:** https://www.linkedin.com/in/artem-rivnyi
 - **GitHub:** https://github.com/ArtemRivnyi (3,200+ GitHub contributions in 2026)
 - **Freelancer:** https://www.freelancer.com/u/ArtemRivnyi
+
+## Work Experience
+- **DealShop**, Technical Founder & Lead Systems Architect (Jun 2026 – Present, Ireland)
+- **BYOUR**, DevOps Engineer & Referral Partner (Jun 2026 – Present, remote)
+- **Synergy Guild**, Online Server Technical Support (Oct 2024 – Dec 2024, freelance, remote): 150+ user issues resolved
+- **AstroMind**, Mobile Application Support & QA Engineer (Mar 2024 – Aug 2024, full-time, remote): app with 10,000+ downloads
+- **Windigo Arena & Dnipro National University**, Esports Event Organizer (Mar 2021 – May 2021, part-time, Dnipro): tournaments for 100+ participants
 
 ## Core Competencies
 - **Cloud & Infrastructure:** AWS (EC2, S3, RDS, Route53, Bedrock, CloudFront, IAM), Kubernetes (EKS, Helm, HPA, Ingress), Linux / Ubuntu, Docker.

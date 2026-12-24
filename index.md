@@ -12,6 +12,13 @@
 - **GitHub:** https://github.com/ArtemRivnyi (3,200+ contributions in 2026)
 - **LinkedIn:** https://www.linkedin.com/in/artem-rivnyi
 
+## Work Experience
+- **DealShop**, Technical Founder & Lead Systems Architect (Jun 2026 – Present, Ireland)
+- **BYOUR**, DevOps Engineer & Referral Partner (Jun 2026 – Present, remote)
+- **Synergy Guild**, Online Server Technical Support (Oct 2024 – Dec 2024, freelance, remote): 150+ user issues resolved
+- **AstroMind**, Mobile Application Support & QA Engineer (Mar 2024 – Aug 2024, full-time, remote): app with 10,000+ downloads
+- **Windigo Arena & Dnipro National University**, Esports Event Organizer (Mar 2021 – May 2021, part-time, Dnipro): tournaments for 100+ participants
+
 ## Featured Production Platforms
 - **DealShop (`dealshop.ie`):** Irish motors marketplace for all 32 counties, in English and Irish (https://dealshop.ie/). Public VRT and import cost calculator, listings in a closed pilot, Stripe deposits in test mode, and a Flutter Android app in closed beta on Google Play (`ie.dealshop.app`). 6,000+ automated tests.
 - **BYOUR (`byour.co`):** AI-powered applicant tracking that scores and ranks applications with Minerva AI. Artem works on its cloud infrastructure and delivery automation. Implementation details are under NDA.

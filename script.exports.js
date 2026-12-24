@@ -278,10 +278,10 @@ function initLightbox() {
     let isZoomed = false;
 
     const tournamentGalleryItems = [
-        { src: 'assets/tournament/cups_trophies.jpg', alt: 'Official Tournament Trophies with Red Bull', caption: 'Official Trophies • Red Bull & Yalantis Sponsored' },
-        { src: 'assets/tournament/img_1.jpg', alt: 'Windigo Arena Stage & Battlestations', caption: 'Windigo Arena Stage • 100+ LAN Participants' },
-        { src: 'assets/tournament/img_2.jpg', alt: 'Live Matches & Red Bull Awards', caption: 'CS:GO & Dota 2 Finals • Live Broadcast' },
-        { src: 'assets/tournament/img_7.jpg', alt: 'Awards Ceremony', caption: 'Awards Ceremony • University Champions' }
+        { src: 'assets/tournament/cups_trophies.webp', alt: 'Official Tournament Trophies with Red Bull', caption: 'Official Trophies • Red Bull & Yalantis Sponsored' },
+        { src: 'assets/tournament/img_1.webp', alt: 'Windigo Arena Stage & Battlestations', caption: 'Windigo Arena Stage • 100+ LAN Participants' },
+        { src: 'assets/tournament/img_2.webp', alt: 'Live Matches & Red Bull Awards', caption: 'CS:GO & Dota 2 Finals • Live Broadcast' },
+        { src: 'assets/tournament/img_7.webp', alt: 'Awards Ceremony', caption: 'Awards Ceremony • University Champions' }
     ];
 
     function setLoading(loading) {
@@ -1510,7 +1510,7 @@ function initCommandPalette() {
 
     function goToSection(id) {
         const section = document.getElementById(id);
-        if (section) section.scrollIntoView({ behavior: 'smooth' });
+        if (section) section.scrollIntoView();
     }
 
     function executeAction(action) {
@@ -1912,8 +1912,7 @@ function initSectionNavRail() {
             const offsetPosition = elementPosition + window.scrollY - headerOffset;
 
             window.scrollTo({
-                top: Math.max(0, offsetPosition),
-                behavior: 'smooth'
+                top: Math.max(0, offsetPosition)
             });
 
             if (typeof history.pushState === 'function') {
