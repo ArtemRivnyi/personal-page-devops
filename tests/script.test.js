@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 
-import { debounce, setupThemeToggle, MatrixRain, initTournamentCarousel, initLightbox, initGitHubHeatmap, REAL_CONTRIBUTIONS_2026, initStackedCards, initChatWidget, initCopyEmail, initHealthMonitor, initCommandPalette, initSpotlightCards, initDevOpsTerminal, initSectionNavRail, initScrollRestoration, initAdminModeNotification, initFeaturedVideo } from '../script.exports.js';
+import { debounce, setupThemeToggle, MatrixRain, initTournamentCarousel, initLightbox, initGitHubHeatmap, REAL_CONTRIBUTIONS_2026, initStackedCards, initChatWidget, initCopyEmail, initHealthMonitor, initCommandPalette, initSpotlightCards, initDevOpsTerminal, initDialogKeyboard, initSectionNavRail, initScrollRestoration, initAdminModeNotification, initFeaturedVideo } from '../script.exports.js';
 
 // Mock canvas getContext and HTMLMediaElement play/pause before any tests run (without jest.fn)
 beforeAll(() => {
@@ -1421,3 +1421,61 @@ describe('initAdminModeNotification', () => {
 
 
 
+
+describe('honest and keyboard-friendly controls', () => {
+  const flush = () => new Promise((resolve) => { setTimeout(resolve, 0); });
+
+  test('response time says there was no answer when the request fails', async () => {
+    document.body.innerHTML = `
+      <button id="health-monitor-btn"></button>
+      <div id="health-modal" hidden><span id="latency-val"></span><div id="latency-bar"></div></div>`;
+    const realFetch = global.fetch;
+    global.fetch = () => Promise.reject(new Error('offline'));
+    initHealthMonitor();
+    document.getElementById('health-monitor-btn').click();
+    await flush();
+    global.fetch = realFetch;
+    expect(document.getElementById('latency-val').textContent).toBe('No answer');
+  });
+
+  test('palette hides empty groups and says when nothing matches', () => {
+    document.body.innerHTML = `
+      <div id="cmd-palette"><input id="cmd-input"><div id="cmd-results">
+        <div class="cmd-group-title">Links</div>
+        <button class="cmd-item" data-action="open-github">GitHub profile</button>
+        <p id="cmd-empty" hidden></p>
+      </div></div>`;
+    window.HTMLElement.prototype.scrollIntoView = () => {};
+    initCommandPalette();
+    const input = document.getElementById('cmd-input');
+    input.value = 'zzz';
+    input.dispatchEvent(new Event('input'));
+    expect(document.querySelector('.cmd-group-title').style.display).toBe('none');
+    expect(document.getElementById('cmd-empty').hasAttribute('hidden')).toBe(false);
+    input.value = 'git';
+    input.dispatchEvent(new Event('input'));
+    expect(document.querySelector('.cmd-group-title').style.display).toBe('');
+    expect(document.getElementById('cmd-empty').hasAttribute('hidden')).toBe(true);
+  });
+
+  test('dialogs keep Tab inside and give focus back on Escape', async () => {
+    document.body.innerHTML = `
+      <button id="opener"></button>
+      <div id="health-modal" hidden><button id="health-modal-close"></button><button id="last"></button></div>`;
+    const modal = document.getElementById('health-modal');
+    const closeBtn = document.getElementById('health-modal-close');
+    closeBtn.addEventListener('click', () => modal.setAttribute('hidden', ''));
+    initDialogKeyboard();
+    document.getElementById('opener').focus();
+    modal.removeAttribute('hidden');
+    await flush();
+    expect(document.activeElement).toBe(closeBtn);
+    document.getElementById('last').focus();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
+    expect(document.activeElement).toBe(closeBtn);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await flush();
+    expect(modal.hasAttribute('hidden')).toBe(true);
+    expect(document.activeElement.id).toBe('opener');
+  });
+});

@@ -39,6 +39,13 @@ function setupMobileMenu() {
         if (window.innerWidth > 768) closeMenu();
     }, 100), { passive: true });
 
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+            closeMenu();
+            toggle.focus();
+        }
+    });
+
     // Close menu when clicking outside
     document.addEventListener('click', (e) => {
         if (!toggle.contains(e.target) && !navMenu.contains(e.target)) {
@@ -563,8 +570,7 @@ function initCopyEmail() {
                 copyBtn.textContent = originalText;
             }, 2000);
         } catch {
-            copyBtn.textContent = 'Copied!';
-            showToast();
+            copyBtn.textContent = 'Not copied';
             setTimeout(() => {
                 copyBtn.textContent = 'Copy';
             }, 2000);
@@ -959,6 +965,7 @@ function initBackToTop() {
 function initSectionObserver() {
     if (!('IntersectionObserver' in window)) return;
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const viewedSections = new Set();
     const obs = new IntersectionObserver(
         (entries) => entries.forEach((e) => {
@@ -978,13 +985,15 @@ function initSectionObserver() {
                 }
             }
         }),
-        { threshold: 0.08 }
+        { threshold: 0, rootMargin: '0px 0px 120px 0px' }
     );
 
     document.querySelectorAll('section, .featured-project').forEach((s) => {
-        s.style.opacity = '0';
-        s.style.transform = 'translateY(16px)';
-        s.style.transition = 'opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+        if (!reduceMotion) {
+            s.style.opacity = '0';
+            s.style.transform = 'translateY(16px)';
+            s.style.transition = 'opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+        }
         obs.observe(s);
     });
 }
@@ -1503,6 +1512,17 @@ function initLightbox() {
     // Attach click listeners to all trigger elements
     const triggers = document.querySelectorAll('.lightbox-trigger');
     triggers.forEach((trigger) => {
+        if (trigger.classList.contains('card-screenshot')) {
+            trigger.tabIndex = 0;
+            trigger.setAttribute('role', 'button');
+            trigger.setAttribute('aria-label', `Enlarge: ${trigger.getAttribute('alt')}`);
+            trigger.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    trigger.click();
+                }
+            });
+        }
         trigger.addEventListener('click', (e) => {
             if (e.target && e.target.closest && e.target.closest('#featured-sound-btn')) {
                 return;
@@ -1566,7 +1586,7 @@ function initHealthMonitor() {
 
     function measureLatency() {
         if (!latencyVal || !latencyBar) return;
-        latencyVal.textContent = 'Probing...';
+        latencyVal.textContent = 'Measuring...';
         latencyBar.style.width = '20%';
         latencyBar.style.background = 'var(--accent-blue)';
 
@@ -1574,18 +1594,15 @@ function initHealthMonitor() {
         fetch('/favicon.ico', { method: 'HEAD', cache: 'no-store' })
             .then(() => {
                 const duration = Math.round(performance.now() - start);
-                const safeDuration = Math.max(duration, 8);
-                const statusLabel = safeDuration < 120 ? 'Fast' : (safeDuration < 220 ? 'Optimal' : (safeDuration < 360 ? 'Standard' : 'Degraded'));
-                latencyVal.textContent = `${safeDuration}ms (${statusLabel})`;
-                const barWidth = Math.min(Math.max((safeDuration / 250) * 100, 15), 100);
-                latencyBar.style.width = `${barWidth}%`;
-                latencyBar.style.background = safeDuration < 220 ? '#10b981' : (safeDuration < 360 ? '#f59e0b' : '#ef4444');
+                const statusLabel = duration < 200 ? 'Fast' : (duration < 500 ? 'Normal' : 'Slow');
+                latencyVal.textContent = `${duration} ms (${statusLabel})`;
+                latencyBar.style.width = `${Math.min(Math.max((duration / 600) * 100, 8), 100)}%`;
+                latencyBar.style.background = duration < 200 ? '#10b981' : (duration < 500 ? '#f59e0b' : '#ef4444');
             })
             .catch(() => {
-                const simulated = Math.floor(Math.random() * 15) + 16;
-                latencyVal.textContent = `${simulated}ms (Fast)`;
-                latencyBar.style.width = '24%';
-                latencyBar.style.background = '#10b981';
+                latencyVal.textContent = 'No answer';
+                latencyBar.style.width = '100%';
+                latencyBar.style.background = '#ef4444';
             });
     }
 
@@ -1649,9 +1666,7 @@ function initCommandPalette() {
         items.forEach((el) => {
             el.style.display = '';
         });
-        resultsContainer.querySelectorAll('.cmd-group-title').forEach((el) => {
-            el.style.display = '';
-        });
+        updateGroups();
         selectedIdx = 0;
         updateSelection();
         input.focus();
@@ -1662,6 +1677,30 @@ function initCommandPalette() {
 
     function closePalette() {
         modal.setAttribute('hidden', '');
+    }
+
+    function updateGroups() {
+        let title = null;
+        let shown = 0;
+        let total = 0;
+        Array.from(resultsContainer.children).forEach((el) => {
+            if (el.classList.contains('cmd-group-title')) {
+                if (title) title.style.display = shown ? '' : 'none';
+                title = el;
+                shown = 0;
+            } else if (el.classList.contains('cmd-item') && el.style.display !== 'none') {
+                shown += 1;
+                total += 1;
+            }
+        });
+        if (title) title.style.display = shown ? '' : 'none';
+        const empty = document.getElementById('cmd-empty');
+        if (empty) empty.toggleAttribute('hidden', total > 0);
+    }
+
+    function goToSection(id) {
+        const section = document.getElementById(id);
+        if (section) section.scrollIntoView({ behavior: 'smooth' });
     }
 
     function executeAction(action) {
@@ -1709,16 +1748,16 @@ function initCommandPalette() {
             case 'study-s3-sim':
                 window.location.href = 'docs/aws-s3-simulator-architecture.html';
                 break;
-            case 'nav-projects': {
-                const proj = document.getElementById('projects');
-                if (proj) proj.scrollIntoView({ behavior: 'smooth' });
+            case 'study-minio':
+                window.location.href = 'docs/minio-build-outage.html';
                 break;
-            }
-            case 'nav-experience': {
-                const exp = document.getElementById('experience');
-                if (exp) exp.scrollIntoView({ behavior: 'smooth' });
+            case 'nav-projects':
+            case 'nav-other-projects':
+            case 'nav-experience':
+            case 'nav-certifications':
+            case 'nav-contact':
+                goToSection(action.replace('nav-', ''));
                 break;
-            }
             case 'open-github':
                 window.open('https://github.com/ArtemRivnyi', '_blank');
                 break;
@@ -1731,6 +1770,8 @@ function initCommandPalette() {
     }
 
     if (btn) btn.addEventListener('click', openPalette);
+    const closeBtn = document.getElementById('cmd-close-btn');
+    if (closeBtn) closeBtn.addEventListener('click', closePalette);
 
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closePalette();
@@ -1764,6 +1805,7 @@ function initCommandPalette() {
             const matches = !query || text.includes(query);
             item.style.display = matches ? '' : 'none';
         });
+        updateGroups();
         selectedIdx = 0;
         updateSelection();
     });
@@ -1799,6 +1841,66 @@ function initSpotlightCards() {
             card.style.setProperty('--mouse-x', `${x}px`);
             card.style.setProperty('--mouse-y', `${y}px`);
         }, { passive: true });
+    });
+}
+
+// Keyboard support shared by every dialog: Tab stays inside, Escape closes,
+// and focus returns to the control that opened it.
+function initDialogKeyboard() {
+    const closers = {
+        'cmd-palette': 'cmd-close-btn',
+        'cli-terminal-modal': 'cli-close-btn',
+        'health-modal': 'health-modal-close',
+        'lightbox-modal': 'lightbox-close'
+    };
+    const dialogs = Object.keys(closers)
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+    let opener = null;
+
+    document.addEventListener('focusin', (e) => {
+        if (!dialogs.some((dialog) => dialog.contains(e.target))) opener = e.target;
+    });
+
+    dialogs.forEach((dialog) => {
+        let wasOpen = !dialog.hasAttribute('hidden');
+        new MutationObserver(() => {
+            const isOpen = !dialog.hasAttribute('hidden');
+            if (isOpen === wasOpen) return;
+            wasOpen = isOpen;
+            if (isOpen) {
+                if (!dialog.contains(document.activeElement)) {
+                    const closeBtn = document.getElementById(closers[dialog.id]);
+                    if (closeBtn) closeBtn.focus();
+                }
+            } else if (dialogs.every((d) => d.hasAttribute('hidden')) && opener && opener.isConnected) {
+                opener.focus({ preventScroll: true });
+            }
+        }).observe(dialog, { attributes: true, attributeFilter: ['hidden'] });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        const dialog = dialogs.find((d) => !d.hasAttribute('hidden'));
+        if (!dialog) return;
+        if (e.key === 'Escape') {
+            const closeBtn = document.getElementById(closers[dialog.id]);
+            if (closeBtn) closeBtn.click();
+            return;
+        }
+        if (e.key !== 'Tab') return;
+        const focusable = Array.from(dialog.querySelectorAll('button, input, a[href], video[controls]'))
+            .filter((el) => !el.disabled && !el.closest('[hidden]') && el.style.display !== 'none');
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const inside = dialog.contains(document.activeElement);
+        if (e.shiftKey && (!inside || document.activeElement === first)) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+            e.preventDefault();
+            first.focus();
+        }
     });
 }
 
@@ -2123,6 +2225,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 15. DevOps Interactive Terminal (~ or CLI)
     initDevOpsTerminal();
+    initDialogKeyboard();
 
 
     // 17. Floating Section Navigation Rail
@@ -2288,7 +2391,7 @@ function initInteractiveNavigation() {
             if (!targetSelector) return;
             const targetEl = document.querySelector(targetSelector);
             if (!targetEl) return;
-            const headerOffset = 72;
+            const headerOffset = 84;
             const elementPosition = targetEl.getBoundingClientRect().top;
             const offsetPosition = elementPosition + window.scrollY - headerOffset;
             window.scrollTo({ top: Math.max(0, offsetPosition), behavior: 'smooth' });
