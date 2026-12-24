@@ -1208,22 +1208,18 @@ describe('initDevOpsTerminal', () => {
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
 
     expect(output.textContent).toContain('Available commands:');
-    expect(output.textContent).toContain('docker ps');
+    expect(output.textContent).toContain('topology');
   });
 
-  test('should run status, docker ps, and clear commands', () => {
+  test('should clear the output', () => {
     initDevOpsTerminal();
     const form = document.getElementById('cli-form');
     const input = document.getElementById('cli-input');
     const output = document.getElementById('cli-output');
 
-    input.value = 'status';
+    input.value = 'help';
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    expect(output.textContent).toContain('CLUSTER STATUS: ALL SYSTEMS OPERATIONAL');
-
-    input.value = 'docker ps';
-    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    expect(output.textContent).toContain('CONTAINER ID');
+    expect(output.textContent).not.toBe('');
 
     input.value = 'clear';
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
@@ -1238,7 +1234,7 @@ describe('initDevOpsTerminal', () => {
 
     input.value = 'neofetch';
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    expect(output.textContent).toContain('artem@cloud-node-01');
+    expect(output.textContent).toContain('artemrivnyi.com');
     expect(output.textContent).toContain('Nginx 1.27.x');
   });
 

@@ -6,7 +6,7 @@
 
 :root,
 body.dark-theme {
-    /* @drstudiooo Dark Mode & Elevation Design System */
+    /* Dark theme */
     --bg-primary: #0d1117;
     --bg-secondary: #161b22;
     --bg-tertiary: #21262d;
@@ -120,7 +120,7 @@ body {
 
 
 
-/* Minimal Header Navigation (@onlyrenbl style) */
+/* Minimal Header Navigation */
 .site-header {
     position: sticky;
     top: 0;
@@ -273,7 +273,7 @@ body.light-theme .site-header {
     }
 }
 
-/* Hero Section (@onlyrenbl signature layout) */
+/* Hero Section */
 .hero-section {
     margin-bottom: 56px;
 }
@@ -652,7 +652,7 @@ body.light-theme .ref-link-accent:hover {
     transform: translateX(2px);
 }
 
-/* Featured Showcase Card (@onlyrenbl frame_02s & frame_15s) */
+/* Featured Showcase Card */
 .featured-showcase-card {
     display: grid;
     grid-template-columns: 1.15fr 1fr;
@@ -1061,7 +1061,7 @@ body.light-theme .media-sound-btn.sound-active {
     color: var(--text-primary);
 }
 
-/* Ref Projects Grid (2-Column Minimalist Cards matching frame_15s.png) */
+/* Ref Projects Grid */
 .ref-projects-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1128,7 +1128,7 @@ body.light-theme .media-sound-btn.sound-active {
 }
 
 .card-media-wrap::after {
-    content: 'Click to expand 2K blueprint';
+    content: 'Enlarge';
     position: absolute;
     bottom: 10px;
     left: 50%;
@@ -1492,18 +1492,6 @@ body.light-theme .kpi-chip {
     border-color: rgb(2 132 199 / 22%);
 }
 
-.kpi-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--accent-blue);
-    flex-shrink: 0;
-}
-
-.kpi-dot-green {
-    background: var(--accent-green);
-}
-
 /* Architecture Case Study Highlight Card */
 .architecture-case-card {
     background: var(--card-bg);
@@ -1593,7 +1581,7 @@ body.light-theme .kpi-chip {
     text-decoration: none;
 }
 
-/* Technologies Pill Badges (frame_22s) */
+/* Technologies Pill Badges */
 .ref-tech-pills-wrap {
     display: flex;
     flex-wrap: wrap;
@@ -2017,7 +2005,7 @@ body.light-theme .kpi-chip {
     border: 0;
 }
 
-/* GITHUB ACTIVITY HEATMAP CARD (@onlyrenbl frame_30s) */
+/* GITHUB ACTIVITY HEATMAP CARD */
 .ref-github-card {
     background: var(--card-bg);
     border: 1px solid var(--border-subtle);
@@ -2205,7 +2193,7 @@ body.light-theme .kpi-chip {
     display: inline-block;
 }
 
-/* CONTACT SECTION (@onlyrenbl frame_30s) */
+/* CONTACT SECTION */
 .contact-two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2305,7 +2293,7 @@ body.light-theme .kpi-chip {
     color: var(--bg-primary);
 }
 
-/* FOOTER (@onlyrenbl frame_35s signature style) */
+/* FOOTER */
 .site-footer {
     border-top: 1px solid var(--border-subtle);
     padding: 40px 0;
@@ -2790,7 +2778,7 @@ body.light-theme .company-avatar {
 }
 
 body.light-theme .company-logo-dealshop {
-    content: url("assets/company_dealshop_light.png?v=36");
+    content: url("assets/company_dealshop_light.webp");
 }
 
 body.light-theme .company-logo-byour {
@@ -2978,7 +2966,7 @@ body.light-theme .company-logo-byour {
     }
 }
 
-/* FLOATING CHAT WIDGET (@onlyrenbl frame_40s) */
+/* FLOATING CHAT WIDGET */
 .floating-chat-container {
     position: fixed;
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));
@@ -4656,4 +4644,48 @@ body.light-theme .mobile-back-to-top:hover {
         background: #fff;
         color: #0f172a;
     }
+}
+
+/* Collapsed lists: extra projects and certificates */
+.more-block {
+    margin-top: 16px;
+}
+
+.more-summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.more-summary:hover {
+    border-color: var(--border-hover);
+}
+
+.more-summary:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+.more-block[open] > .more-summary {
+    margin-bottom: 20px;
+}
+
+.more-block .mini-grid {
+    margin-top: 24px;
+}
+
+.footer-consent-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
 }

@@ -1666,13 +1666,13 @@ function initDevOpsTerminal() {
         e.preventDefault();
         const raw = input.value.trim();
         if (!raw) return;
-        appendLine(`artem@cloud-node:~$ ${raw}`, true);
+        appendLine(`artem@site:~$ ${raw}`, true);
         input.value = '';
 
         const cmd = raw.toLowerCase().trim();
         switch (cmd) {
             case 'help':
-                appendLine("Available commands:\n  neofetch    - Render ASCII architecture card & node specs\n  topology    - Render ASCII map of this site's hosting\n  status      - Display cluster status & telemetry\n  docker ps   - List active production containers\n  terraform   - List this repository's Terraform resources\n  curl        - Probe artemrivnyi.com HTTP response headers\n  cat resume  - Print ASCII summary and trigger resume\n  ping        - Run live edge latency test\n  theme       - Toggle Dark / Light theme mode\n  clear       - Clear terminal output\n  exit        - Close this terminal session");
+                appendLine("Available commands:\n  neofetch    - About this site\n  topology    - How this site is hosted\n  terraform   - Terraform resources in this repository\n  cat resume  - Short summary and PDF download\n  ping        - Time one request to this site\n  theme       - Switch between dark and light\n  clear       - Clear the screen\n  exit        - Close the terminal");
                 break;
             case 'topology':
             case 'arch':
@@ -1690,33 +1690,23 @@ function initDevOpsTerminal() {
             case 'ascii':
             case 'whoami':
                 appendLine([
-                    '  ▄████▄   ██▀███     artem@cloud-node-01',
+                    '  ▄████▄   ██▀███     artemrivnyi.com',
                     ' ▒████▀██  ▓██ ▒ ██▒  -------------------',
-                    ' ▒███  ██  ▓██ ░▄█ ▒  OS: Alpine Linux v3.20 (x86_64)',
+                    ' ▒███  ██  ▓██ ░▄█ ▒  Image: nginx:1.27-alpine-slim',
                     ' ▒███▄▄██  ▒██▀▀█▄    Host: Render (Frankfurt, EU)',
                     '  ▓█   ▓██▒░██▓ ▒██▒  Ingress: Nginx 1.27.x / TLS 1.3',
-                    '  ▒▒   ▓▒█░░ ▒▓ ░▒▓░  Runtime: Node.js v22 LTS + Docker',
-                    '   ▒   ▒▒ ░  ░▒ ░ ▒░  CI/CD: GitHub Actions (86/86 Jest)',
+                    '  ▒▒   ▓▒█░░ ▒▓ ░▒▓░  Built with: HTML, CSS, JavaScript',
+                    '   ▒   ▒▒ ░  ░▒ ░ ▒░  Checks: GitHub Actions',
                     '   ░   ▒     ░░   ░   Source: github.com/ArtemRivnyi'
                 ].join('\n'));
-                break;
-            case 'status':
-                appendLine("CLUSTER STATUS: ALL SYSTEMS OPERATIONAL\n  • Domain:      artemrivnyi.com (200 OK)\n  • Marketplace: dealshop.ie (Dublin Edge / Online)\n  • Ingress:     Nginx 1.27 Alpine / TLS 1.3\n  • DNS:         AWS Route53 Anycast (Healthy)\n  • CI/CD:       GitHub Actions (86 Tests Passing)");
-                break;
-            case 'docker ps':
-                appendLine("CONTAINER ID   IMAGE                          COMMAND                  CREATED        STATUS        PORTS\na8f190e2b41c   nginx:1.27-alpine-slim        \"nginx -g 'daemon of…\"   3 weeks ago    Up 3 weeks    0.0.0.0:443->443/tcp\n7c39b1a5e110   artemrivnyi/ai-ticket-clf:v2  \"python app.py\"          2 weeks ago    Up 2 weeks    0.0.0.0:8000->8000/tcp\n41c098df23a1   artemrivnyi/aws-s3-sim:v1.4   \"python server.py\"       2 weeks ago    Up 2 weeks    0.0.0.0:9000->9000/tcp\n93e118ba012b   minio/minio:RELEASE.2024      \"minio server /data\"     2 weeks ago    Up 2 weeks    0.0.0.0:9001->9001/tcp");
                 break;
             case 'terraform':
             case 'terraform state list':
                 appendLine("Terraform resources in this repository:\n  aws_s3_bucket.portfolio_website\n  aws_s3_bucket_website_configuration.portfolio_website\n  aws_s3_bucket_public_access_block.portfolio_website\n  aws_s3_bucket_policy.portfolio_website\n  aws_cloudfront_origin_access_control.oac\n  aws_cloudfront_distribution.s3_distribution");
                 break;
-            case 'curl':
-            case 'curl -i artemrivnyi.com':
-                appendLine("HTTP/2 200 OK\nserver: nginx/1.27.4\ndate: Thu, 29 Oct 2026 00:00:00 GMT\ncontent-type: text/html; charset=UTF-8\nstrict-transport-security: max-age=31536000; includeSubDomains\nx-content-type-options: nosniff\nx-frame-options: DENY\ncontent-security-policy: default-src 'self' https:;\naccess-control-allow-origin: *\ncf-cache-status: HIT");
-                break;
             case 'cat resume':
             case 'cat resume.txt': {
-                appendLine("ARTEM RIVNYI — Senior DevOps & Cloud Infrastructure Engineer\nLocation: Wicklow, Ireland • Contact: artemrivnyi@outlook.com\nExpertise: AWS, Kubernetes, Terraform, Docker, Python, CI/CD, Dual-LLM Resiliency.\nDownloading PDF copy...");
+                appendLine("ARTEM RIVNYI — DevOps & Cloud Engineer\nLocation: Wicklow, Ireland • Contact: artemrivnyi@outlook.com\nExpertise: AWS, Kubernetes, Terraform, Docker, Python, CI/CD.\nDownloading PDF copy...");
                 const link = document.createElement('a');
                 link.href = 'docs/Artem.Rivnyi.CV.pdf';
                 link.download = 'Artem.Rivnyi.CV.pdf';
@@ -1724,15 +1714,15 @@ function initDevOpsTerminal() {
                 break;
             }
             case 'ping': {
-                appendLine("PING artemrivnyi.com (Anycast Cloud Edge):");
+                appendLine("Requesting artemrivnyi.com...");
                 const start = performance.now();
                 fetch('/favicon.ico', { method: 'HEAD', cache: 'no-store' })
                     .then(() => {
                         const ms = Math.round(performance.now() - start);
-                        appendLine(`64 bytes from origin: icmp_seq=1 ttl=58 time=${Math.max(ms, 8)} ms (rtt min/avg/max = 8/${ms}/${ms + 12} ms)`);
+                        appendLine(`Answer received in ${ms} ms`);
                     })
                     .catch(() => {
-                        appendLine("64 bytes from origin: icmp_seq=1 ttl=58 time=19 ms (fast)");
+                        appendLine("No answer. Check your connection.");
                     });
                 break;
             }
