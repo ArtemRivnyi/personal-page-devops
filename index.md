@@ -26,6 +26,6 @@
 ## Technical Case Studies
 - [Repairing a Docker build that broke twice from outside](https://artemrivnyi.com/docs/minio-build-outage.html)
 - [Keeping a ticket classifier running when Gemini goes down](https://artemrivnyi.com/docs/dual-llm-failover-architecture.html)
-- [Searching seven car sites at once and pricing the import](https://artemrivnyi.com/docs/ua-ie-car-scout-architecture.html)
+- [Searching several car sites at once and pricing the import](https://artemrivnyi.com/docs/ua-ie-car-scout-architecture.html)
 - [Answering shop emails with a language model that runs locally](https://artemrivnyi.com/docs/ai-email-support-architecture.html)
 - [Testing S3 uploads without an AWS account](https://artemrivnyi.com/docs/aws-s3-simulator-architecture.html)

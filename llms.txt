@@ -49,7 +49,7 @@
 ## Technical Case Studies & Architecture Blueprints
 - **Repairing a Docker build that broke twice from outside:** How the S3 Simulator's Docker build failed twice when MinIO downloads disappeared, and what it took to repair it. (https://artemrivnyi.com/docs/minio-build-outage.html)
 - **Keeping a ticket classifier running when Gemini goes down:** How the AI Ticket Classifier falls back from Gemini to OpenAI and then to keyword rules when a model call fails. (https://artemrivnyi.com/docs/dual-llm-failover-architecture.html).
-- **Searching seven car sites at once and pricing the import:** How Car Scout searches Ukrainian and Irish car listings together and estimates what it costs to import a car to Ireland. (https://artemrivnyi.com/docs/ua-ie-car-scout-architecture.html)
+- **Searching several car sites at once and pricing the import:** How Car Scout searches several car listing sites together and estimates what it costs to import a car to Ireland. (https://artemrivnyi.com/docs/ua-ie-car-scout-architecture.html)
 - **Answering shop emails with a language model that runs locally:** How the AI Email Support System answers customer emails with a local Gemma model and a small knowledge base. (https://artemrivnyi.com/docs/ai-email-support-architecture.html)
 - **Testing S3 uploads without an AWS account:** How the S3 Simulator combines MinIO, a small Flask API and Grafana dashboards for local storage testing. (https://artemrivnyi.com/docs/aws-s3-simulator-architecture.html)
 
