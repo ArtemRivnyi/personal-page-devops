@@ -380,7 +380,7 @@ describe('initLightbox', () => {
         <button id="lightbox-next-btn" type="button" hidden>›</button>
         <button type="button" class="lightbox-trigger view-diploma-btn" data-target="diploma.png">View Diploma</button>
         <div class="stacked-card">
-          <img src="assets/tournament/cups_trophies.jpg" alt="Cups" class="lightbox-trigger">
+          <img src="assets/tournament/cups_trophies.webp" alt="Cups" class="lightbox-trigger">
           <div class="stacked-card-caption"><span>Official Trophies</span></div>
         </div>
     `;
@@ -489,19 +489,19 @@ describe('initLightbox', () => {
     expect(modal.hasAttribute('hidden')).toBe(false);
     expect(prevBtn.hasAttribute('hidden')).toBe(false);
     expect(nextBtn.hasAttribute('hidden')).toBe(false);
-    expect(lightboxImg.src).toContain('cups_trophies.jpg');
+    expect(lightboxImg.src).toContain('cups_trophies.webp');
 
     // 1. Next button
     nextBtn.click();
-    expect(lightboxImg.src).toContain('img_1.jpg');
+    expect(lightboxImg.src).toContain('img_1.webp');
 
     // 2. Keyboard ArrowRight
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
-    expect(lightboxImg.src).toContain('img_2.jpg');
+    expect(lightboxImg.src).toContain('img_2.webp');
 
     // 3. Keyboard ArrowLeft
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
-    expect(lightboxImg.src).toContain('img_1.jpg');
+    expect(lightboxImg.src).toContain('img_1.webp');
 
     // 4. Touch swipe left (next)
     modal.dispatchEvent(new TouchEvent('touchstart', {
@@ -510,7 +510,7 @@ describe('initLightbox', () => {
     modal.dispatchEvent(new TouchEvent('touchend', {
       changedTouches: [{ clientX: 100, clientY: 100 }]
     }));
-    expect(lightboxImg.src).toContain('img_2.jpg');
+    expect(lightboxImg.src).toContain('img_2.webp');
 
     // 5. Touch swipe right (prev)
     modal.dispatchEvent(new TouchEvent('touchstart', {
@@ -519,7 +519,7 @@ describe('initLightbox', () => {
     modal.dispatchEvent(new TouchEvent('touchend', {
       changedTouches: [{ clientX: 200, clientY: 100 }]
     }));
-    expect(lightboxImg.src).toContain('img_1.jpg');
+    expect(lightboxImg.src).toContain('img_1.webp');
 
     // 6. Focus trap on Tab
     closeBtn.focus();

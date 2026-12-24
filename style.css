@@ -363,6 +363,12 @@ body.light-theme .site-header {
     margin-bottom: 20px;
 }
 
+.hero-location {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin: -8px 0 18px;
+}
+
 .headline-muted {
     color: var(--text-secondary);
     font-weight: 400;
@@ -1685,6 +1691,23 @@ body.light-theme .kpi-chip {
     margin-top: 4px;
 }
 
+.role-points {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.role-points li + li {
+    margin-top: 4px;
+}
+
+.role-points strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
 .role-tags {
     display: flex;
     flex-wrap: wrap;
@@ -1711,6 +1734,7 @@ body.light-theme .kpi-chip {
 }
 
 .inline-preview-btn {
+    font-family: inherit;
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -2167,15 +2191,20 @@ body.light-theme .kpi-chip {
     outline: 1px solid var(--text-primary);
 }
 
-.heatmap-cell.level-0 { background: var(--heatmap-cell); }
+.heatmap-cell.level-0,
+.cell-level.level-0 { background: var(--heatmap-cell); }
 
-.heatmap-cell.level-1 { background: var(--heatmap-l1); }
+.heatmap-cell.level-1,
+.cell-level.level-1 { background: var(--heatmap-l1); }
 
-.heatmap-cell.level-2 { background: var(--heatmap-l2); }
+.heatmap-cell.level-2,
+.cell-level.level-2 { background: var(--heatmap-l2); }
 
-.heatmap-cell.level-3 { background: var(--heatmap-l3); }
+.heatmap-cell.level-3,
+.cell-level.level-3 { background: var(--heatmap-l3); }
 
-.heatmap-cell.level-4 { background: var(--heatmap-l4); }
+.heatmap-cell.level-4,
+.cell-level.level-4 { background: var(--heatmap-l4); }
 
 .github-card-footer {
     display: flex;
@@ -4145,7 +4174,8 @@ body.light-theme .mobile-back-to-top:hover {
         font-size: 0.95rem;
     }
 
-    .role-summary {
+    .role-summary,
+    .role-points {
         font-size: 0.85rem;
     }
 
