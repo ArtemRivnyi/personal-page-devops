@@ -26,7 +26,7 @@ Sellers often post one car on several sites. Two listings are merged only if the
 
 ## 4. Import cost
 
-The calculator adds shipping (€1,400 by default), 6.5% customs duty, 23% VAT, VRT and a NOx levy for diesel cars. VRT depends on CO₂ emissions; if they are unknown, it uses 20%. The result is an estimate, because Revenue sets the taxable value of each car itself. The formula is in [importCalcService.js](https://github.com/ArtemRivnyi/ua-ie-car-scout/blob/main/src/services/importCalcService.js).
+The calculator adds shipping (€1,400 by default), 10% customs duty, 23% VAT, VRT and a NOx charge. VRT depends on CO₂ emissions; if they are unknown, it uses 20%. Cars more than 30 years old pay a flat €200. The result is an estimate, because Revenue sets the taxable value of each car itself. The formula is in [importCalcService.js](https://github.com/ArtemRivnyi/ua-ie-car-scout/blob/main/src/services/importCalcService.js).
 
 ## 5. How it is tested
 
