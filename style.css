@@ -4105,6 +4105,7 @@ body.light-theme .mobile-back-to-top:hover {
     .footer-inner {
         flex-direction: column;
         align-items: flex-start;
+        padding: 0 14px;
     }
 
     .mini-grid {

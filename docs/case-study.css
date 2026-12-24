@@ -1638,7 +1638,7 @@ td {
 .cs-quick-nav-pills {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
 }
 
@@ -1646,9 +1646,9 @@ td {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 500;
-    padding: 4px 10px;
+    padding: 4px 8px;
     border-radius: 6px;
     text-decoration: none;
     color: var(--text-secondary);

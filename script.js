@@ -966,6 +966,17 @@ function initBackToTop() {
 }
 
 // Smooth Section Animations & Telemetry
+// The button sits under the list, so closing it would leave the visitor far below
+function initMoreBlocks() {
+    document.querySelectorAll('.more-block').forEach((block) => {
+        block.addEventListener('toggle', () => {
+            if (block.open) return;
+            const summary = block.querySelector('.more-summary');
+            if (summary.getBoundingClientRect().top < 80) summary.scrollIntoView({ block: 'center', behavior: 'instant' });
+        });
+    });
+}
+
 function initSectionObserver() {
     if (!('IntersectionObserver' in window)) return;
 
@@ -2211,6 +2222,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 7. Section Reveal Animations
     initSectionObserver();
+    initMoreBlocks();
 
     // 8. Outside the IDE Stacked Photo Cards
     initStackedCards();
