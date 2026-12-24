@@ -688,7 +688,7 @@
             <span class="tag highlight">Grafana Dashboards</span>
             <span class="tag">Loki & Promtail Logging</span>
             <span class="tag">CloudWatch Metrics</span>
-            <span class="tag">k6 Load Testing (1,000 req/s)</span>
+            <span class="tag">k6 Load Testing</span>
             <span class="tag">SRE Circuit Breaker</span>
           </div>
         </div>
@@ -702,7 +702,7 @@
             <span class="tag">Python</span>
             <span class="tag">PostgreSQL & PostGIS</span>
             <span class="tag">Redis Caching</span>
-            <span class="tag">Stripe Escrow Safe-Pay</span>
+            <span class="tag">Stripe Payments</span>
             <span class="tag">Neo4j (Cypher)</span>
           </div>
         </div>
@@ -740,11 +740,11 @@
           <div class="exp-date">2026 – Present | Ireland</div>
         </div>
         <ul class="exp-bullets">
-          <li>Architected and delivered a 32-county Irish Motors marketplace & automotive portal (<a href="https://dealshop.ie" target="_blank" rel="noopener" class="cv-link"><strong>dealshop.ie</strong> ↗</a>) with a live Revenue.ie WLTP VRT & Import calculator, AI license plate-blurring, official Cartell NCT lookup, Shannon NVDF logbook provenance, and Irish Consumer Rights Act (CRA 2022) statutory framework.</li>
-          <li>Engineered high-performance web platform on <strong>Next.js 16 (App Router & Turbopack)</strong> featuring PostGIS spatial dealer directory, live VRT/SEAI EV calculators, and full bilingual parity across <strong>4,500+ synchronized translation keys (4,515 EN / GA keys)</strong>.</li>
-          <li>Built native mobile application on <strong>Flutter & Dart</strong> (120 FPS, Riverpod 2 architecture), verified on physical <strong>Google Pixel 9a</strong> hardware (329 tests passing), and published the release bundle (14.6 MB) as a closed beta on the <a href="https://play.google.com/apps/testing/ie.dealshop.app" target="_blank" rel="noopener" class="cv-link"><strong>Google Play Store (ie.dealshop.app)</strong> ↗</a>.</li>
-          <li>Engineered a fault-tolerant 10-state <strong>Stripe Escrow Safe-Pay payment machine</strong> with €250 refundable vehicle viewing holds, 6-digit cryptographic PIN in-person handovers, and nightly self-healing reconciliation cron jobs.</li>
-          <li>Established enterprise reliability and compliance with <strong>6,000+ automated tests</strong> (5,629 Vitest + 329 Flutter + 191 Playwright E2E), SRE 5-Second Circuit Breaker architecture with zero-downtime cutover engine, 0 TypeScript errors, GDPR-compliant consent-gated telemetry (Google Analytics 4 & Microsoft Clarity), and complete social media brand architecture.</li>
+          <li>Designed and built a bilingual motors marketplace for all 32 Irish counties (<a href="https://dealshop.ie" target="_blank" rel="noopener" class="cv-link"><strong>dealshop.ie</strong> ↗</a>) in <strong>Next.js 16</strong> and PostgreSQL, with a public VRT and import cost calculator and a dealer map.</li>
+          <li>Translated the whole interface into Irish: more than 5,000 texts, with an automatic check that none is missing in either language.</li>
+          <li>Built the Android app in <strong>Flutter</strong>, tested it on a Google Pixel 9a and released it as a <a href="https://play.google.com/apps/testing/ie.dealshop.app" target="_blank" rel="noopener" class="cv-link"><strong>closed beta on Google Play</strong> ↗</a>.</li>
+          <li>Built the <strong>Stripe</strong> flow for €250 vehicle deposits, released with a PIN at handover. It currently runs in test mode.</li>
+          <li>Set up the release process with <strong>6,000+ automated tests</strong> (Vitest, Flutter and Playwright). Analytics load only after the visitor agrees.</li>
         </ul>
       </div>
 
@@ -802,8 +802,8 @@
           S3-compatible storage service built with MinIO and Flask for testing without an AWS account.
         </p>
         <ul class="proj-card-bullets">
-          <li>Metrics scraping via <strong>Prometheus</strong> with custom Grafana dashboards visualizing storage quotas, request latency, and HTTP status codes.</li>
-          <li>Centralized logging pipeline using <strong>Promtail</strong> and <strong>Loki</strong> for real-time log ingestion, search, and container health monitoring.</li>
+          <li>Metrics scraping via <strong>Prometheus</strong> with custom Grafana dashboards showing request rate, response time and HTTP status codes.</li>
+          <li>Centralized logging pipeline using <strong>Promtail</strong> and <strong>Loki</strong> to collect and search container logs.</li>
         </ul>
       </div>
 
@@ -836,8 +836,8 @@
           Searches Ukrainian and Irish car listings together and estimates the cost of importing a car to Ireland.
         </p>
         <ul class="proj-card-bullets">
-          <li>Resilient parallel scrapers with <strong>Puppeteer stealth</strong> anti-bot bypass for DoneDeal, AutoRia, and RST.</li>
-          <li>Dynamic Irish tax engine calculating customs, VAT (23%), NOx levy, and CO₂-based VRT rates with live European Central Bank currency conversion.</li>
+          <li>Searches seven listing sites in parallel with <strong>Puppeteer</strong> and Cheerio; if one site fails, the rest still return results.</li>
+          <li>Estimates customs, VAT, NOx levy and CO₂-based VRT, with 172 automated tests.</li>
         </ul>
       </div>
 
@@ -849,11 +849,11 @@
           </div>
         </div>
         <p class="proj-card-desc">
-          Drafts replies to customer emails with a language model that runs locally, so messages stay on the server.
+          Answers customer emails with a language model that runs locally, so no outside AI provider sees them.
         </p>
         <ul class="proj-card-bullets">
-          <li>RAG (Retrieval-Augmented Generation) pipeline running on self-hosted <strong>Ollama (Gemma 7B)</strong> without third-party data leakage.</li>
-          <li>Orchestrated via <strong>Kubernetes & Helm charts</strong> with automated GitHub Actions CI/CD pipelines and zero-downtime rolling updates.</li>
+          <li>Finds the matching answer with FAISS and writes the reply with <strong>Ollama (Gemma 7B)</strong>.</li>
+          <li>Includes Docker Compose, a <strong>Helm chart</strong> and Terraform files for Amazon EKS.</li>
         </ul>
       </div>
     </section>
