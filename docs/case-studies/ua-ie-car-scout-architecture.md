@@ -1,10 +1,10 @@
-# Searching seven car sites at once and pricing the import
+# Searching several car sites at once and pricing the import
 
 **Author:** [Artem Rivnyi](https://artemrivnyi.com/)
 **Published:** October 2026, corrected December 2026
 **Repository:** [ua-ie-car-scout](https://github.com/ArtemRivnyi/ua-ie-car-scout)
 
-Car Scout searches Ukrainian and Irish car listings from one form and estimates what a car would cost after import to Ireland. Everything here can be checked in the [public repository](https://github.com/ArtemRivnyi/ua-ie-car-scout).
+Car Scout searches several car listing sites from one form and estimates what a car would cost after import to Ireland. Everything here can be checked in the [public repository](https://github.com/ArtemRivnyi/ua-ie-car-scout).
 
 ## 1. What happens to a search
 
@@ -14,7 +14,7 @@ Car Scout searches Ukrainian and Irish car listings from one form and estimates 
 4. Convert prices to euro: Exchange rates kept for 12 hours
 5. Remove duplicates and compare prices: Average, median, outliers
 
-The Ukrainian sites are AUTO.RIA, RST, OLX and CARS.ua. The Irish ones are DoneDeal, CarsIreland and Carzone. AUTO.RIA is queried through its API, the other six are read from their web pages. If one site fails, the others still return results.
+The code covers seven sites. The Ukrainian ones are AUTO.RIA, RST, OLX and CARS.ua. The Irish ones are DoneDeal, CarsIreland and Carzone. AUTO.RIA is queried through its API, the other six are read from their web pages. If one site fails, the others still return results.
 
 ## 2. Reading six different websites
 
@@ -34,6 +34,6 @@ The calculator adds shipping (€1,400 by default), 10% customs duty, 23% VAT, V
 
 ## 6. Current limits
 
-- The hosted demo runs without the browser, and some sites block requests from hosting providers. It can return fewer listings than a local copy.
+- The hosted demo runs without the browser, and some sites block requests from hosting providers. In December 2026 it finds cars only on OLX and AUTO.RIA.
 - Saved results live in memory and are lost when the server restarts.
 - Search speed has not been measured, so this page gives no figures for it.

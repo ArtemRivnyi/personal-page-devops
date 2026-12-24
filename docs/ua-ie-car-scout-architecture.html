@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UA-IE Car Scout Architecture — Artem Rivnyi</title>
-    <meta name="description" content="How Car Scout searches Ukrainian and Irish car listings together and estimates what it costs to import a car to Ireland.">
+    <meta name="description" content="How Car Scout searches several car listing sites together and estimates what it costs to import a car to Ireland.">
     <link rel="canonical" href="https://artemrivnyi.com/docs/ua-ie-car-scout-architecture.html">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" href="../assets/icons/favicon-96.png">
@@ -12,11 +12,11 @@
     <meta property="og:site_name" content="Artem Rivnyi">
     <meta property="og:url" content="https://artemrivnyi.com/docs/ua-ie-car-scout-architecture.html">
     <meta property="og:title" content="UA-IE Car Scout Architecture — Artem Rivnyi">
-    <meta property="og:description" content="How Car Scout searches Ukrainian and Irish car listings together and estimates what it costs to import a car to Ireland.">
+    <meta property="og:description" content="How Car Scout searches several car listing sites together and estimates what it costs to import a car to Ireland.">
     <meta property="og:image" content="https://artemrivnyi.com/assets/carscout_demo.webp">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="UA-IE Car Scout Architecture — Artem Rivnyi">
-    <meta name="twitter:description" content="How Car Scout searches Ukrainian and Irish car listings together and estimates what it costs to import a car to Ireland.">
+    <meta name="twitter:description" content="How Car Scout searches several car listing sites together and estimates what it costs to import a car to Ireland.">
     <meta name="twitter:image" content="https://artemrivnyi.com/assets/carscout_demo.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
         </nav>
 
         <article>
-            <h1>Searching seven car sites at once and pricing the import</h1>
+            <h1>Searching several car sites at once and pricing the import</h1>
 
             <div class="meta-line">
                 <span>By <strong><a href="https://artemrivnyi.com">Artem Rivnyi</a></strong></span>
@@ -64,7 +64,7 @@
             </div>
 
             <p>
-                Car Scout searches Ukrainian and Irish car listings from one form and estimates what a car would cost after import to Ireland. Everything here can be checked in the <a href="https://github.com/ArtemRivnyi/ua-ie-car-scout" target="_blank" rel="noopener">public repository</a>.
+                Car Scout searches several car listing sites from one form and estimates what a car would cost after import to Ireland. Everything here can be checked in the <a href="https://github.com/ArtemRivnyi/ua-ie-car-scout" target="_blank" rel="noopener">public repository</a>.
             </p>
 
             <h2>1. What happens to a search</h2>
@@ -128,7 +128,7 @@
             </div>
 
             <p>
-                The Ukrainian sites are AUTO.RIA, RST, OLX and CARS.ua. The Irish ones are DoneDeal, CarsIreland and Carzone. AUTO.RIA is queried through its API, the other six are read from their web pages. If one site fails, the others still return results.
+                The code covers seven sites. The Ukrainian ones are AUTO.RIA, RST, OLX and CARS.ua. The Irish ones are DoneDeal, CarsIreland and Carzone. AUTO.RIA is queried through its API, the other six are read from their web pages. If one site fails, the others still return results.
             </p>
 
             <h2>2. Reading six different websites</h2>
@@ -153,7 +153,7 @@
 
             <h2>6. Current limits</h2>
             <ul>
-                <li>The hosted demo runs without the browser, and some sites block requests from hosting providers. It can return fewer listings than a local copy.</li>
+                <li>The hosted demo runs without the browser, and some sites block requests from hosting providers. In December 2026 it finds cars only on OLX and AUTO.RIA.</li>
                 <li>Saved results live in memory and are lost when the server restarts.</li>
                 <li>Search speed has not been measured, so this page gives no figures for it.</li>
             </ul>
