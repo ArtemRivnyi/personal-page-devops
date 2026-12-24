@@ -17,6 +17,7 @@
 - **BYOUR (`byour.co`):** AI-powered applicant tracking that scores and ranks applications with Minerva AI. Artem works on its cloud infrastructure and delivery automation. Implementation details are under NDA.
 
 ## Technical Case Studies
+- [Repairing a Docker build that broke twice from outside](https://artemrivnyi.com/docs/minio-build-outage.html)
 - [Keeping a ticket classifier running when Gemini goes down](https://artemrivnyi.com/docs/dual-llm-failover-architecture.html)
 - [Searching seven car sites at once and pricing the import](https://artemrivnyi.com/docs/ua-ie-car-scout-architecture.html)
 - [Answering shop emails with a language model that runs locally](https://artemrivnyi.com/docs/ai-email-support-architecture.html)
