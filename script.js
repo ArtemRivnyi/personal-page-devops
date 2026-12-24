@@ -954,8 +954,7 @@ function initBackToTop() {
     buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
             window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
+                top: 0
             });
         });
     });
@@ -965,13 +964,11 @@ function initBackToTop() {
 function initSectionObserver() {
     if (!('IntersectionObserver' in window)) return;
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const viewedSections = new Set();
     const obs = new IntersectionObserver(
         (entries) => entries.forEach((e) => {
             if (e.isIntersecting) {
-                e.target.style.opacity = '1';
-                e.target.style.transform = 'translateY(0)';
+                e.target.classList.add('is-visible');
                 const secId = e.target.id;
                 if (secId && !viewedSections.has(secId)) {
                     viewedSections.add(secId);
@@ -985,15 +982,12 @@ function initSectionObserver() {
                 }
             }
         }),
-        { threshold: 0, rootMargin: '0px 0px 120px 0px' }
+        { threshold: 0, rootMargin: '0px 0px -40px 0px' }
     );
 
     document.querySelectorAll('section, .featured-project').forEach((s) => {
-        if (!reduceMotion) {
-            s.style.opacity = '0';
-            s.style.transform = 'translateY(16px)';
-            s.style.transition = 'opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-        }
+        // Content on the first screen shows at once, so it never blinks
+        if (s.getBoundingClientRect().top > window.innerHeight) s.classList.add('reveal');
         obs.observe(s);
     });
 }
@@ -1712,7 +1706,7 @@ function initCommandPalette() {
 
     function goToSection(id) {
         const section = document.getElementById(id);
-        if (section) section.scrollIntoView({ behavior: 'smooth' });
+        if (section) section.scrollIntoView();
     }
 
     function executeAction(action) {
@@ -2114,8 +2108,7 @@ function initSectionNavRail() {
             const offsetPosition = elementPosition + window.scrollY - headerOffset;
 
             window.scrollTo({
-                top: Math.max(0, offsetPosition),
-                behavior: 'smooth'
+                top: Math.max(0, offsetPosition)
             });
 
             if (typeof history.pushState === 'function') {
@@ -2393,7 +2386,7 @@ function initInteractiveNavigation() {
     if (brand) {
         brand.addEventListener('click', (e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0 });
         });
     }
 
@@ -2406,7 +2399,7 @@ function initInteractiveNavigation() {
             const headerOffset = 84;
             const elementPosition = targetEl.getBoundingClientRect().top;
             const offsetPosition = elementPosition + window.scrollY - headerOffset;
-            window.scrollTo({ top: Math.max(0, offsetPosition), behavior: 'smooth' });
+            window.scrollTo({ top: Math.max(0, offsetPosition) });
             targetEl.classList.add('section-flash-highlight');
             setTimeout(() => {
                 targetEl.classList.remove('section-flash-highlight');

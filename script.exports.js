@@ -1510,7 +1510,7 @@ function initCommandPalette() {
 
     function goToSection(id) {
         const section = document.getElementById(id);
-        if (section) section.scrollIntoView({ behavior: 'smooth' });
+        if (section) section.scrollIntoView();
     }
 
     function executeAction(action) {
@@ -1912,8 +1912,7 @@ function initSectionNavRail() {
             const offsetPosition = elementPosition + window.scrollY - headerOffset;
 
             window.scrollTo({
-                top: Math.max(0, offsetPosition),
-                behavior: 'smooth'
+                top: Math.max(0, offsetPosition)
             });
 
             if (typeof history.pushState === 'function') {

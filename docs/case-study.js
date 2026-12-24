@@ -86,8 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
         }
         window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
+            top: 0
         });
     };
 

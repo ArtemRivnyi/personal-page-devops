@@ -31,6 +31,24 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @view-transition {
+      navigation: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      @view-transition {
+        navigation: none;
+      }
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
@@ -97,7 +115,7 @@
     }
 
     .header-left h1 {
-      font-size: 23pt;
+      font-size: 25.1pt;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--primary);
@@ -114,8 +132,9 @@
     }
 
     .header-right {
+      flex-shrink: 0;
       text-align: right;
-      font-size: 8.2pt;
+      font-size: 8.4pt;
       color: var(--muted);
       line-height: 1.42;
     }
@@ -133,15 +152,15 @@
 
     /* Section Styling */
     .section-title {
-      font-size: 10pt;
+      font-size: 10.9pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--primary);
       border-bottom: 1.5px solid var(--border);
       padding-bottom: 2px;
-      margin-bottom: 6px;
-      margin-top: 8px;
+      margin-bottom: 7px;
+      margin-top: 12px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -152,9 +171,8 @@
     }
 
     .summary-text {
-      font-size: 8.6pt;
+      font-size: 9.4pt;
       color: #334155;
-      text-align: justify;
       line-height: 1.42;
       margin-bottom: 8px;
     }
@@ -175,7 +193,7 @@
     }
 
     .skill-block-title {
-      font-size: 8pt;
+      font-size: 8.7pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -194,7 +212,7 @@
       border: 1px solid var(--border);
       padding: 1px 5px;
       border-radius: 4px;
-      font-size: 7.4pt;
+      font-size: 8.1pt;
       font-weight: 500;
       color: #334155;
     }
@@ -208,7 +226,7 @@
 
     /* Experience Items */
     .exp-item {
-      margin-bottom: 8px;
+      margin-bottom: 11px;
     }
 
     .exp-header {
@@ -224,40 +242,19 @@
     }
 
     .exp-role {
-      font-size: 9.3pt;
+      font-size: 10.1pt;
       font-weight: 700;
       color: var(--primary);
     }
 
     .exp-company {
-      font-size: 9pt;
+      font-size: 9.8pt;
       font-weight: 600;
       color: var(--accent-dark);
     }
 
-    .exp-badge {
-      display: inline-block;
-      background: #fef3c7;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      font-size: 7.2pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 1px 5px;
-      border-radius: 3px;
-      margin-left: 4px;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-    }
-
-    .exp-badge.live {
-      background: #ecfdf5;
-      border-color: #a7f3d0;
-      color: #065f46;
-    }
-
     .exp-date {
-      font-size: 8pt;
+      font-size: 8.7pt;
       color: var(--muted);
       font-weight: 500;
       white-space: nowrap;
@@ -268,7 +265,7 @@
     .exp-bullets {
       list-style-type: disc;
       padding-left: 14px;
-      font-size: 8.3pt;
+      font-size: 9pt;
       color: #334155;
       line-height: 1.38;
     }
@@ -287,8 +284,8 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 7px 10px;
-      margin-bottom: 7px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
 
     .proj-card-header {
@@ -300,7 +297,7 @@
     }
 
     .proj-card-title {
-      font-size: 9pt;
+      font-size: 9.8pt;
       font-weight: 700;
       color: var(--primary);
     }
@@ -313,13 +310,13 @@
     .proj-card-links a {
       color: var(--accent-dark);
       text-decoration: none;
-      font-size: 8pt;
+      font-size: 8.7pt;
       font-weight: 600;
       margin-left: 8px;
     }
 
     .proj-card-desc {
-      font-size: 8.2pt;
+      font-size: 8.9pt;
       color: #334155;
       line-height: 1.36;
       margin-bottom: 3px;
@@ -328,7 +325,7 @@
     .proj-card-bullets {
       list-style-type: disc;
       padding-left: 14px;
-      font-size: 8pt;
+      font-size: 8.7pt;
       color: #475569;
       line-height: 1.34;
     }
@@ -353,7 +350,7 @@
     }
 
     .cert-group-title {
-      font-size: 8pt;
+      font-size: 8.7pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -367,7 +364,7 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 7.7pt;
+      font-size: 8.4pt;
       margin-bottom: 3px;
       gap: 8px;
     }
@@ -386,7 +383,7 @@
     }
 
     .cert-issuer-text {
-      font-size: 7.2pt;
+      font-size: 7.8pt;
       color: var(--muted);
       text-align: right;
       white-space: nowrap;
@@ -414,7 +411,7 @@
       right: 14mm;
       display: flex;
       justify-content: space-between;
-      font-size: 7.2pt;
+      font-size: 7.8pt;
       color: var(--muted);
       border-top: 1px solid var(--border);
       padding-top: 3px;
@@ -426,43 +423,43 @@
     }
 
     .edu-title {
-      font-size: 9.2pt;
+      font-size: 10pt;
       font-weight: 700;
       color: var(--primary);
     }
 
     .edu-sub {
-      font-size: 8.3pt;
+      font-size: 9pt;
       color: #334155;
       margin-top: 2px;
     }
 
     .edu-inst {
-      font-size: 8.3pt;
+      font-size: 9pt;
       color: #334155;
     }
 
     .edu-details {
-      font-size: 7.6pt;
+      font-size: 8.3pt;
       color: var(--muted);
       margin-top: 3px;
     }
 
     .meta-heading {
-      font-size: 8.2pt;
+      font-size: 8.9pt;
       font-weight: 700;
       color: var(--primary);
       margin-bottom: 2px;
     }
 
     .meta-desc {
-      font-size: 7.8pt;
+      font-size: 8.5pt;
       color: #475569;
       margin-bottom: 6px;
     }
 
     .meta-desc-last {
-      font-size: 7.8pt;
+      font-size: 8.5pt;
       color: #475569;
     }
 
@@ -522,7 +519,7 @@
     }
 
     .cv-print-btn:hover {
-      background: #047857;
+      background: #065f46;
     }
 
     .cv-nav-footer {
@@ -550,7 +547,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: all 0.15s ease;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .cv-top-btn:hover {
@@ -724,8 +721,7 @@
         <div class="exp-header">
           <div class="exp-title-group">
             <span class="exp-role">DevOps Engineer & Referral Partner</span> &middot; 
-            <span class="exp-company">BYOUR — Hiring AI Platform</span>
-            <span class="exp-badge">Under Strict NDA</span>
+            <span class="exp-company">BYOUR, AI hiring platform</span>
           </div>
           <div class="exp-date">Jun 2026 – Present | Remote / Ireland</div>
         </div>
@@ -741,7 +737,6 @@
           <div class="exp-title-group">
             <span class="exp-role">Technical Founder &amp; Lead Systems Architect</span> &middot; 
             <span class="exp-company">DealShop (dealshop.ie)</span>
-            <span class="exp-badge live">Live Site & Google Play Beta</span>
           </div>
           <div class="exp-date">Jun 2026 – Present | Ireland</div>
         </div>
@@ -881,7 +876,7 @@
 
     <!-- Complete Certifications & Licenses -->
     <section>
-      <div class="section-title">Certifications & Professional Credentials (Complete)</div>
+      <div class="section-title">Certifications & Professional Credentials</div>
       <div class="certs-grid">
         <!-- Category 1: AI & Graph Databases -->
         <div class="cert-group">
@@ -1033,7 +1028,7 @@
       const topBtn = document.getElementById('cv-top-btn');
       if (topBtn) {
         topBtn.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0 });
         });
       }
     });

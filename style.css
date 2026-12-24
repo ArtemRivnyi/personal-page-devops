@@ -6,6 +6,11 @@
 
 :root {
     --content-width: 900px;
+    --section-gap: 80px;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-fast: 150ms;
+    --motion-base: 200ms;
+    --motion-slow: 300ms;
 }
 
 :root,
@@ -81,7 +86,9 @@ body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition:
+        background-color var(--motion-base) var(--ease-out),
+        color var(--motion-base) var(--ease-out);
     min-height: 100vh;
     position: relative;
     overflow-x: clip;
@@ -102,7 +109,7 @@ body {
     font-weight: 600;
     text-decoration: none;
     z-index: 9999;
-    transition: top 0.2s ease;
+    transition: top var(--motion-base) var(--ease-out);
 }
 
 .skip-link:focus {
@@ -119,7 +126,7 @@ body {
     pointer-events: none;
     z-index: 0;
     opacity: 3%;
-    transition: opacity 0.3s ease;
+    transition: opacity var(--motion-slow) var(--ease-out);
 }
 
 
@@ -133,7 +140,9 @@ body {
     backdrop-filter: blur(12px);
     background: rgb(13 17 23 / 80%);
     border-bottom: 1px solid var(--border-subtle);
-    transition: background-color 0.25s, border-color 0.25s;
+    transition:
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out);
 }
 
 body.light-theme .site-header {
@@ -157,7 +166,7 @@ body.light-theme .site-header {
     color: var(--text-primary);
     text-decoration: none;
     letter-spacing: -0.02em;
-    transition: opacity 0.15s ease;
+    transition: opacity var(--motion-fast) var(--ease-out);
 }
 
 .brand-monogram:hover {
@@ -177,7 +186,7 @@ body.light-theme .site-header {
     text-decoration: none;
     font-weight: 500;
     white-space: nowrap;
-    transition: color 0.15s ease;
+    transition: color var(--motion-fast) var(--ease-out);
 }
 
 .nav-item:hover {
@@ -207,7 +216,9 @@ body.light-theme .site-header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: border-color 0.15s, color 0.15s;
+    transition:
+        border-color var(--motion-fast) var(--ease-out),
+        color var(--motion-fast) var(--ease-out);
 }
 
 .theme-toggle-btn:hover {
@@ -228,7 +239,13 @@ body.light-theme .site-header {
     justify-content: center;
     font-size: 0.76rem;
     line-height: 1;
-    transition: all 0.15s ease;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        background-color var(--motion-fast) var(--ease-out),
+        border-color var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out),
+        opacity var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
     -webkit-user-select: none;
     user-select: none;
 }
@@ -279,7 +296,7 @@ body.light-theme .site-header {
 
 /* Hero Section */
 .hero-section {
-    margin-bottom: 56px;
+    margin-bottom: var(--section-gap);
 }
 
 .hero-profile-row {
@@ -301,7 +318,9 @@ body.light-theme .site-header {
     overflow: hidden;
     background: var(--bg-secondary);
     box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+    transition:
+        transform var(--motion-slow) var(--ease-out),
+        border-color var(--motion-slow) var(--ease-out);
 }
 
 .avatar-ring:hover {
@@ -343,7 +362,9 @@ body.light-theme .site-header {
     display: inline-flex;
     align-items: center;
     text-decoration: none;
-    transition: color 0.15s, transform 0.15s;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
     justify-content: center;
     width: 32px;
     height: 32px;
@@ -395,7 +416,9 @@ body.light-theme .site-header {
     border: 1px solid var(--border-subtle);
     vertical-align: baseline;
     margin: 0 0 0 2px;
-    transition: border-color 0.15s, background-color 0.15s;
+    transition:
+        border-color var(--motion-fast) var(--ease-out),
+        background-color var(--motion-fast) var(--ease-out);
 }
 
 .pill-punct-group {
@@ -431,7 +454,9 @@ a.inline-pill {
     text-decoration: underline;
     text-decoration-color: rgb(56 189 248 / 45%);
     text-underline-offset: 3px;
-    transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    transition:
+        color var(--motion-base) var(--ease-out),
+        text-decoration-color var(--motion-base) var(--ease-out);
 }
 
 .ref-link-accent:hover {
@@ -505,7 +530,10 @@ body.light-theme .ref-link-accent:hover {
     border-radius: 8px;
     text-decoration: none;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%), 0 4px 14px rgb(0 0 0 / 22%);
-    transition: opacity 0.15s, transform 0.15s, box-shadow 0.15s;
+    transition:
+        opacity var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out);
 }
 
 .hero-btn-primary:hover {
@@ -530,7 +558,12 @@ body.light-theme .ref-link-accent:hover {
     padding: 9px 16px;
     border-radius: 8px;
     text-decoration: none;
-    transition: background-color 0.15s, border-color 0.15s, transform 0.15s, color 0.15s, box-shadow 0.15s;
+    transition:
+        background-color var(--motion-fast) var(--ease-out),
+        border-color var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out),
+        color var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out);
 }
 
 .hero-btn-secondary:hover {
@@ -556,7 +589,10 @@ body.light-theme .ref-link-accent:hover {
     background: var(--bg-secondary);
     border: 1px solid var(--border-subtle);
     text-decoration: none;
-    transition: border-color 0.15s, color 0.15s, transform 0.15s;
+    transition:
+        border-color var(--motion-fast) var(--ease-out),
+        color var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
 }
 
 .availability-status-pill:hover {
@@ -583,7 +619,10 @@ body.light-theme .ref-link-accent:hover {
     font-size: 0.8rem;
     color: var(--text-secondary);
     text-decoration: none;
-    transition: border-color 0.15s, color 0.15s, transform 0.15s;
+    transition:
+        border-color var(--motion-fast) var(--ease-out),
+        color var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
 }
 
 .hero-proof-chip:hover {
@@ -607,25 +646,11 @@ body.light-theme .ref-link-accent:hover {
     border-radius: 50%;
     background: var(--accent-green);
     box-shadow: 0 0 10px var(--accent-green);
-    animation: pulse-glow 2s infinite;
-}
-
-@keyframes pulse-glow {
-    0%,
-    100% {
-        transform: scale(1);
-        opacity: 100%;
-    }
-
-    50% {
-        transform: scale(1.25);
-        opacity: 70%;
-    }
 }
 
 /* Sections Global */
 .section-block {
-    margin-bottom: 56px;
+    margin-bottom: var(--section-gap);
 }
 
 .section-header-clean {
@@ -652,7 +677,9 @@ body.light-theme .ref-link-accent:hover {
     color: var(--accent-blue);
     text-decoration: none;
     font-weight: 500;
-    transition: color 0.15s, transform 0.15s;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -680,7 +707,9 @@ body.light-theme .ref-link-accent:hover {
     border-radius: 12px;
     padding: 24px;
     align-items: center;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out);
 }
 
 .featured-showcase-card:hover {
@@ -705,7 +734,7 @@ body.light-theme .ref-link-accent:hover {
     height: auto;
     display: block;
     cursor: pointer;
-    transition: transform 0.3s ease;
+    transition: transform var(--motion-slow) var(--ease-out);
 }
 
 .featured-img:hover {
@@ -737,7 +766,7 @@ body.light-theme .ref-link-accent:hover {
     justify-content: center;
     background: rgb(0 0 0 / 20%);
     opacity: 0%;
-    transition: opacity 0.2s ease;
+    transition: opacity var(--motion-base) var(--ease-out);
     z-index: 2;
     pointer-events: none;
 }
@@ -755,7 +784,7 @@ body.light-theme .ref-link-accent:hover {
     border: 1px solid rgb(56 189 248 / 60%);
     color: #38bdf8;
     box-shadow: 0 4px 16px rgb(0 0 0 / 50%);
-    transition: transform 0.2s ease;
+    transition: transform var(--motion-base) var(--ease-out);
 }
 
 .featured-preview-box:hover .preview-hover-play {
@@ -831,7 +860,13 @@ body.light-theme .live-pulse-dot {
     font-weight: 600;
     cursor: pointer;
     box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        color var(--motion-base) var(--ease-out),
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out),
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
 }
 
 .media-walkthrough-btn:hover,
@@ -869,7 +904,13 @@ body.light-theme .live-pulse-dot {
     font-weight: 600;
     cursor: pointer;
     box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        color var(--motion-base) var(--ease-out),
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out),
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
     -webkit-appearance: none;
     appearance: none;
 }
@@ -1008,7 +1049,9 @@ body.light-theme .media-sound-btn.sound-active {
     color: var(--text-secondary);
     line-height: 1.6;
     min-height: 5.2em;
-    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
     will-change: opacity, transform;
 }
 
@@ -1017,7 +1060,9 @@ body.light-theme .media-sound-btn.sound-active {
     display: flex;
     flex-wrap: wrap;
     align-content: flex-start;
-    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
     will-change: opacity, transform;
 }
 
@@ -1040,7 +1085,9 @@ body.light-theme .media-sound-btn.sound-active {
     color: var(--text-muted);
     border: 1px solid var(--border-subtle);
     font-weight: 500;
-    transition: border-color 0.15s, color 0.15s;
+    transition:
+        border-color var(--motion-fast) var(--ease-out),
+        color var(--motion-fast) var(--ease-out);
 }
 
 .tech-pill .pill-icon {
@@ -1065,7 +1112,9 @@ body.light-theme .media-sound-btn.sound-active {
     color: var(--text-muted);
     border: 1px solid var(--border-subtle);
     font-weight: 500;
-    transition: border-color 0.15s, color 0.15s;
+    transition:
+        border-color var(--motion-fast) var(--ease-out),
+        color var(--motion-fast) var(--ease-out);
 }
 
 .mini-tech-pill .pill-icon {
@@ -1096,7 +1145,10 @@ body.light-theme .media-sound-btn.sound-active {
     display: flex;
     flex-direction: column;
     position: relative;
-    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    transition:
+        border-color var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out);
 }
 
 .ref-project-card::before,
@@ -1107,7 +1159,7 @@ body.light-theme .media-sound-btn.sound-active {
     border-radius: inherit;
     background: radial-gradient(320px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), var(--spotlight-color), transparent 75%);
     opacity: 0%;
-    transition: opacity 0.25s ease;
+    transition: opacity var(--motion-base) var(--ease-out);
     pointer-events: none;
     z-index: 2;
 }
@@ -1138,7 +1190,7 @@ body.light-theme .media-sound-btn.sound-active {
     object-fit: cover;
     display: block;
     cursor: zoom-in;
-    transition: transform 0.3s ease;
+    transition: transform var(--motion-slow) var(--ease-out);
 }
 
 .card-screenshot:hover {
@@ -1164,7 +1216,9 @@ body.light-theme .media-sound-btn.sound-active {
     border: 1px solid rgb(255 255 255 / 15%);
     opacity: 0%;
     pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition:
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
     z-index: 6;
 }
 
@@ -1261,7 +1315,9 @@ body.light-theme .media-sound-btn.sound-active {
     overflow: hidden;
     box-shadow: 0 0 0 1px rgb(255 255 255 / 10%), 0 16px 36px -6px rgb(0 0 0 / 80%), 0 0 20px rgb(16 185 129 / 20%);
     transform: translateY(2px) rotate(-0.5deg);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    transition:
+        transform var(--motion-slow) var(--ease-out),
+        box-shadow var(--motion-slow) var(--ease-out);
 }
 
 .ref-project-card.flagship-project-card:hover .phone-mockup {
@@ -1441,7 +1497,7 @@ body.light-theme .icon-react-fill {
     font-weight: 600;
     color: var(--text-primary);
     text-decoration: none;
-    transition: color 0.15s;
+    transition: color var(--motion-fast) var(--ease-out);
 }
 
 .ref-link:hover {
@@ -1452,7 +1508,7 @@ body.light-theme .icon-react-fill {
     font-size: 0.85rem;
     color: var(--text-secondary);
     text-decoration: none;
-    transition: color 0.15s;
+    transition: color var(--motion-fast) var(--ease-out);
 }
 
 .ref-link-secondary:hover {
@@ -1469,7 +1525,7 @@ body.light-theme .icon-react-fill {
     font-weight: 600;
     color: var(--accent-blue);
     text-decoration: none;
-    transition: color 0.15s;
+    transition: color var(--motion-fast) var(--ease-out);
 }
 
 .ref-link-study:hover {
@@ -1521,7 +1577,9 @@ body.light-theme .kpi-chip {
     gap: 14px;
     position: relative;
     overflow: hidden;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out);
 }
 
 .architecture-case-card:hover {
@@ -1574,7 +1632,7 @@ body.light-theme .kpi-chip {
 .case-title-link {
     color: var(--text-primary);
     text-decoration: none;
-    transition: color 0.15s;
+    transition: color var(--motion-fast) var(--ease-out);
 }
 
 .case-title-link:hover {
@@ -1619,7 +1677,10 @@ body.light-theme .kpi-chip {
     font-weight: 500;
     color: var(--text-primary);
     cursor: pointer;
-    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    transition:
+        transform var(--motion-fast) var(--ease-out),
+        border-color var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out);
 }
 
 .tech-pill-item:hover {
@@ -1637,7 +1698,7 @@ body.light-theme .kpi-chip {
     outline: 2px solid rgb(56 189 248 / 55%);
     outline-offset: 8px;
     border-radius: 12px;
-    transition: outline-color 0.4s ease;
+    transition: outline-color var(--motion-slow) var(--ease-out);
 }
 
 /* Two-Column Minimalist Timeline (Experience, Certifications, Education) */
@@ -1692,6 +1753,7 @@ body.light-theme .kpi-chip {
 }
 
 .role-points {
+    max-width: 72ch;
     margin: 4px 0 0;
     padding-left: 18px;
     font-size: 0.9rem;
@@ -1748,7 +1810,13 @@ body.light-theme .kpi-chip {
     cursor: pointer;
     white-space: nowrap;
     text-decoration: none;
-    transition: all 0.15s;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        background-color var(--motion-fast) var(--ease-out),
+        border-color var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out),
+        opacity var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
 }
 
 .inline-preview-btn:hover {
@@ -1800,7 +1868,9 @@ body.light-theme .kpi-chip {
     box-shadow: 0 12px 32px rgb(0 0 0 / 40%);
     cursor: pointer;
     touch-action: pan-y;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    transition:
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out);
 }
 
 .stacked-cards-wrapper:hover {
@@ -1823,7 +1893,9 @@ body.light-theme .kpi-chip {
     border-radius: 16px;
     overflow: hidden;
     background: var(--card-bg);
-    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        opacity var(--motion-slow) var(--ease-out),
+        transform var(--motion-slow) var(--ease-out);
 }
 
 /* Active card: visible and interaction-ready */
@@ -1854,7 +1926,7 @@ body.light-theme .kpi-chip {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform var(--motion-slow) var(--ease-out);
 }
 
 .stacked-card-caption {
@@ -1874,7 +1946,7 @@ body.light-theme .kpi-chip {
     justify-content: space-between;
     gap: 8px;
     pointer-events: auto;
-    transition: background 0.2s ease;
+    transition: background-color var(--motion-base) var(--ease-out);
 }
 
 .caption-shuffle-tag {
@@ -1889,7 +1961,13 @@ body.light-theme .kpi-chip {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    transition: all 0.2s ease;
+    transition:
+        color var(--motion-base) var(--ease-out),
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out),
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
 }
 
 .stack-controls-row {
@@ -1913,7 +1991,13 @@ body.light-theme .kpi-chip {
     font-size: 1.15rem;
     line-height: 1;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition:
+        color var(--motion-base) var(--ease-out),
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out),
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
     -webkit-user-select: none;
     user-select: none;
 }
@@ -1940,7 +2024,13 @@ body.light-theme .kpi-chip {
     min-width: 58px;
     font-variant-numeric: tabular-nums;
     gap: 6px;
-    transition: all 0.2s ease;
+    transition:
+        color var(--motion-base) var(--ease-out),
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out),
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
     -webkit-user-select: none;
     user-select: none;
 }
@@ -1978,7 +2068,10 @@ body.light-theme .kpi-chip {
     height: 7px;
     border-radius: 5px;
     background: var(--border-hover);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        width var(--motion-base) var(--ease-out),
+        background-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out);
 }
 
 .stack-dot:hover::before {
@@ -2084,7 +2177,13 @@ body.light-theme .kpi-chip {
     font-size: 0.8rem;
     color: var(--text-secondary);
     cursor: pointer;
-    transition: all 0.15s;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        background-color var(--motion-fast) var(--ease-out),
+        border-color var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out),
+        opacity var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
 }
 
 .year-pill:hover {
@@ -2183,7 +2282,7 @@ body.light-theme .kpi-chip {
     height: 11px;
     border-radius: 2px;
     background: var(--heatmap-cell);
-    transition: transform 0.1s ease;
+    transition: transform 100ms var(--ease-out);
 }
 
 .heatmap-cell:hover {
@@ -2266,7 +2365,13 @@ body.light-theme .kpi-chip {
     gap: 14px;
     text-decoration: none;
     color: inherit;
-    transition: all 0.15s;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        background-color var(--motion-fast) var(--ease-out),
+        border-color var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out),
+        opacity var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
 }
 
 .link-hoverable:hover {
@@ -2310,7 +2415,9 @@ body.light-theme .kpi-chip {
 .action-card-arrow {
     font-size: 1.1rem;
     color: var(--text-muted);
-    transition: color 0.15s, transform 0.15s;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
 }
 
 .link-hoverable:hover .action-card-arrow {
@@ -2327,7 +2434,13 @@ body.light-theme .kpi-chip {
     padding: 5px 12px;
     border-radius: 6px;
     cursor: pointer;
-    transition: all 0.15s;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        background-color var(--motion-fast) var(--ease-out),
+        border-color var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out),
+        opacity var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
 }
 
 .copy-pill-btn:hover {
@@ -2339,7 +2452,7 @@ body.light-theme .kpi-chip {
 .site-footer {
     border-top: 1px solid var(--border-subtle);
     padding: 40px 0;
-    margin-top: 70px;
+    margin-top: 0;
     background: var(--bg-primary);
 }
 
@@ -2372,7 +2485,7 @@ body.light-theme .kpi-chip {
 .footer-privacy-link {
     color: var(--text-muted);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color var(--motion-base) var(--ease-out);
 }
 
 .footer-privacy-link:hover {
@@ -2391,7 +2504,13 @@ body.light-theme .kpi-chip {
     font-size: 0.8rem;
     color: var(--text-secondary);
     font-weight: 500;
-    transition: all 0.2s ease;
+    transition:
+        color var(--motion-base) var(--ease-out),
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out),
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
     cursor: pointer;
     -webkit-user-select: none;
     user-select: none;
@@ -2409,7 +2528,9 @@ body.light-theme .kpi-chip {
 .status-click-hint {
     font-size: 0.85rem;
     color: var(--text-muted);
-    transition: color 0.15s, transform 0.15s;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
 }
 
 .footer-status-pill:hover .status-click-hint {
@@ -2423,19 +2544,6 @@ body.light-theme .kpi-chip {
     border-radius: 50%;
     background: var(--accent-green);
     box-shadow: 0 0 8px rgb(63 185 80 / 60%);
-    animation: status-pulse 2s infinite ease-in-out;
-}
-
-@keyframes status-pulse {
-    0%, 100% {
-        opacity: 100%;
-        transform: scale(1);
-    }
-
-    50% {
-        opacity: 50%;
-        transform: scale(0.85);
-    }
 }
 
 /* DevOps Live Telemetry & Health Probe Modal */
@@ -2450,7 +2558,7 @@ body.light-theme .kpi-chip {
     justify-content: center;
     padding: 16px;
     z-index: 1001;
-    animation: health-fade-in 0.2s ease-out;
+    animation: health-fade-in var(--motion-base) var(--ease-out);
 }
 
 .health-modal-overlay[hidden] {
@@ -2476,7 +2584,7 @@ body.light-theme .kpi-chip {
     overflow-y: auto;
     padding: 22px;
     box-shadow: 0 20px 48px rgb(0 0 0 / 45%);
-    animation: health-slide-up 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: health-slide-up var(--motion-base) var(--ease-out);
 }
 
 @keyframes health-slide-up {
@@ -2515,7 +2623,6 @@ body.light-theme .kpi-chip {
     box-shadow: 0 0 12px var(--accent-green);
     margin-top: 4px;
     flex-shrink: 0;
-    animation: status-pulse 2s infinite ease-in-out;
 }
 
 .health-modal-heading {
@@ -2541,7 +2648,9 @@ body.light-theme .kpi-chip {
     cursor: pointer;
     padding: 4px;
     border-radius: 6px;
-    transition: color 0.15s, background 0.15s;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        background-color var(--motion-fast) var(--ease-out);
 }
 
 .health-close-btn:hover {
@@ -2591,7 +2700,9 @@ body.light-theme .kpi-chip {
     width: 25%;
     background: var(--accent-green);
     border-radius: 9999px;
-    transition: width 0.4s ease, background-color 0.4s ease;
+    transition:
+        width var(--motion-slow) var(--ease-out),
+        background-color var(--motion-slow) var(--ease-out);
 }
 
 .latency-footer {
@@ -2616,7 +2727,13 @@ body.light-theme .kpi-chip {
     padding: 3px 10px;
     border-radius: 6px;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        background-color var(--motion-fast) var(--ease-out),
+        border-color var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out),
+        opacity var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
 }
 
 .recheck-health-btn:hover {
@@ -2667,7 +2784,7 @@ body.light-theme .kpi-chip {
     background: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
-    transition: border-color 0.15s ease;
+    transition: border-color var(--motion-fast) var(--ease-out);
 }
 
 .health-service-item:hover {
@@ -2776,7 +2893,10 @@ body.light-theme .kpi-chip {
 
 .company-logo {
     flex-shrink: 0;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s;
+    transition:
+        transform var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out);
 }
 
 .company-wordmark {
@@ -2845,7 +2965,10 @@ body.light-theme .company-logo-byour {
     box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
     flex-shrink: 0;
     padding: 3px;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s, border-color 0.25s;
+    transition:
+        transform var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out);
 }
 
 .edu-univ-logo:hover {
@@ -2914,7 +3037,13 @@ body.light-theme .company-logo-byour {
     font-size: 0.8rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s;
+    transition:
+        color var(--motion-base) var(--ease-out),
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out),
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -2938,7 +3067,10 @@ body.light-theme .company-logo-byour {
     background: #0d1117;
     cursor: pointer;
     box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.25s;
+    transition:
+        transform var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out);
 }
 
 .cert-thumb-box:hover {
@@ -2952,7 +3084,7 @@ body.light-theme .company-logo-byour {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.3s;
+    transition: transform var(--motion-slow) var(--ease-out);
 }
 
 .cert-thumb-box:hover .cert-mini-photo {
@@ -2973,7 +3105,7 @@ body.light-theme .company-logo-byour {
 }
 
 .cert-item-layout .cert-title-row .role-title {
-    transition: color 0.18s ease;
+    transition: color var(--motion-base) var(--ease-out);
 }
 
 .cert-item-layout .cert-title-row:hover .role-title {
@@ -2994,7 +3126,9 @@ body.light-theme .company-logo-byour {
     border-radius: 4px;
     border: 1px solid rgb(255 255 255 / 15%);
     pointer-events: none;
-    transition: background 0.2s, color 0.2s;
+    transition:
+        background-color var(--motion-base) var(--ease-out),
+        color var(--motion-base) var(--ease-out);
 }
 
 .cert-thumb-box:hover .cert-expand-badge {
@@ -3011,7 +3145,8 @@ body.light-theme .company-logo-byour {
     .cert-thumb-box {
         width: 100%;
         max-width: 220px;
-        height: 120px;
+        height: auto;
+        aspect-ratio: 16 / 9;
         margin-top: 12px;
     }
 }
@@ -3037,7 +3172,9 @@ body.light-theme .company-logo-byour {
     border: none;
     cursor: pointer;
     box-shadow: 0 6px 24px rgb(0 0 0 / 30%);
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition:
+        transform var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out);
 }
 
 .chat-widget-pill:hover {
@@ -3060,7 +3197,7 @@ body.light-theme .company-logo-byour {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    animation: drawer-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: drawer-pop var(--motion-base) var(--ease-out);
 }
 
 .chat-drawer[hidden] {
@@ -3150,7 +3287,7 @@ body.light-theme .company-logo-byour {
     font-size: 1.5rem;
     color: var(--text-muted);
     cursor: pointer;
-    transition: color 0.15s;
+    transition: color var(--motion-fast) var(--ease-out);
     line-height: 1;
     padding: 8px 12px;
     z-index: 10;
@@ -3238,7 +3375,13 @@ body.light-theme .company-logo-byour {
     border: 1px solid var(--border-subtle);
     color: var(--text-secondary);
     cursor: pointer;
-    transition: all 0.15s;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        background-color var(--motion-fast) var(--ease-out),
+        border-color var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out),
+        opacity var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
 }
 
 .quick-chip:hover {
@@ -3263,7 +3406,7 @@ body.light-theme .company-logo-byour {
     font-size: 0.85rem;
     color: var(--text-primary);
     outline: none;
-    transition: border-color 0.15s;
+    transition: border-color var(--motion-fast) var(--ease-out);
 }
 
 .chat-input-bar input:focus {
@@ -3280,7 +3423,7 @@ body.light-theme .company-logo-byour {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.15s;
+    transition: opacity var(--motion-fast) var(--ease-out);
 }
 
 .chat-send-btn:hover {
@@ -3339,7 +3482,7 @@ body.light-theme .company-logo-byour {
     display: flex;
     flex-direction: column;
     align-items: center;
-    animation: lightbox-pop-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: lightbox-pop-in var(--motion-base) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3371,7 +3514,11 @@ body.light-theme .company-logo-byour {
     justify-content: center;
     cursor: pointer;
     line-height: 1;
-    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    transition:
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out),
+        color var(--motion-base) var(--ease-out);
     box-shadow: 0 4px 14px rgb(0 0 0 / 45%);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
@@ -3422,7 +3569,11 @@ body.light-theme .company-logo-byour {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    transition:
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out),
+        color var(--motion-base) var(--ease-out);
     z-index: 10;
     box-shadow: 0 4px 16px rgb(0 0 0 / 45%);
     -webkit-backdrop-filter: blur(8px);
@@ -3518,7 +3669,7 @@ body.light-theme .company-logo-byour {
     -webkit-user-select: none;
     -webkit-user-drag: none;
     will-change: transform;
-    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform var(--motion-base) var(--ease-out);
     transform-origin: center center;
 }
 
@@ -3581,7 +3732,7 @@ body.light-theme .company-logo-byour {
     display: flex;
     align-items: center;
     gap: 8px;
-    animation: toast-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: toast-pop var(--motion-base) var(--ease-out);
     width: max-content;
     max-width: calc(100vw - 32px);
 }
@@ -3618,7 +3769,9 @@ body.light-theme .company-logo-byour {
     flex-direction: column;
     align-items: center;
     opacity: 75%;
-    transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
     -webkit-user-select: none;
     user-select: none;
 }
@@ -3655,7 +3808,7 @@ body.light-theme .company-logo-byour {
     color: inherit;
     cursor: pointer;
     border-radius: 9999px;
-    transition: transform 0.2s ease;
+    transition: transform var(--motion-base) var(--ease-out);
 }
 
 .nav-rail-item:focus-visible {
@@ -3669,7 +3822,12 @@ body.light-theme .company-logo-byour {
     border-radius: 50%;
     background: var(--text-muted);
     opacity: 60%;
-    transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        height var(--motion-base) var(--ease-out),
+        background-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out),
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
 }
 
 .nav-rail-item:hover .nav-rail-dot {
@@ -3706,7 +3864,10 @@ body.light-theme .company-logo-byour {
     pointer-events: none;
     opacity: 0%;
     visibility: hidden;
-    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    transition:
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out),
+        visibility var(--motion-base) var(--ease-out);
 }
 
 .nav-rail-tooltip::after {
@@ -3761,7 +3922,13 @@ body.light-theme .company-logo-byour {
     color: var(--text-muted);
     cursor: pointer;
     padding: 0;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        color var(--motion-base) var(--ease-out),
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out),
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
     opacity: 55%;
     box-shadow: none;
 }
@@ -3796,7 +3963,10 @@ body.light-theme .company-logo-byour {
     pointer-events: none;
     opacity: 0%;
     visibility: hidden;
-    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    transition:
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out),
+        visibility var(--motion-base) var(--ease-out);
 }
 
 .nav-rail-top-btn .nav-rail-tooltip::after {
@@ -3835,7 +4005,13 @@ body.light-theme .company-logo-byour {
     box-shadow: 0 6px 20px rgb(0 0 0 / 30%);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        color var(--motion-base) var(--ease-out),
+        background-color var(--motion-base) var(--ease-out),
+        border-color var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) var(--ease-out),
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out);
     z-index: 950;
 }
 
@@ -3882,7 +4058,9 @@ body.light-theme .mobile-back-to-top:hover {
     cursor: pointer;
     align-items: center;
     justify-content: center;
-    transition: border-color 0.15s, color 0.15s;
+    transition:
+        border-color var(--motion-fast) var(--ease-out),
+        color var(--motion-fast) var(--ease-out);
     z-index: 50;
 }
 
@@ -4043,12 +4221,6 @@ body.light-theme .mobile-back-to-top:hover {
 
     .outside-ide-layout {
         gap: 24px;
-    }
-
-    .section-header-clean {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
     }
 
     .github-card-header {
@@ -4325,7 +4497,7 @@ body.light-theme .mobile-back-to-top:hover {
     justify-content: center;
     padding: 72px 16px 24px;
     z-index: 1002;
-    animation: health-fade-in 0.15s ease-out;
+    animation: health-fade-in var(--motion-fast) var(--ease-out);
 }
 
 .cmd-palette-overlay[hidden] {
@@ -4342,7 +4514,7 @@ body.light-theme .mobile-back-to-top:hover {
     flex-direction: column;
     box-shadow: 0 24px 64px rgb(0 0 0 / 55%);
     overflow: hidden;
-    animation: health-slide-up 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: health-slide-up var(--motion-base) var(--ease-out);
 }
 
 .cmd-search-wrap {
@@ -4415,7 +4587,9 @@ body.light-theme .mobile-back-to-top:hover {
     font-family: inherit;
     font-size: 0.85rem;
     text-align: left;
-    transition: background-color 0.1s ease, color 0.1s ease;
+    transition:
+        background-color 100ms var(--ease-out),
+        color 100ms var(--ease-out);
 }
 
 .cmd-item:hover,
@@ -4479,7 +4653,7 @@ body.light-theme .mobile-back-to-top:hover {
     justify-content: center;
     padding: 20px;
     z-index: 1003;
-    animation: health-fade-in 0.2s ease-out;
+    animation: health-fade-in var(--motion-base) var(--ease-out);
 }
 
 .cli-terminal-overlay[hidden] {
@@ -4618,7 +4792,13 @@ body.light-theme .mobile-back-to-top:hover {
     border: 1px solid #30363d;
     color: #7ee787;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition:
+        color var(--motion-fast) var(--ease-out),
+        background-color var(--motion-fast) var(--ease-out),
+        border-color var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out),
+        opacity var(--motion-fast) var(--ease-out),
+        transform var(--motion-fast) var(--ease-out);
 }
 
 .cli-chip:hover {
@@ -4729,11 +4909,15 @@ body.light-theme .mobile-back-to-top:hover {
 }
 
 .more-block[open] > .more-summary {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
+}
+
+.more-block[open] > :not(summary) {
+    animation: health-fade-in var(--motion-base) var(--ease-out);
 }
 
 .section-note {
-    margin: 0 0 20px;
+    margin: 0 0 24px;
     color: var(--text-secondary);
 }
 
@@ -4830,5 +5014,65 @@ button:focus-visible,
     /* The keyboard shortcut has no use on a phone; the menu covers it */
     .cmd-k-trigger {
         display: none;
+    }
+}
+
+/* The page itself leaves the gap above the footer */
+.section-block:last-child {
+    margin-bottom: 0;
+}
+
+/* Sections below the first screen fade in once */
+.reveal {
+    opacity: 0%;
+    transform: translateY(8px);
+    transition:
+        opacity var(--motion-slow) var(--ease-out),
+        transform var(--motion-slow) var(--ease-out);
+}
+
+.reveal.is-visible {
+    opacity: 100%;
+    transform: none;
+}
+
+@media print {
+    .reveal {
+        opacity: 100%;
+        transform: none;
+    }
+}
+
+@media (width <= 768px) {
+    :root {
+        --section-gap: 56px;
+    }
+}
+
+/* Short fade between the portfolio, the CV and the case studies */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    @view-transition {
+        navigation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
     }
 }
