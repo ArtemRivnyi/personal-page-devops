@@ -26,7 +26,7 @@ body.light-theme {
     --text-primary: #0f172a;
     --text-secondary: #334155;
     --text-muted: #526071;
-    --accent-blue: #0284c7;
+    --accent-blue: #0369a1;
     --accent-green: #16a34a;
     --accent-purple: #7c3aed;
     --card-shadow: 0 4px 18px rgb(0 0 0 / 6%);
@@ -1587,9 +1587,9 @@ td {
 }
 
 body.light-theme .cs-quick-pill.active {
-    background: #0284c7;
+    background: #0369a1;
     color: #ffffff !important;
-    border-color: #0284c7;
+    border-color: #0369a1;
 }
 
 /* Header nav right cluster: category badge + theme toggle */
@@ -1623,7 +1623,7 @@ body.light-theme .cs-quick-pill.active {
 /* ── LIGHT THEME COMPONENT OVERRIDES ── */
 body.light-theme code {
     background: #f1f5f9;
-    color: #0284c7;
+    color: #0369a1;
     border: 1px solid rgb(31 35 40 / 12%);
 }
 
@@ -1728,7 +1728,7 @@ body.light-theme .cs-btn-secondary {
 body.light-theme .cs-btn-secondary:hover {
     background: #e2e8f0;
     border-color: rgb(31 35 40 / 26%);
-    color: #0284c7;
+    color: #0369a1;
 }
 
 body.light-theme .cs-btn-ghost {
@@ -1776,7 +1776,7 @@ body.light-theme .arch-live-ticker {
 
 body.light-theme .arch-live-ticker.active-trace {
     background: #f0f9ff;
-    border-color: #0284c7;
+    border-color: #0369a1;
     box-shadow: 0 0 12px rgb(2 132 199 / 15%);
 }
 
@@ -1807,11 +1807,21 @@ body.light-theme pre code {
 body.light-theme .arch-flow-play-btn {
     background: rgb(2 132 199 / 10%);
     border-color: rgb(2 132 199 / 25%);
-    color: #0284c7;
+    color: #0369a1;
 }
 
 body.light-theme .arch-flow-play-btn:hover {
-    background: #0284c7;
+    background: #0369a1;
     color: #ffffff;
-    border-color: #0284c7;
+    border-color: #0369a1;
+}
+
+/* Labels on the dark code panels */
+.code-title,
+.copy-text {
+    color: #cbd5e1;
+}
+
+.code-lang-badge {
+    color: #7dd3fc;
 }
