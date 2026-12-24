@@ -4254,6 +4254,10 @@ body.light-theme .mobile-back-to-top:hover {
         font-size: 1.25rem;
     }
 
+    .site-footer {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+
     .hero-bio-paragraph {
         font-size: 0.95rem;
     }
@@ -4366,6 +4370,10 @@ body.light-theme .mobile-back-to-top:hover {
 
     .hero-headline {
         font-size: 1.1rem;
+    }
+
+    .site-footer {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     }
 
     .hero-bio-paragraph {
@@ -4908,11 +4916,20 @@ body.light-theme .mobile-back-to-top:hover {
     outline-offset: 2px;
 }
 
+.more-block[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
 .more-block[open] > .more-summary {
-    margin-bottom: 24px;
+    order: 2;
+    margin-top: 20px;
+    margin-bottom: 0;
 }
 
 .more-block[open] > :not(summary) {
+    width: 100%;
     animation: health-fade-in var(--motion-base) var(--ease-out);
 }
 

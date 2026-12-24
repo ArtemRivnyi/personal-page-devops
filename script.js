@@ -518,6 +518,11 @@ function initGitHubHeatmap() {
             GITHUB_YEARS['2026'].total = totalCount.toLocaleString('en-US');
             GITHUB_YEARS['2026'].countText = `${totalCount.toLocaleString('en-US')} contributions in 2026`;
 
+            const heroContribEl = document.getElementById('hero-contrib-count');
+            if (heroContribEl) {
+                heroContribEl.textContent = GITHUB_YEARS['2026'].total;
+            }
+
             const activeBtn = document.querySelector('.year-pill.active');
             if (!activeBtn || activeBtn.dataset.year === '2026') {
                 renderYear('2026');
