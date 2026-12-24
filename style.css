@@ -2790,7 +2790,7 @@ body.light-theme .company-avatar {
 }
 
 body.light-theme .company-logo-dealshop {
-    content: url("assets/company_dealshop_light.png?v=36");
+    content: url("assets/company_dealshop_light.webp");
 }
 
 body.light-theme .company-logo-byour {
@@ -4656,4 +4656,48 @@ body.light-theme .mobile-back-to-top:hover {
         background: #fff;
         color: #0f172a;
     }
+}
+
+/* Collapsed lists: extra projects and certificates */
+.more-block {
+    margin-top: 16px;
+}
+
+.more-summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.more-summary:hover {
+    border-color: var(--border-hover);
+}
+
+.more-summary:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+.more-block[open] > .more-summary {
+    margin-bottom: 20px;
+}
+
+.more-block .mini-grid {
+    margin-top: 24px;
+}
+
+.footer-consent-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
 }
