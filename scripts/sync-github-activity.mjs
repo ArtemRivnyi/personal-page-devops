@@ -38,6 +38,10 @@ async function syncActivity() {
         /(id="activity-contrib-count">)[^<]+(<\/span>)/,
         `$1${formattedTotal} contributions in 2026$2`
     );
+    indexHtml = indexHtml.replace(
+        /(id="hero-contrib-count">)[^<]+(<\/span>)/,
+        `$1${formattedTotal}$2`
+    );
     fs.writeFileSync(indexPath, indexHtml, 'utf8');
     console.log('[SUCCESS] Updated index.html counters.');
 
