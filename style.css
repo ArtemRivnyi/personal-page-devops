@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+:root {
+    --content-width: 900px;
+}
+
 :root,
 body.dark-theme {
     /* Dark theme */
@@ -66,8 +70,8 @@ body.light-theme {
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 70px;
-    overflow-x: hidden;
+    scroll-padding-top: 80px;
+    overflow-x: clip;
     max-width: 100vw;
     width: 100%;
 }
@@ -80,7 +84,7 @@ body {
     transition: background-color 0.25s ease, color 0.25s ease;
     min-height: 100vh;
     position: relative;
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100vw;
     width: 100%;
 }
@@ -137,7 +141,7 @@ body.light-theme .site-header {
 }
 
 .header-inner {
-    max-width: 900px;
+    max-width: var(--content-width);
     margin: 0 auto;
     padding: 0 24px;
     height: 56px;
@@ -252,7 +256,7 @@ body.light-theme .site-header {
 
 /* Main Container Layout */
 .main-wrapper {
-    max-width: 900px;
+    max-width: var(--content-width);
     width: 100%;
     margin: 0 auto;
     padding: 52px 24px 90px;
@@ -262,14 +266,14 @@ body.light-theme .site-header {
 }
 
 @media (width >= 1280px) {
-    .main-wrapper {
-        max-width: 1060px;
+    :root {
+        --content-width: 1060px;
     }
 }
 
 @media (width >= 1536px) {
-    .main-wrapper {
-        max-width: 1180px;
+    :root {
+        --content-width: 1180px;
     }
 }
 
@@ -330,7 +334,8 @@ body.light-theme .site-header {
 .hero-social-row {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 4px;
+    margin-left: -7px;
 }
 
 .hero-icon-link {
@@ -339,6 +344,9 @@ body.light-theme .site-header {
     align-items: center;
     text-decoration: none;
     transition: color 0.15s, transform 0.15s;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
 }
 
 .hero-icon-link:hover {
@@ -1921,7 +1929,7 @@ body.light-theme .kpi-chip {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: 14px;
     margin-top: 10px;
 }
 
@@ -1940,7 +1948,7 @@ body.light-theme .kpi-chip {
 .stack-dot::before {
     content: '';
     position: absolute;
-    inset: -8px;
+    inset: -10px;
 }
 
 .stack-dot:hover {
@@ -2302,7 +2310,7 @@ body.light-theme .kpi-chip {
 }
 
 .footer-inner {
-    max-width: 900px;
+    max-width: var(--content-width);
     margin: 0 auto;
     padding: 0 24px;
     display: flex;
@@ -3532,6 +3540,8 @@ body.light-theme .company-logo-byour {
     align-items: center;
     gap: 8px;
     animation: toast-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    width: max-content;
+    max-width: calc(100vw - 32px);
 }
 
 .copy-toast[hidden] {
@@ -3598,7 +3608,7 @@ body.light-theme .company-logo-byour {
     align-items: center;
     justify-content: center;
     width: 24px;
-    height: 22px;
+    height: 24px;
     text-decoration: none;
     color: inherit;
     cursor: pointer;
@@ -3701,8 +3711,8 @@ body.light-theme .company-logo-byour {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: transparent;
     border: none;
@@ -3769,8 +3779,8 @@ body.light-theme .company-logo-byour {
     position: fixed;
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     right: 20px;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: rgb(22 27 34 / 85%);
     border: 1px solid var(--border-subtle);
@@ -4087,8 +4097,8 @@ body.light-theme .mobile-back-to-top:hover {
     .mobile-back-to-top {
         bottom: calc(24px + env(safe-area-inset-bottom, 0px));
         right: 16px;
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
         font-size: 1rem;
     }
 
@@ -4328,6 +4338,7 @@ body.light-theme .mobile-back-to-top:hover {
     border: 1px solid var(--border-subtle);
     border-radius: 4px;
     color: var(--text-muted);
+    cursor: pointer;
 }
 
 .cmd-results-list {
@@ -4689,4 +4700,92 @@ body.light-theme .mobile-back-to-top:hover {
     background: none;
     font: inherit;
     cursor: pointer;
+}
+
+/* Controls: keyboard focus, comfortable targets, small states */
+a:focus-visible,
+button:focus-visible,
+.card-screenshot:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 3px;
+}
+
+.hero-icon-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+.stack-counter {
+    min-width: 44px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.cmd-empty {
+    margin: 0;
+    padding: 20px 14px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.more-block .more-open,
+.more-block[open] .more-closed {
+    display: none;
+}
+
+.more-block[open] .more-open {
+    display: inline;
+}
+
+@media (hover: none), (width <= 768px) {
+    .ref-link,
+    .ref-link-secondary,
+    .ref-link-study,
+    .header-action-link,
+    .text-arrow-link,
+    .text-arrow-link-btn,
+    .footer-privacy-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .inline-preview-btn,
+    .tech-pill-item,
+    .year-pill,
+    .copy-pill-btn,
+    .footer-status-pill,
+    .hero-proof-chip,
+    .cmd-esc-hint {
+        min-height: 44px;
+    }
+
+    .year-pill {
+        min-width: 56px;
+    }
+
+    .cmd-esc-hint {
+        min-width: 44px;
+    }
+
+    .hero-icon-link,
+    .terminal-trigger,
+    .theme-toggle-btn,
+    .mobile-menu-toggle,
+    .stack-nav-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .hero-social-row {
+        gap: 0;
+        margin-left: -13px;
+    }
+
+    /* The keyboard shortcut has no use on a phone; the menu covers it */
+    .cmd-k-trigger {
+        display: none;
+    }
 }
