@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinIO Build Outage — Artem Rivnyi</title>
+    <meta name="description" content="How the S3 Simulator's Docker build broke twice because MinIO downloads disappeared, and what it took to repair it.">
+    <link rel="canonical" href="https://artemrivnyi.com/docs/minio-build-outage.html">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" href="../assets/icons/favicon.png?v=2">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Artem Rivnyi">
+    <meta property="og:url" content="https://artemrivnyi.com/docs/minio-build-outage.html">
+    <meta property="og:title" content="MinIO Build Outage — Artem Rivnyi">
+    <meta property="og:description" content="How the S3 Simulator's Docker build broke twice because MinIO downloads disappeared, and what it took to repair it.">
+    <meta property="og:image" content="https://artemrivnyi.com/assets/Portfolio_Screenshot.png?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MinIO Build Outage — Artem Rivnyi">
+    <meta name="twitter:description" content="How the S3 Simulator's Docker build broke twice because MinIO downloads disappeared, and what it took to repair it.">
+    <meta name="twitter:image" content="https://artemrivnyi.com/assets/Portfolio_Screenshot.png?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="case-study.css?v=2026.12.24">
+
+    <!-- Google Analytics loads only after the visitor accepts -->
+    <script src="../assets/consent.js" data-event="case_study_view" data-label="minio_build_outage" defer></script>
+</head>
+<body>
+    <div class="article-container">
+    <header class="article-header-nav">
+            <a href="../index.html#case-study" class="back-link">
+                ← Back to artemrivnyi.com
+            </a>
+            <div class="header-nav-right">
+                <span class="badge-category">DevOps Case Study</span>
+                <button type="button" class="cs-theme-toggle-btn" aria-label="Toggle theme" title="Toggle theme"></button>
+            </div>
+        </header>
+
+        <!-- Quick Switcher Between All 5 Case Studies -->
+        <nav class="case-study-quick-nav" aria-label="Architecture case studies switcher">
+            <span class="cs-quick-nav-label">Case Studies:</span>
+            <div class="cs-quick-nav-pills">
+                <a href="minio-build-outage.html" class="cs-quick-pill active">🧱 MinIO Outage</a>
+                <a href="dual-llm-failover-architecture.html" class="cs-quick-pill">⚡ Dual-LLM Resilience</a>
+                <a href="ua-ie-car-scout-architecture.html" class="cs-quick-pill">🚗 UA-IE Car Scout</a>
+                <a href="aws-s3-simulator-architecture.html" class="cs-quick-pill">📦 AWS S3 Simulator</a>
+                <a href="ai-email-support-architecture.html" class="cs-quick-pill">🤖 AI Support Agent</a>
+            </div>
+        </nav>
+
+        <article>
+            <h1>Repairing a Docker build that broke twice from outside</h1>
+
+            <div class="meta-line">
+                <span>By <strong><a href="https://artemrivnyi.com">Artem Rivnyi</a></strong></span>
+                <span>&bull;</span>
+                <span>Docker and CI/CD</span>
+                <span>&bull;</span>
+                <span>December 2026</span>
+                <span>&bull;</span>
+                <span>Reference: <a href="https://github.com/ArtemRivnyi/aws-s3-simulator" target="_blank" rel="noopener">aws-s3-simulator ↗</a></span>
+            </div>
+
+            <p>
+                The S3 Simulator is a small Flask app that runs together with MinIO, a storage server that speaks the S3 protocol. In autumn 2026 its Docker build failed twice, and neither time was the project's own code the cause. The places it downloaded MinIO from had stopped serving it. Everything here can be checked in the <a href="https://github.com/ArtemRivnyi/aws-s3-simulator/commits/main" target="_blank" rel="noopener">commits</a> and the <a href="https://github.com/ArtemRivnyi/aws-s3-simulator/actions" target="_blank" rel="noopener">GitHub Actions runs</a>.
+            </p>
+
+            <h2>1. The problem</h2>
+            <p>
+                The Dockerfile fetched the MinIO program from <code>dl.min.io</code> on every build. On 11 June all checks passed. The next build ran on 23 September after a change to page styles, and it failed: the download address now answered &ldquo;410 Gone&rdquo;.
+            </p>
+            <p>
+                MinIO's makers had moved the free edition to <a href="https://github.com/minio/minio" target="_blank" rel="noopener">source code only</a>, so ready-made files and images could no longer be counted on.
+            </p>
+
+            <h2>2. The search for a new source</h2>
+            <div class="arch-flow-card">
+                <div class="arch-nodes-container">
+                    <div class="arch-node">
+                        <div class="arch-node-main">
+                            <span class="arch-node-name">dl.min.io download</span>
+                        </div>
+                        <span class="arch-node-tag">410 Gone, 23 September</span>
+                    </div>
+                    <div class="arch-flow-connector" aria-hidden="true">
+                        <div class="connector-line"></div>
+                        <span class="connector-pill">moved to</span>
+                        <div class="connector-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-main">
+                            <span class="arch-node-name">Docker Hub image</span>
+                        </div>
+                        <span class="arch-node-tag">Build still failed, 23 September</span>
+                    </div>
+                    <div class="arch-flow-connector" aria-hidden="true">
+                        <div class="connector-line"></div>
+                        <span class="connector-pill">moved to</span>
+                        <div class="connector-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-main">
+                            <span class="arch-node-name">Quay.io image</span>
+                        </div>
+                        <span class="arch-node-tag">Worked, then 401 from 11 October</span>
+                    </div>
+                    <div class="arch-flow-connector" aria-hidden="true">
+                        <div class="connector-line"></div>
+                        <span class="connector-pill">moved to</span>
+                        <div class="connector-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="arch-node">
+                        <div class="arch-node-main">
+                            <span class="arch-node-name">Chainguard image</span>
+                        </div>
+                        <span class="arch-node-tag">In use since 17 October</span>
+                    </div>
+                </div>
+            </div>
+            <p>
+                I stopped downloading the file and copied it out of a ready-made MinIO image instead. Docker Hub did not work, so I switched to Quay.io. That build failed too, because the program sits in <code>/usr/bin</code> there and not in <code>/opt/bin</code>. The third commit corrected the path and the checks passed.
+            </p>
+
+            <h2>3. What broke again</h2>
+            <p>
+                The repair lasted 18 days at most. On 11 October Quay.io answered &ldquo;401 Unauthorized&rdquo; for the same image. I had replaced one outside source with another and still depended on it at every build.
+            </p>
+            <p>On 17 October I moved to the MinIO image that Chainguard builds:</p>
+
+            <div class="code-window" data-code-file="Dockerfile">
+                <div class="code-window-header">
+                    <div class="code-window-left">
+                        <div class="code-dots" aria-hidden="true">
+                            <span class="code-dot red"></span>
+                            <span class="code-dot yellow"></span>
+                            <span class="code-dot green"></span>
+                        </div>
+                        <span class="code-title">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            Dockerfile
+                        </span>
+                    </div>
+                    <div class="code-window-actions">
+                        <span class="code-lang-badge">Dockerfile</span>
+                        <button type="button" class="code-copy-btn" aria-label="Copy Dockerfile lines">
+                            <svg class="copy-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span class="copy-text">Copy</span>
+                        </button>
+                    </div>
+                </div>
+                <pre><code><span class="syn-cm"># Install MinIO binary from Chainguard MinIO image</span>
+<span class="syn-kw">COPY</span> --from=cgr.dev/chainguard/minio:latest /usr/bin/minio /usr/local/bin/minio
+<span class="syn-kw">RUN</span> chmod +x /usr/local/bin/minio</code></pre>
+            </div>
+
+            <p>
+                The Docker build passed at once, but the full set of containers did not start. First the MinIO container stopped with an error. With the larger <code>latest-dev</code> image it ran, but its health check never passed. The third commit replaced <code>curl</code> with <code>wget</code> and <code>localhost</code> with <code>127.0.0.1</code>. I changed both together, so I can't say which one fixed it.
+            </p>
+
+            <h2>4. The result</h2>
+            <div class="table-responsive">
+                <table style="min-width: 0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Time in UTC</th>
+                            <th scope="col">First break</th>
+                            <th scope="col">Second break</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>First failed build</td>
+                            <td>23 Sep, 16:59</td>
+                            <td>11 Oct, 19:43</td>
+                        </tr>
+                        <tr>
+                            <td>Every check green again</td>
+                            <td>23 Sep, 20:53</td>
+                            <td>17 Oct, 02:01</td>
+                        </tr>
+                        <tr>
+                            <td>Failing for</td>
+                            <td>about 4 hours</td>
+                            <td>5 days 6 hours</td>
+                        </tr>
+                        <tr>
+                            <td>First fix to green</td>
+                            <td>54 minutes</td>
+                            <td>16 minutes</td>
+                        </tr>
+                        <tr>
+                            <td>Commits needed</td>
+                            <td>3</td>
+                            <td>3</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>
+                The last run on 17 October built the image, started every container, created a bucket and uploaded a file to it. The <a href="https://aws-s3-simulator.onrender.com/" target="_blank" rel="noopener">live demo</a> runs on Render.
+            </p>
+
+            <h2>5. What is still weak</h2>
+            <ul>
+                <li>The build still asks for the <code>latest</code> tag from an outside registry. Pinning an exact version and keeping a copy in a registry I control would stop a third break of this kind.</li>
+                <li>One of the three workflows, called &ldquo;CI/CD Pipeline&rdquo;, runs only the Python tests. It stayed green on five commits whose Docker build failed, so its name promises more than it checks.</li>
+                <li>Nothing builds the project on a schedule. The download disappeared some time between June and September, and nothing reported it until the next commit started a build.</li>
+            </ul>
+        </article>
+
+        <!-- More Architecture Case Studies -->
+        <section class="more-case-studies" aria-label="Explore more architectural case studies">
+            <div class="more-cases-header">
+                <span class="more-cases-label">MORE CASE STUDIES</span>
+                <h3 class="more-cases-title">More projects in detail</h3>
+            </div>
+            <div class="more-cases-grid">
+                <a href="dual-llm-failover-architecture.html" class="more-case-card">
+                    <div>
+                        <span class="more-case-tag">Reliability</span>
+                        <div class="more-case-heading">Keeping a ticket classifier running when Gemini goes down</div>
+                        <p class="more-case-desc">How the AI Ticket Classifier falls back from Gemini to OpenAI and then to keyword rules when a model call fails.</p>
+                    </div>
+                    <span class="more-case-cta">Read Case Study &rarr;</span>
+                </a>
+                <a href="aws-s3-simulator-architecture.html" class="more-case-card">
+                    <div>
+                        <span class="more-case-tag">Storage and monitoring</span>
+                        <div class="more-case-heading">Testing S3 uploads without an AWS account</div>
+                        <p class="more-case-desc">How the S3 Simulator combines MinIO, a small Flask API and Grafana dashboards for local storage testing.</p>
+                    </div>
+                    <span class="more-case-cta">Read Case Study &rarr;</span>
+                </a>
+                <a href="ua-ie-car-scout-architecture.html" class="more-case-card">
+                    <div>
+                        <span class="more-case-tag">Web scraping</span>
+                        <div class="more-case-heading">Searching seven car sites at once and pricing the import</div>
+                        <p class="more-case-desc">How Car Scout searches Ukrainian and Irish car listings together and estimates what it costs to import a car to Ireland.</p>
+                    </div>
+                    <span class="more-case-cta">Read Case Study &rarr;</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer: Author & Action Bar -->
+        <footer class="case-study-footer">
+            <div class="author-card">
+                <div class="author-info">
+                    <h4>Artem Rivnyi</h4>
+                    <p>DevOps &amp; Cloud Infrastructure Engineer, AI Systems Specialist based in Co. Wicklow, Ireland. Proven production experience in AWS, Kubernetes, Terraform, and high-availability systems.</p>
+                    <div class="author-links">
+                        <a href="https://github.com/ArtemRivnyi" target="_blank" rel="noopener">GitHub Profile ↗</a>
+                        <a href="https://www.linkedin.com/in/artem-rivnyi" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unified Action Bar -->
+            <nav class="case-study-footer-actions" aria-label="End of article navigation">
+                <div class="cs-actions-left">
+                    <a href="../index.html#case-study" class="cs-btn-primary cs-back-trigger">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        Back to Portfolio (artemrivnyi.com)
+                    </a>
+                    <a href="Artem.Rivnyi.CV.html" class="cs-btn-secondary">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        View Interactive CV
+                    </a>
+                </div>
+                <button type="button" class="cs-btn-ghost cs-top-trigger" aria-label="Scroll back to top">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                    Back to Top
+                </button>
+            </nav>
+        </footer>
+    </div>
+    <script src="case-study.js?v=2026.12.24"></script>
+</body>
+</html>
