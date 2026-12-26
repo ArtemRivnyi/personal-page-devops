@@ -37,7 +37,7 @@
 
 ## Key Production Projects
 - **DealShop:** Irish motors marketplace for all 32 counties, in English and Irish (https://dealshop.ie/). Public VRT and import cost calculator, listings in a closed pilot, Stripe deposits in test mode, and a Flutter Android app in closed beta on Google Play (`ie.dealshop.app`). 6,000+ automated tests.
-- **BYOUR (AI Applicant Tracking Platform):** AI-powered applicant tracking that scores and ranks applications with Minerva AI. Artem works on its cloud infrastructure and delivery automation. Implementation details are under NDA. (https://byour.co/)
+- **BYOUR (AI Applicant Tracking Platform):** AI-powered applicant tracking that scores and ranks applications with Minerva AI. Artem works on its cloud infrastructure and delivery automation. Implementation details are under NDA.
 - **UA-IE Car Scout:** Searches car listings and estimates the cost of importing a car to Ireland. The code covers seven Ukrainian and Irish sites; the live demo finds cars on OLX and AUTO.RIA. 172 automated tests (https://github.com/ArtemRivnyi/ua-ie-car-scout).
 - **AI Ticket Classifier:** Flask API that returns a category and priority for a support ticket. Gemini classifies, OpenAI takes over if Gemini fails, and keyword rules are the last resort. More than 180 automated tests (https://github.com/ArtemRivnyi/ai-ticket-classifier).
 - **AWS S3 Simulator:** S3-compatible local storage built on MinIO and Flask, with Prometheus, Loki, Promtail and Grafana (https://github.com/ArtemRivnyi/aws-s3-simulator).

@@ -21,7 +21,7 @@
 
 ## Featured Production Platforms
 - **DealShop (`dealshop.ie`):** Irish motors marketplace for all 32 counties, in English and Irish (https://dealshop.ie/). Public VRT and import cost calculator, listings in a closed pilot, Stripe deposits in test mode, and a Flutter Android app in closed beta on Google Play (`ie.dealshop.app`). 6,000+ automated tests.
-- **BYOUR (`byour.co`):** AI-powered applicant tracking that scores and ranks applications with Minerva AI. Artem works on its cloud infrastructure and delivery automation. Implementation details are under NDA.
+- **BYOUR:** AI-powered applicant tracking that scores and ranks applications with Minerva AI. Artem works on its cloud infrastructure and delivery automation. Implementation details are under NDA.
 
 ## Technical Case Studies
 - [Repairing a Docker build that broke twice from outside](https://artemrivnyi.com/docs/minio-build-outage.html)
